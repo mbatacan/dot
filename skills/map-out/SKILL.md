@@ -41,7 +41,7 @@ uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/ma
 6. **Preview it.** If the repo has no `zensical.toml`, copy `site/` from this skill's folder into the repo root (`zensical.toml`, `docs/stylesheets/map.css`, `docs/javascripts/mermaid.mjs`), set `site_name` to `<repo> docs`, and tell the user to add `site/` to `.gitignore`. If it has one, ask before changing it. Then serve the docs and open `map_out/`:
 
    ```bash
-   uv run --no-project --with zensical zensical serve
+   uv run --no-project --python 3.12 --with zensical zensical serve
    ```
 
    Fix any diagram that does not draw, and any line that runs through a label or a node.

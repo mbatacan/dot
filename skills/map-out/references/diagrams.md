@@ -65,13 +65,15 @@ zenuml
   @Starter(You)
   train.load_config(path)
   train->MLflow: start_run, log_params
-  model = XGBoost.search(params) {
-    forEach(fold) {
-      x = Features.fit_transform(rows)
+  train.run(params) {
+    model = XGBoost.search(params) {
+      forEach(fold) {
+        x = Features.fit_transform(rows)
+      }
     }
     opt {
       // when it beats the baseline
-      XGBoost->MLflow: log model
+      train->MLflow: log model
     }
   }
 ```
