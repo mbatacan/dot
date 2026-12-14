@@ -1,0 +1,21 @@
+[project]
+site_name = "REPO docs"
+extra_css = ["stylesheets/map.css"]
+extra_javascript = [{ path = "javascripts/mermaid.mjs", type = "module" }]
+
+[project.theme]
+# The page outline moves into the left column, so diagrams get the full width.
+features = ["toc.integrate"]
+
+# Any Google Fonts family; the diagrams follow the text font.
+[project.theme.font]
+text = "IBM Plex Sans"
+code = "IBM Plex Mono"
+
+[[project.theme.palette]]
+scheme = "slate"
+
+[project.markdown_extensions]
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
