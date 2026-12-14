@@ -3,6 +3,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 build/
-site/
+/site/
 .playwright-mcp/
 .claude/settings.local.json

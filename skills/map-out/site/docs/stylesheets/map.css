@@ -1,0 +1,20 @@
+/* One palette for the page and every diagram. */
+[data-md-color-scheme="slate"] {
+  --map-bg: #0b1220;
+  --map-panel: #16264a;
+  --map-line: #8fb0e8;
+  --map-accent: #60a5fa;
+  --map-text: #dbe7ff;
+
+  --md-default-bg-color: var(--map-bg);
+  --md-default-fg-color: var(--map-text);
+  --md-accent-fg-color: var(--map-accent);
+  --md-mermaid-node-bg-color: var(--map-panel);
+  --md-mermaid-node-fg-color: var(--map-accent);
+  --md-mermaid-edge-color: var(--map-line);
+  --md-mermaid-label-bg-color: var(--map-bg);
+  --md-mermaid-label-fg-color: var(--map-text);
+}
+
+.md-grid { max-width: 1500px; }
+.mermaid { text-align: center; margin: 1.5em 0; }
