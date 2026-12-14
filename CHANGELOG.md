@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- The shared `claude/settings.json` no longer turns on remote control, push notifications, or a status line.
 - Agents now work in a git worktree by default, branched from the current `HEAD` of the repo they were opened in.
 - `deploy-check`, `ci-setup`, `pr-reviewer`, and `/test` use uv, ruff, and ty in place of Poetry, black, and mypy.
 - Added third-party notices for the skills adapted from mattpocock/skills.
@@ -29,7 +30,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ### Added
 - The repo has its own architecture doc (`docs/map_out.md`, written with `/map-out`) and a docs site: `zensical.toml` at the root and a `docs` workflow that builds it for GitHub Pages (run by hand; Pages is off).
 - `/map-out` maps a repo you are new to as one Markdown doc, `docs/map_out.md`: the problem it works on, UML diagrams in Mermaid (component, sequence, class, activity or state) with every label a real path, a reading order, and open questions. A script reads the repo's structure first (imports, classes, entry points, most-imported files) into `docs/map_out.graph.json`, so the diagrams start from facts; `/map-out update` uses it to find what changed.
-- `/map-out` maps are viewed as a Zensical site (`uv run --no-project --with zensical zensical serve`): a dark blue page with one palette for every diagram, right-angle arrows on the component diagram, a ZenUML sequence diagram, and labels that lines never run through. The skill copies `zensical.toml`, a stylesheet, and a script into the mapped repo. GitHub still shows the Markdown, in its own colours and without the sequence diagram.
+- `/map-out` maps are viewed as a Zensical site (`uv run --no-project --python 3.12 --with zensical zensical serve`): a dark blue page with one palette for every diagram, right-angle arrows on the component diagram, a ZenUML sequence diagram, and labels that lines never run through. The skill copies `zensical.toml`, a stylesheet, and a script into the mapped repo. GitHub still shows the Markdown, in its own colours and without the sequence diagram.
 - `rules/design.md`: the default look for docs sites, diagrams, and internal tools (dark blue palette, IBM Plex Sans and Mono, no line through text, no boxes behind labels). Opt-in per repo, like `rules/web.md`; `/map-out` reads it when drawing.
 - `/learn` starts from a repo's map when there is one; the feature and bug-fix playbooks end by suggesting `/learn` on the change.
 - `/learn` teaches an unfamiliar system (code, pipeline, or physical system like a machine) over several sessions: a workspace with the goal, sources, glossary, and progress, short cited lessons, and a quiz mode graded against the code or manual.

@@ -37,13 +37,13 @@ config:
 flowchart LR
   subgraph local["Your machine"]
     train["Trainer<br/>pkg/train.py"]:::run
-    sim["Simulator<br/>pkg/sim/"]:::code
+    feat["Features<br/>pkg/features.py"]:::code
   end
   subgraph mlflow["MLflow"]
     runs[("Runs<br/>mlruns/mlflow.db")]:::store
     reg[("Registry<br/>main.ml.model")]:::store
   end
-  train -->|steps| sim
+  train -->|rows| feat
   train -->|metrics, checkpoints| runs
   runs -->|best run| reg
 ```
@@ -59,19 +59,21 @@ zenuml
   title Training run
   @Actor You
   train as "train.py"
-  PPO
-  CanoeEnv
+  Features
+  XGBoost
   @Database MLflow
   @Starter(You)
   train.load_config(path)
   train->MLflow: start_run, log_params
-  model = PPO.learn(total_timesteps) {
-    forEach(rollout) {
-      result = CanoeEnv.step(action)
+  train.run(params) {
+    model = XGBoost.search(params) {
+      forEach(fold) {
+        x = Features.fit_transform(rows)
+      }
     }
     opt {
-      // every checkpoint_freq steps
-      PPO->MLflow: checkpoint
+      // when it beats the baseline
+      train->MLflow: log model
     }
   }
 ```
@@ -90,17 +92,17 @@ Only the types a newcomer must know: 3 to 5 fields or methods each, the ones oth
 
 ```mermaid
 classDiagram
-  class CanoeEnv {
-    +reset() observation
-    +step(action) observation
+  class Scorer {
+    +load(alias) Scorer
+    +score(rows) predictions
   }
-  class Steersman {
+  class FeatureStep {
     <<interface>>
-    +act(observation) action
+    +transform(rows) features
   }
-  Steersman <|.. ScriptedSteersman
-  Steersman <|.. PPOSteersman
-  CanoeEnv --> CanoeState : holds
+  FeatureStep <|.. TenureFeatures
+  FeatureStep <|.. UsageFeatures
+  Scorer --> FeatureStep : applies
 ```
 
 ## Activity or state
@@ -110,10 +112,10 @@ Activity (a `flowchart TD` with decision diamonds) for a pipeline that branches.
 ```mermaid
 stateDiagram-v2
   direction LR
-  state "Registered<br/>scored on the eval grid" as Registered
+  state "Registered<br/>scored on the test set" as Registered
   [*] --> Registered: register run
   Registered --> Champion: beats baseline
-  Registered --> Archived: fails the grid
+  Registered --> Archived: loses to baseline
   Champion --> Archived: newer version promoted
   classDef live fill:#2563eb,stroke:#93c5fd,color:#ffffff
   classDef ended fill:#bfdbfe,stroke:#60a5fa,color:#0b1220
