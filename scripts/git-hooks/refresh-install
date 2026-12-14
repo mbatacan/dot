@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# post-merge / post-checkout: re-run install so links and generated exports follow main.
+# Only on main, so a checked-out feature or PR branch never executes its own install.sh.
+[ "$(git symbolic-ref --short -q HEAD)" = main ] || exit 0
+[ ! -f "$(git rev-parse --show-toplevel)/.git" ] || exit 0  # main checked out in a worktree
+[ "${3:-1}" = "1" ] || exit 0  # post-checkout arg 3 is 0 for single-file checkouts
+exec "$(git rev-parse --show-toplevel)/install.sh" >/dev/null

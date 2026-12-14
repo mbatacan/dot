@@ -1,0 +1,80 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written for someone who uses the skills, not for someone reading the diff.
+
+## Unreleased
+
+### Changed
+- Agents now work in a git worktree by default, branched from the current `HEAD` of the repo they were opened in.
+- `deploy-check`, `ci-setup`, `pr-reviewer`, and `/test` use uv, ruff, and ty in place of Poetry, black, and mypy.
+- Added third-party notices for the skills adapted from mattpocock/skills.
+- Removed the `.codex/skills` link; Codex reads `.agents/skills`.
+- Every skill works with no argument: each says what it uses instead (the branch diff, `docs/ml_spec.md`, the file under discussion) and when to ask, and lists example invocations. Arguments still override. `/docs` with no mode now runs `drift`; `/map-out` with a map already present runs `update`.
+- Project layout and `rules/python.md` name three layers (thin scripts, reusable code, Pydantic schemas) with imports pointing down only. Data contracts and config are Pydantic models; pandera is no longer the default.
+- dot-mode: a `new-repo` playbook (map, learn, ask the owner), and the playbooks and trigger table now point to `/lock-in`, `/tap-in`, `/review`, `/ds-tech-review`, `/model-test`, `/model-toolbelt`, `/mlflow-compare`, `/capture`, and `/reflect` where each applies.
+- `/docs architecture` is removed; `/map-out` writes the architecture doc.
+- `docs/architecture.md` is removed; `docs/map_out.md` replaces it.
+- Every commit in this repo now runs gitleaks, `ruff format --check`, `ruff check`, `ty check`, and `pytest` through `scripts/git-hooks/pre-commit`, which `install.sh` links. It uses tools already installed (`uv`, `gitleaks`) and fetches no hook repos, so it works where outside repos are blocked. `.pre-commit-config.yaml` and the `pre-commit` tool are no longer used here.
+- `/setup-precommit` writes local hooks only (`uvx` and `uv run` for the Python tools, a `gitleaks` binary for secrets) and installs `pre-commit` with `uv tool install`. It no longer points at GitHub hook repos.
+- dot-mode: a `fable-playbook` for structuring a task (plan, split into checked steps, self-check, mistakes to watch for), written so a smaller model can follow it. The delegation playbook points to it.
+- The `data-engineer` and `ml-engineer` agents no longer match a fixed list of tools. They read the project to find what fills each role (orchestration, engine, validation; framework, tracking, data versioning) and use that tool's own commands.
+- `install.sh` adds `post-merge` and `post-checkout` git hooks that re-run it on `main`, so Codex/OpenCode exports and skill links follow a pull or a switch to `main`.
+- `pr-reviewer` reads the shared review checklist instead of keeping its own copy (Correctness moved into it).
+
+### Fixed
+- `install.sh` refuses to run from a worktree, and the type check no longer needs the optional `mlflow` group.
+- `/model-eval` report ends with a Caveats section (inferred task, positive class, skipped calibration, coarse `y_prob`, slices under 30 rows, eval-set Brier baseline); `--task` overrides the guess; multiclass with `y_prob` and string labels no longer crash.
+- `/model-eval` report: float-encoded 0.0/1.0 labels are treated as classification, slice tables show every metric with the full data's averaging, and rows with a missing slice value are kept.
+
+### Added
+- The repo has its own architecture doc (`docs/map_out.md`, written with `/map-out`) and a docs site: `zensical.toml` at the root and a `docs` workflow that builds it for GitHub Pages (run by hand; Pages is off).
+- `/map-out` maps a repo you are new to as one Markdown doc, `docs/map_out.md`: the problem it works on, UML diagrams in Mermaid (component, sequence, class, activity or state) with every label a real path, a reading order, and open questions. A script reads the repo's structure first (imports, classes, entry points, most-imported files) into `docs/map_out.graph.json`, so the diagrams start from facts; `/map-out update` uses it to find what changed.
+- `/map-out` maps are viewed as a Zensical site (`uv run --no-project --with zensical zensical serve`): a dark blue page with one palette for every diagram, right-angle arrows on the component diagram, a ZenUML sequence diagram, and labels that lines never run through. The skill copies `zensical.toml`, a stylesheet, and a script into the mapped repo. GitHub still shows the Markdown, in its own colours and without the sequence diagram.
+- `rules/design.md`: the default look for docs sites, diagrams, and internal tools (dark blue palette, IBM Plex Sans and Mono, no line through text, no boxes behind labels). Opt-in per repo, like `rules/web.md`; `/map-out` reads it when drawing.
+- `/learn` starts from a repo's map when there is one; the feature and bug-fix playbooks end by suggesting `/learn` on the change.
+- `/learn` teaches an unfamiliar system (code, pipeline, or physical system like a machine) over several sessions: a workspace with the goal, sources, glossary, and progress, short cited lessons, and a quiz mode graded against the code or manual.
+- `/lock-in` interviews you in rounds, each question with a recommended answer, until a plan has no open decisions.
+- `/tap-in` turns questions only an expert can answer into a questionnaire for them.
+- `/wtf` re-explains the last message plainly.
+- `ds-flow` has a project layout (one package per stage, thin scripts, config values in `configs/`); the DS playbook scaffolds from it and `/tidy` reports missing stage packages.
+- `/dot-mode` has an end-to-end DS project playbook plus playbooks for data prep, features, deploy, and drift monitoring, so DS work routes through the lifecycle skills.
+- `/drift-check` adds chi-square, Cramér-von Mises, Holm-adjusted p-values, and a `--classifier` multivariate test, plus a guide to choosing a drift detector (including advanced ones).
+- Stage skills end with a `Next:` line from `ds-flow`'s stages; `/reflect` reads reverted decision-log rows; README lists where project state lives.
+- `encode-lessons-in-structure` suggests `/capture` once when a user-specific job repeats.
+- `/capture` turns a job you repeat into a playbook an agent can run: it interviews you, writes the job's `SKILL.md` with a Definition of done, and keeps reusable files in a toolbox.
+- Eight key skills (planning, cleaning, features, model dev, eval, deploy, tech review, PR text) now end with a Definition of done: 5 to 10 checks with evidence.
+- A `delegation` playbook for handing work to a subagent, a `match-oversight-to-risk` principle, and marked human gates in the ds-flow stages. Based on "Intelligent AI Delegation" (arXiv 2602.11865).
+- Every agent report now ends with Evidence and Not verified; the decision log gains a `by` column.
+- `/tidy` audits an existing repo against the dot rules and fixes it group by group after approval.
+- `/deslop` finds stock phrases, narrating comments, and ML claims with no number, and proposes rewrites.
+- `/dot-mode` named principles (13) and eight more playbooks: opening-a-pr, shipping, perf-issue, prototype, eval, multi-phase-plan, session-pickup, pause-safely.
+- `docs/extending.md`: how to add skills, agents, rules, playbooks, plugins, and keep a work branch.
+- `/docs` modes for docstrings, architecture diagrams, module specs, and drift checks; `/release` for version bumps and changelog entries on GitHub or GitLab.
+- `/trim` finds code, comments, and docstrings that can be cut, plus a plain-names and concision rule.
+- `/how`, `/why`, `/blast-radius`, `/reflect`, `/ketchup`, and `/dot-mode` task router with playbooks.
+- Work profile (`DOT_PROFILE=work`): parallel-subagent guidance and optional model and reasoning-effort settings for Codex agents.
+- Reference pages: metric checklist, hillclimb loop, decision log, verify-the-artifact.
+
+### Changed
+- `/trim`, `/deslop`, `/docs drift`, `/tidy`, `/notebook-clean`, and `/feature-engineering` are guidance only: the agent reads and judges, with no scan scripts to run. Statistics and report scripts (`/stat-test`, `/eval`, `/drift-check`, and others) stay.
+- Read-only Codex agents run in a read-only sandbox.
+- Feature audit prints how many model fits it will run and advises pre-filtering wide tables.
+- `/stat-test groups` treats 0/1 outcomes as proportions; the feature audit keeps missing-value indicators for linear and forest models.
+
+### Fixed
+- GitLab support in `/pr-description`, `/why`, `pr-reviewer`, and `ci-setup`; README, AGENTS, and STRUCTURE no longer describe every skill as script-backed.
+
+
+## 0.2.0
+
+### Added
+- Feature audit with time and group holdout, a "without the suspects" pass, and opt-in ablation.
+- `/stat-test` with nonparametric defaults, effect sizes, and paired model comparison.
+- Skills map with mermaid diagrams, and a test that keeps it complete.
+
+### Changed
+- Install links everything into the repo; backups go to `~/.dot-backups`, and `./install.sh --restore` undoes it.
+
+## 0.1.0
+
+First version: data science lifecycle skills and agents, Codex and OpenCode export, opt-in `app-dev` plugin.

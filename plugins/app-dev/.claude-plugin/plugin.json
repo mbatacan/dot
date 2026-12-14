@@ -1,0 +1,15 @@
+{
+  "name": "app-dev",
+  "description": "Web and application development toolkit: Next.js/Supabase apps, FastAPI services, Docker, deployment, database migrations, and API design. Enable per project alongside or instead of ds-lifecycle.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Matt Batacan"
+  },
+  "keywords": [
+    "web",
+    "nextjs",
+    "fastapi",
+    "supabase",
+    "docker"
+  ]
+}

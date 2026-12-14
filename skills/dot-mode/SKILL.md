@@ -1,0 +1,115 @@
+---
+name: dot-mode
+description: >-
+  Work mode for a single task: picks a playbook (bug-fix, feature, refactor, spike, eval, perf-issue,
+  opening-a-pr, shipping, and more), applies named principles, routes to the right skills, and sets
+  the autonomy and reply format. User-triggered. Usage: /dot-mode <task>
+disable-model-invocation: true
+---
+
+Do this task in dot-mode: $ARGUMENTS
+
+No argument: the task is the user's latest request in the conversation.
+
+Examples:
+- `/dot-mode`
+- `/dot-mode fix the flaky drift test`
+- `/dot-mode does target encoding beat one-hot on the churn model`
+
+This routes one task. For "where is this ML project and what is next", use `/ds-flow` instead; `ds-project.md` calls it for you.
+
+## 1. Pick the playbook
+
+Read the matching file in `references/playbooks/` and follow it. If none fits, say so and proceed with the global rules.
+
+| The task is... | Playbook |
+|---|---|
+| A DS/ML project, end to end (frame, data, features, model, deploy, operate) | `ds-project.md` |
+| Preparing data: quality, split, EDA, cleaning | `data-prep.md` |
+| Building features | `features.md` |
+| Shipping a model | `deploy.md` |
+| Watching a deployed model or data for drift | `monitor-drift.md` |
+| A repo you have not worked in | `new-repo.md` |
+| A question about how or why something is | `investigation.md` |
+| Something broken | `bug-fix.md` |
+| New behaviour | `feature.md` |
+| Same behaviour, different structure | `refactor.md` |
+| An empirical question (which encoder, does it help) | `spike.md` |
+| Turning data into a finding for readers | `analysis-readout.md` |
+| Improving a model metric | `model-hillclimb.md` |
+| Unattended work | `long-run.md` |
+| Handing work to a subagent or a background run | `delegation.md` |
+| Work that needs phases, each with a check | `multi-phase-plan.md` |
+| A task with no clear shape, or one a smaller model will carry out | `fable-playbook.md` (plan, split, self-check), then the playbook that fits |
+| A design fork a sketch can settle | `prototype.md` |
+| Building the harness that scores a model | `eval.md` |
+| Something is slow | `perf-issue.md` |
+| Getting a change ready to open as a PR or MR | `opening-a-pr.md` |
+| Landing a PR or a stack | `shipping.md` |
+| Returning to work you did not just do | `session-pickup.md` |
+| Stopping mid-task | `pause-safely.md` |
+
+## 2. Reach for these when the trigger fires
+
+| Trigger | Use |
+|---|---|
+| Changing code you do not know | `/how` |
+| A plan or design with open decisions | `/lock-in` |
+| Questions only an owner or expert can answer | `/tap-in` |
+| Removing or rewriting something with unclear purpose | `/why` |
+| About to ship a change to shared code | `/blast-radius` |
+| Any DS/ML project work (data, features, model, deploy) | `/ds-flow status`, then `references/playbooks/ds-project.md` |
+| Checking drift or choosing a drift detector | `skills/drift-check/references/detector-selection.md` |
+| Reporting a model or metric number | `skills/model-eval/references/metric-checklist.md` |
+| Claiming one model beats another | `/stat-test models` |
+| Choosing which run to keep | `/mlflow-compare` |
+| A notebook or report whose conclusion others will act on | `/ds-tech-review` |
+| Feature set changed, or a score looks too good | `/feature-engineering` |
+| Calling a pipeline or deploy done | `skills/deploy/references/verify-artifact.md` |
+| Long or unattended run | `skills/ds-flow/references/decision-log.md` |
+| Diff feels heavy, or before a PR | `/trim` |
+| Prose for other people (docs, PR text, notebook write-up) | `/deslop` |
+| A doc describes code that changed | `/docs drift` |
+| Cutting a version | `/release` |
+| An older repo that needs to meet these rules | `/tidy` |
+| Writing the PR | `/pr-description` |
+| The same job done a third time | `/capture` |
+| A session with corrections worth keeping | `/reflect` |
+
+## 3. Principles
+
+Read the file in `references/principles/` before applying one. In the reply, name each principle that changed a decision and the decision. The user can steer by name ("use subtract before you add").
+
+**Core**
+- `subtract-before-you-add`: sequencing an addition or rewrite. Remove dead weight first.
+- `smallest-change`: sizing a diff or tempted to add a layer or option.
+- `attack-the-premise`: two fixes failed the same way.
+- `build-the-lever`: a repeated or large job. Write the script that does or proves it.
+
+**Architecture**
+- `model-the-data`: before writing logic. State the grain, key, and what is known at prediction time.
+- `boundary-discipline`: wiring validation or error handling. Check at the edge, trust inside.
+- `make-it-idempotent`: a job that may rerun or retry.
+
+**Verification**
+- `prove-it-works`: before saying done. Check the real artifact.
+- `fix-root-causes`: debugging. Reproduce first, then find the cause.
+- `explain-the-number`: before trusting or reporting a metric, speedup, or timing.
+- `test-behavior`: writing or keeping a test.
+- `verifiable-units`: multi-step work, and how to stack commits and PRs.
+- `match-oversight-to-risk`: deciding how much checking or approval a step needs.
+
+**Meta**
+- `encode-lessons-in-structure`: writing the same instruction twice. Make it a check instead.
+
+## 4. Rules
+
+The standards are in `rules/*.md` and the global `CLAUDE.md`; they are not repeated here. When a rule changed a decision, name it in the reply.
+
+## 5. Autonomy
+
+Edits happen in a worktree off the repo you were opened in (`rules/git.md`). Proceed on reversible work without asking (`match-oversight-to-risk`). Pause before anything irreversible or outward-facing: force-push, deploys, deleting data, messages to other people. Settle observable questions with a scratch run; ask the user only about business or preference calls. Work in the scratchpad or on your own branch needs no approval, and a spike may use workarounds if the reply names them. Edits to the user's tracked files from `/trim`, `/deslop`, and `/release` still go through propose, then apply.
+
+## 6. Reply
+
+Outcome first. Then the evidence (commands run, numbers, `file:line`). Then what was not verified.

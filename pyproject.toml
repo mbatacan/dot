@@ -1,0 +1,76 @@
+[project]
+name = "dot"
+version = "0.2.0"
+description = "Python tooling for the dot repo: skill scripts, shared helpers, and harness export."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+    "matplotlib>=3.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+    "ruff>=0.6",
+    "ty>=0.0.1",
+]
+# Only needed by /mlflow-compare when reading a live experiment (not a CSV export).
+mlflow = [
+    "mlflow-skinny>=2.10",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Skill docs (SKILL.md, agents/*.md) contain illustrative Python code fences
+# that are examples, not executable code — ruff's markdown code-block
+# formatting would otherwise rewrite them on `ruff format .`.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+# Skill scripts live in skills/<name>/scripts/ with no package __init__.py, since they are
+# invoked standalone as `uv run python .../scripts/x.py`. Tests import them by module name
+# through [tool.pytest.ini_options] pythonpath, and ty resolves them through these roots.
+# Keep the two lists in sync.
+extra-paths = [
+    "skills/data-quality/scripts",
+    "skills/eda/scripts",
+    "skills/train/scripts",
+    "skills/data-clean/scripts",
+    "skills/model-test/scripts",
+    "skills/model-eval/scripts",
+    "skills/wait-for-reset/scripts",
+    "skills/map-out/scripts",
+    "scripts",
+    "skills/drift-check/scripts",
+    "skills/mlflow-compare/scripts",
+    "skills/stat-test/scripts",
+]
+
+[tool.ty.analysis]
+# Optional `mlflow` group: the check passes whether or not it is synced.
+allowed-unresolved-imports = ["mlflow", "mlflow.**"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+    "scripts",
+    "skills/data-quality/scripts",
+    "skills/eda/scripts",
+    "skills/train/scripts",
+    "skills/data-clean/scripts",
+    "skills/model-test/scripts",
+    "skills/model-eval/scripts",
+    "skills/wait-for-reset/scripts",
+    "skills/map-out/scripts",
+    "skills/drift-check/scripts",
+    "skills/mlflow-compare/scripts",
+    "skills/stat-test/scripts",
+]

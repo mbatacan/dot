@@ -1,0 +1,1577 @@
+{
+ "files": [
+  ".agents/skills",
+  ".claude-plugin/marketplace.json",
+  ".claude-plugin/plugin.json",
+  ".github/workflows/docs.yml",
+  ".gitignore",
+  ".python-version",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "CLAUDE.md",
+  "LICENSE",
+  "README.md",
+  "STRUCTURE.md",
+  "THIRD_PARTY_NOTICES.md",
+  "agents/ci-setup.md",
+  "agents/data-engineer.md",
+  "agents/data-scientist.md",
+  "agents/deploy-check.md",
+  "agents/experiment-analyst.md",
+  "agents/ml-engineer.md",
+  "agents/ml-planner.md",
+  "agents/ml-reviewer.md",
+  "agents/mlops-engineer.md",
+  "agents/pr-reviewer.md",
+  "agents/security-reviewer.md",
+  "agents/sql-reviewer.md",
+  "agents/test-runner.md",
+  "claude/CLAUDE.md",
+  "claude/settings.json",
+  "docs/extending.md",
+  "docs/index.md",
+  "docs/javascripts/mermaid.mjs",
+  "docs/map_out.graph.json",
+  "docs/map_out.md",
+  "docs/skills-map.md",
+  "docs/stylesheets/map.css",
+  "hooks/hooks.json",
+  "hooks/post-tool-docstring-check.py",
+  "hooks/post-tool-python-format.sh",
+  "hooks/post-tool-ts-check.sh",
+  "hooks/pre-tool-security.js",
+  "hooks/pre-tool-write-guard.js",
+  "install.sh",
+  "plugins/app-dev/.claude-plugin/plugin.json",
+  "plugins/app-dev/agents/web-reviewer.md",
+  "plugins/app-dev/skills/api-design/SKILL.md",
+  "plugins/app-dev/skills/api-design/references/checklist.md",
+  "plugins/app-dev/skills/app-deploy/SKILL.md",
+  "plugins/app-dev/skills/app-deploy/references/checklist.md",
+  "plugins/app-dev/skills/database-migrations/SKILL.md",
+  "plugins/app-dev/skills/database-migrations/references/checklist.md",
+  "plugins/app-dev/skills/docker-patterns/SKILL.md",
+  "plugins/app-dev/skills/docker-patterns/references/checklist.md",
+  "plugins/app-dev/skills/docker-patterns/references/templates.md",
+  "pyproject.toml",
+  "rules/concise.md",
+  "rules/databricks.md",
+  "rules/design.md",
+  "rules/git.md",
+  "rules/ml.md",
+  "rules/notebooks.md",
+  "rules/python.md",
+  "rules/sql.md",
+  "rules/stack.md",
+  "rules/typescript.md",
+  "rules/web.md",
+  "rules/work.md",
+  "scripts/check_harnesses.py",
+  "scripts/export_harnesses.py",
+  "scripts/git-hooks/pre-commit",
+  "scripts/git-hooks/refresh-install",
+  "skills/CLAUDE.md",
+  "skills/blast-radius/SKILL.md",
+  "skills/capture/SKILL.md",
+  "skills/capture/references/definition-of-done.md",
+  "skills/capture/references/interview.md",
+  "skills/capture/references/toolbox.md",
+  "skills/data-clean/SKILL.md",
+  "skills/data-clean/scripts/clean_profile.py",
+  "skills/data-pipeline/SKILL.md",
+  "skills/data-pipeline/references/checklist.md",
+  "skills/data-quality/SKILL.md",
+  "skills/data-quality/scripts/dq_checks.py",
+  "skills/deploy/SKILL.md",
+  "skills/deploy/references/checklist.md",
+  "skills/deploy/references/databricks.md",
+  "skills/deploy/references/verify-artifact.md",
+  "skills/deslop/SKILL.md",
+  "skills/deslop/references/code.md",
+  "skills/deslop/references/ml.md",
+  "skills/deslop/references/prose.md",
+  "skills/docs/SKILL.md",
+  "skills/docs/references/jsdoc.md",
+  "skills/docs/references/module-spec.md",
+  "skills/dot-mode/SKILL.md",
+  "skills/dot-mode/references/playbooks/analysis-readout.md",
+  "skills/dot-mode/references/playbooks/bug-fix.md",
+  "skills/dot-mode/references/playbooks/data-prep.md",
+  "skills/dot-mode/references/playbooks/delegation.md",
+  "skills/dot-mode/references/playbooks/deploy.md",
+  "skills/dot-mode/references/playbooks/ds-project.md",
+  "skills/dot-mode/references/playbooks/eval.md",
+  "skills/dot-mode/references/playbooks/fable-playbook.md",
+  "skills/dot-mode/references/playbooks/feature.md",
+  "skills/dot-mode/references/playbooks/features.md",
+  "skills/dot-mode/references/playbooks/investigation.md",
+  "skills/dot-mode/references/playbooks/long-run.md",
+  "skills/dot-mode/references/playbooks/model-hillclimb.md",
+  "skills/dot-mode/references/playbooks/monitor-drift.md",
+  "skills/dot-mode/references/playbooks/multi-phase-plan.md",
+  "skills/dot-mode/references/playbooks/new-repo.md",
+  "skills/dot-mode/references/playbooks/opening-a-pr.md",
+  "skills/dot-mode/references/playbooks/pause-safely.md",
+  "skills/dot-mode/references/playbooks/perf-issue.md",
+  "skills/dot-mode/references/playbooks/prototype.md",
+  "skills/dot-mode/references/playbooks/refactor.md",
+  "skills/dot-mode/references/playbooks/session-pickup.md",
+  "skills/dot-mode/references/playbooks/shipping.md",
+  "skills/dot-mode/references/playbooks/spike.md",
+  "skills/dot-mode/references/principles/attack-the-premise.md",
+  "skills/dot-mode/references/principles/boundary-discipline.md",
+  "skills/dot-mode/references/principles/build-the-lever.md",
+  "skills/dot-mode/references/principles/encode-lessons-in-structure.md",
+  "skills/dot-mode/references/principles/explain-the-number.md",
+  "skills/dot-mode/references/principles/fix-root-causes.md",
+  "skills/dot-mode/references/principles/make-it-idempotent.md",
+  "skills/dot-mode/references/principles/match-oversight-to-risk.md",
+  "skills/dot-mode/references/principles/model-the-data.md",
+  "skills/dot-mode/references/principles/prove-it-works.md",
+  "skills/dot-mode/references/principles/smallest-change.md",
+  "skills/dot-mode/references/principles/subtract-before-you-add.md",
+  "skills/dot-mode/references/principles/test-behavior.md",
+  "skills/dot-mode/references/principles/verifiable-units.md",
+  "skills/drift-check/SKILL.md",
+  "skills/drift-check/references/detector-selection.md",
+  "skills/drift-check/scripts/drift_report.py",
+  "skills/ds-flow/SKILL.md",
+  "skills/ds-flow/references/decision-log.md",
+  "skills/ds-flow/references/project-layout.md",
+  "skills/ds-flow/references/spec-template.md",
+  "skills/ds-flow/references/stages.md",
+  "skills/ds-ml-planning/SKILL.md",
+  "skills/ds-tech-review/SKILL.md",
+  "skills/ds-tech-review/references/checklist.md",
+  "skills/eda/SKILL.md",
+  "skills/eda/scripts/eda_report.py",
+  "skills/feature-engineering/SKILL.md",
+  "skills/feature-engineering/references/feature-audit.md",
+  "skills/feature-engineering/references/missing-values.md",
+  "skills/feature-engineering/references/techniques.md",
+  "skills/how/SKILL.md",
+  "skills/index/SKILL.md",
+  "skills/k8s-deploy/SKILL.md",
+  "skills/k8s-deploy/references/checklist.md",
+  "skills/k8s-deploy/references/manifests.md",
+  "skills/ketchup/SKILL.md",
+  "skills/learn/SKILL.md",
+  "skills/learn/references/workspace.md",
+  "skills/lint/SKILL.md",
+  "skills/lock-in/SKILL.md",
+  "skills/map-out/SKILL.md",
+  "skills/map-out/references/diagrams.md",
+  "skills/map-out/scripts/repo_graph.py",
+  "skills/map-out/site/docs/javascripts/mermaid.mjs",
+  "skills/map-out/site/docs/stylesheets/map.css",
+  "skills/map-out/site/zensical.toml",
+  "skills/ml-architect/SKILL.md",
+  "skills/ml-architect/references/designing-ml-systems.md",
+  "skills/ml-review/SKILL.md",
+  "skills/ml-review/references/checklist.md",
+  "skills/mlflow-compare/SKILL.md",
+  "skills/mlflow-compare/scripts/compare_runs.py",
+  "skills/model-dev/SKILL.md",
+  "skills/model-dev/references/hillclimb.md",
+  "skills/model-dev/references/template.md",
+  "skills/model-eval/SKILL.md",
+  "skills/model-eval/references/calibration.md",
+  "skills/model-eval/references/metric-checklist.md",
+  "skills/model-eval/scripts/eval_report.py",
+  "skills/model-test/SKILL.md",
+  "skills/model-test/scripts/generate_model_tests.py",
+  "skills/model-toolbelt/SKILL.md",
+  "skills/notebook-clean/SKILL.md",
+  "skills/pr-description/SKILL.md",
+  "skills/pr-description/references/template.md",
+  "skills/reflect/SKILL.md",
+  "skills/release/SKILL.md",
+  "skills/review/SKILL.md",
+  "skills/review/references/checklist.md",
+  "skills/setup-precommit/SKILL.md",
+  "skills/sql-review/SKILL.md",
+  "skills/sql-review/references/checklist.md",
+  "skills/stat-test/SKILL.md",
+  "skills/stat-test/references/test-selection.md",
+  "skills/stat-test/scripts/checks.py",
+  "skills/stat-test/scripts/plots.py",
+  "skills/stat-test/scripts/stat_test.py",
+  "skills/tap-in/SKILL.md",
+  "skills/test/SKILL.md",
+  "skills/tidy/SKILL.md",
+  "skills/tidy/references/checklist.md",
+  "skills/tidy/references/fixes.md",
+  "skills/train/SKILL.md",
+  "skills/train/scripts/parse_metrics.py",
+  "skills/trim/SKILL.md",
+  "skills/uv-setup/SKILL.md",
+  "skills/wait-for-reset/SKILL.md",
+  "skills/wait-for-reset/scripts/compute_wait.py",
+  "skills/why/SKILL.md",
+  "skills/wtf/SKILL.md",
+  "tests/__init__.py",
+  "tests/scripts/test_export_harnesses.py",
+  "tests/scripts/test_harness_exports.py",
+  "tests/scripts/test_install.py",
+  "tests/skills/test_clean_profile.py",
+  "tests/skills/test_compare_runs.py",
+  "tests/skills/test_compute_wait.py",
+  "tests/skills/test_dq_checks.py",
+  "tests/skills/test_drift_report.py",
+  "tests/skills/test_eda_report.py",
+  "tests/skills/test_eval_report.py",
+  "tests/skills/test_generate_model_tests.py",
+  "tests/skills/test_load_table.py",
+  "tests/skills/test_parse_metrics.py",
+  "tests/skills/test_repo_graph.py",
+  "tests/skills/test_stat_test.py",
+  "tests/test_agent_reports.py",
+  "tests/test_definition_of_done.py",
+  "tests/test_dot_mode.py",
+  "tests/test_frontmatter.py",
+  "tests/test_next_step.py",
+  "tests/test_no_import_hacks.py",
+  "tests/test_skill_examples.py",
+  "tests/test_skills_map.py",
+  "tests/test_versions.py",
+  "uv.lock",
+  "vim/.vimrc",
+  "zensical.toml"
+ ],
+ "modules": {
+  "hooks/post-tool-docstring-check.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "has_docstring",
+     "line": 14
+    },
+    {
+     "name": "check_missing_docstrings",
+     "line": 24
+    },
+    {
+     "name": "main",
+     "line": 48
+    }
+   ],
+   "entry_point": true
+  },
+  "scripts/check_harnesses.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "expected_skill_dirs",
+     "line": 21
+    },
+    {
+     "name": "check",
+     "line": 29
+    },
+    {
+     "name": "check_claude",
+     "line": 36
+    },
+    {
+     "name": "check_shared_skills",
+     "line": 51
+    },
+    {
+     "name": "check_generated_exports",
+     "line": 60
+    },
+    {
+     "name": "check_opencode_skills",
+     "line": 83
+    }
+   ],
+   "entry_point": true
+  },
+  "scripts/export_harnesses.py": {
+   "imports": [],
+   "classes": [
+    {
+     "name": "Agent",
+     "line": 25,
+     "bases": [],
+     "methods": []
+    }
+   ],
+   "functions": [
+    {
+     "name": "parse_agent",
+     "line": 34
+    },
+    {
+     "name": "to_codex_toml",
+     "line": 65
+    },
+    {
+     "name": "to_opencode_md",
+     "line": 86
+    },
+    {
+     "name": "flatten_instructions",
+     "line": 99
+    },
+    {
+     "name": "find_agent_files",
+     "line": 129
+    },
+    {
+     "name": "write_generated",
+     "line": 150
+    },
+    {
+     "name": "main",
+     "line": 164
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/data-clean/scripts/clean_profile.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 18
+    },
+    {
+     "name": "suggest_null_strategy",
+     "line": 34
+    },
+    {
+     "name": "find_outlier_candidates",
+     "line": 56
+    },
+    {
+     "name": "find_numeric_looking_objects",
+     "line": 79
+    },
+    {
+     "name": "build_report",
+     "line": 91
+    },
+    {
+     "name": "main",
+     "line": 131
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/data-quality/scripts/dq_checks.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 19
+    },
+    {
+     "name": "check_row_count",
+     "line": 35
+    },
+    {
+     "name": "check_key_uniqueness",
+     "line": 44
+    },
+    {
+     "name": "check_nulls",
+     "line": 55
+    },
+    {
+     "name": "check_dtype_stability",
+     "line": 69
+    },
+    {
+     "name": "check_schema_diff",
+     "line": 81
+    },
+    {
+     "name": "main",
+     "line": 105
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/drift-check/scripts/drift_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 23
+    },
+    {
+     "name": "severity",
+     "line": 39
+    },
+    {
+     "name": "numeric_psi",
+     "line": 53
+    },
+    {
+     "name": "categorical_psi",
+     "line": 65
+    },
+    {
+     "name": "holm",
+     "line": 76
+    },
+    {
+     "name": "chi2_pvalue",
+     "line": 88
+    },
+    {
+     "name": "classifier_drift",
+     "line": 100
+    },
+    {
+     "name": "drift_report",
+     "line": 131
+    },
+    {
+     "name": "main",
+     "line": 167
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/eda/scripts/eda_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 16
+    },
+    {
+     "name": "build_report",
+     "line": 32
+    },
+    {
+     "name": "main",
+     "line": 121
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/map-out/scripts/repo_graph.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "tracked_files",
+     "line": 11
+    },
+    {
+     "name": "module_names",
+     "line": 19
+    },
+    {
+     "name": "imported_names",
+     "line": 30
+    },
+    {
+     "name": "is_main_guard",
+     "line": 45
+    },
+    {
+     "name": "build_graph",
+     "line": 55
+    },
+    {
+     "name": "changed_modules",
+     "line": 124
+    },
+    {
+     "name": "main",
+     "line": 130
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/mlflow-compare/scripts/compare_runs.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 19
+    },
+    {
+     "name": "rank_runs",
+     "line": 35
+    },
+    {
+     "name": "diff_params",
+     "line": 45
+    },
+    {
+     "name": "flag_suspicious",
+     "line": 52
+    },
+    {
+     "name": "load_runs",
+     "line": 77
+    },
+    {
+     "name": "main",
+     "line": 86
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/model-eval/scripts/eval_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 29
+    },
+    {
+     "name": "detect_task",
+     "line": 45
+    },
+    {
+     "name": "classification_metrics",
+     "line": 54
+    },
+    {
+     "name": "regression_metrics",
+     "line": 68
+    },
+    {
+     "name": "calibration_report",
+     "line": 80
+    },
+    {
+     "name": "check_probabilities",
+     "line": 95
+    },
+    {
+     "name": "expected_calibration_error",
+     "line": 106
+    },
+    {
+     "name": "calibration_metrics",
+     "line": 119
+    },
+    {
+     "name": "calibration_by_slice",
+     "line": 136
+    },
+    {
+     "name": "reliability_plot",
+     "line": 148
+    },
+    {
+     "name": "slice_breakdown",
+     "line": 173
+    },
+    {
+     "name": "worst_errors",
+     "line": 190
+    },
+    {
+     "name": "report_caveats",
+     "line": 200
+    },
+    {
+     "name": "build_report",
+     "line": 230
+    },
+    {
+     "name": "main",
+     "line": 268
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/model-test/scripts/generate_model_tests.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "build_test_file",
+     "line": 87
+    },
+    {
+     "name": "main",
+     "line": 92
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/stat-test/scripts/checks.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "normality",
+     "line": 13
+    },
+    {
+     "name": "equal_variance",
+     "line": 33
+    },
+    {
+     "name": "independence_flags",
+     "line": 39
+    },
+    {
+     "name": "holm",
+     "line": 58
+    },
+    {
+     "name": "bootstrap_ci",
+     "line": 70
+    },
+    {
+     "name": "cliffs_delta",
+     "line": 96
+    },
+    {
+     "name": "paired_rank_biserial",
+     "line": 103
+    },
+    {
+     "name": "cohens_d",
+     "line": 113
+    },
+    {
+     "name": "epsilon_squared",
+     "line": 121
+    },
+    {
+     "name": "eta_squared",
+     "line": 126
+    },
+    {
+     "name": "omega_squared",
+     "line": 134
+    },
+    {
+     "name": "cramers_v",
+     "line": 145
+    },
+    {
+     "name": "kendalls_w",
+     "line": 158
+    },
+    {
+     "name": "correlation_ratio",
+     "line": 163
+    }
+   ],
+   "entry_point": false
+  },
+  "skills/stat-test/scripts/plots.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "hist_qq",
+     "line": 27
+    },
+    {
+     "name": "group_box",
+     "line": 40
+    },
+    {
+     "name": "group_qq",
+     "line": 53
+    },
+    {
+     "name": "residual_diagnostics",
+     "line": 63
+    },
+    {
+     "name": "interaction_plot",
+     "line": 76
+    },
+    {
+     "name": "corr_heatmap",
+     "line": 89
+    },
+    {
+     "name": "scatter",
+     "line": 104
+    },
+    {
+     "name": "fold_scores",
+     "line": 114
+    }
+   ],
+   "entry_point": false
+  },
+  "skills/stat-test/scripts/stat_test.py": {
+   "imports": [],
+   "classes": [
+    {
+     "name": "Report",
+     "line": 47,
+     "bases": [],
+     "methods": []
+    }
+   ],
+   "functions": [
+    {
+     "name": "load_table",
+     "line": 30
+    },
+    {
+     "name": "render",
+     "line": 56
+    },
+    {
+     "name": "distribution",
+     "line": 142
+    },
+    {
+     "name": "groups",
+     "line": 350
+    },
+    {
+     "name": "anova",
+     "line": 544
+    },
+    {
+     "name": "correlate",
+     "line": 845
+    },
+    {
+     "name": "models",
+     "line": 912
+    },
+    {
+     "name": "main",
+     "line": 1094
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/train/scripts/parse_metrics.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "find_key_value_metrics",
+     "line": 17
+    },
+    {
+     "name": "find_json_metrics",
+     "line": 29
+    },
+    {
+     "name": "find_tracking_urls",
+     "line": 34
+    },
+    {
+     "name": "find_artifact_mentions",
+     "line": 44
+    },
+    {
+     "name": "build_summary",
+     "line": 49
+    },
+    {
+     "name": "main",
+     "line": 81
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/wait-for-reset/scripts/compute_wait.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "parse_duration",
+     "line": 17
+    },
+    {
+     "name": "parse_retry_after",
+     "line": 36
+    },
+    {
+     "name": "seconds_until",
+     "line": 64
+    },
+    {
+     "name": "main",
+     "line": 88
+    }
+   ],
+   "entry_point": true
+  },
+  "tests/__init__.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [],
+   "entry_point": false
+  },
+  "tests/scripts/test_export_harnesses.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_parse_agent_splits_frontmatter_and_body",
+     "line": 27
+    },
+    {
+     "name": "test_parse_agent_missing_name_raises",
+     "line": 35
+    },
+    {
+     "name": "test_codex_toml_round_trips_and_inherits_model",
+     "line": 40
+    },
+    {
+     "name": "test_codex_toml_editor_has_no_sandbox_line",
+     "line": 51
+    },
+    {
+     "name": "test_codex_toml_model_and_effort_only_when_given",
+     "line": 56
+    },
+    {
+     "name": "test_opencode_md_read_only_denies_edit",
+     "line": 62
+    },
+    {
+     "name": "test_opencode_md_editor_has_no_permission_block",
+     "line": 71
+    },
+    {
+     "name": "test_flatten_inlines_rules_and_drops_import_lines",
+     "line": 76
+    },
+    {
+     "name": "test_flatten_work_profile_appends_work_rules_only_when_asked",
+     "line": 88
+    },
+    {
+     "name": "test_flatten_unknown_profile_raises",
+     "line": 96
+    },
+    {
+     "name": "test_flatten_missing_rule_file_raises",
+     "line": 101
+    },
+    {
+     "name": "test_write_generated_new_unchanged_and_changed",
+     "line": 106
+    },
+    {
+     "name": "test_find_agent_files_defaults_to_core_only",
+     "line": 124
+    },
+    {
+     "name": "test_find_agent_files_includes_named_plugin",
+     "line": 130
+    },
+    {
+     "name": "test_find_agent_files_unknown_plugin_raises",
+     "line": 136
+    },
+    {
+     "name": "test_find_agent_files_duplicate_name_raises",
+     "line": 142
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/scripts/test_harness_exports.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_exports_are_valid_for_codex_and_opencode",
+     "line": 12
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/scripts/test_install.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_install_refuses_real_home_from_worktree",
+     "line": 35
+    },
+    {
+     "name": "test_install_links_backs_up_and_restores",
+     "line": 51
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_clean_profile.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_suggest_null_strategy_no_nulls",
+     "line": 9
+    },
+    {
+     "name": "test_suggest_null_strategy_high_null_suggests_drop",
+     "line": 13
+    },
+    {
+     "name": "test_suggest_null_strategy_numeric_suggests_median",
+     "line": 17
+    },
+    {
+     "name": "test_suggest_null_strategy_categorical_suggests_mode",
+     "line": 21
+    },
+    {
+     "name": "test_find_outlier_candidates",
+     "line": 25
+    },
+    {
+     "name": "test_find_outlier_candidates_none_when_constant",
+     "line": 31
+    },
+    {
+     "name": "test_find_numeric_looking_objects",
+     "line": 36
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_compare_runs.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "make_runs",
+     "line": 6
+    },
+    {
+     "name": "test_rank_runs_max_orders_best_first",
+     "line": 20
+    },
+    {
+     "name": "test_rank_runs_min_orders_lowest_first",
+     "line": 25
+    },
+    {
+     "name": "test_rank_runs_unknown_metric_raises",
+     "line": 30
+    },
+    {
+     "name": "test_diff_params_only_returns_varying_params",
+     "line": 35
+    },
+    {
+     "name": "test_flag_suspicious_reports_each_reason",
+     "line": 41
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_compute_wait.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_parse_duration_minutes",
+     "line": 9
+    },
+    {
+     "name": "test_parse_duration_hours_and_minutes",
+     "line": 13
+    },
+    {
+     "name": "test_parse_duration_seconds_only",
+     "line": 17
+    },
+    {
+     "name": "test_parse_duration_invalid_raises",
+     "line": 21
+    },
+    {
+     "name": "test_parse_retry_after_delta_seconds",
+     "line": 26
+    },
+    {
+     "name": "test_parse_retry_after_http_date",
+     "line": 30
+    },
+    {
+     "name": "test_parse_retry_after_past_date_clamps_to_zero",
+     "line": 35
+    },
+    {
+     "name": "test_parse_retry_after_invalid_raises",
+     "line": 40
+    },
+    {
+     "name": "test_seconds_until_future_timestamp",
+     "line": 45
+    },
+    {
+     "name": "test_seconds_until_past_timestamp_clamps_to_zero",
+     "line": 49
+    },
+    {
+     "name": "test_seconds_until_naive_timestamp_assumed_utc",
+     "line": 53
+    },
+    {
+     "name": "test_seconds_until_invalid_raises",
+     "line": 57
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_dq_checks.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_check_row_count_pass",
+     "line": 11
+    },
+    {
+     "name": "test_check_row_count_fail",
+     "line": 15
+    },
+    {
+     "name": "test_check_row_count_skip_without_expected",
+     "line": 19
+    },
+    {
+     "name": "test_check_key_uniqueness_pass",
+     "line": 23
+    },
+    {
+     "name": "test_check_key_uniqueness_fail_on_dupes",
+     "line": 28
+    },
+    {
+     "name": "test_check_key_uniqueness_missing_column",
+     "line": 33
+    },
+    {
+     "name": "test_check_nulls_flags_above_threshold",
+     "line": 38
+    },
+    {
+     "name": "test_check_nulls_clean",
+     "line": 44
+    },
+    {
+     "name": "test_check_dtype_stability_flags_numeric_looking_object",
+     "line": 49
+    },
+    {
+     "name": "test_check_schema_diff_no_snapshot",
+     "line": 55
+    },
+    {
+     "name": "test_check_schema_diff_detects_added_column",
+     "line": 61
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_drift_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_numeric_psi_identical_is_near_zero",
+     "line": 6
+    },
+    {
+     "name": "test_numeric_psi_shifted_is_high",
+     "line": 11
+    },
+    {
+     "name": "test_categorical_psi_flags_shift",
+     "line": 18
+    },
+    {
+     "name": "test_severity_thresholds",
+     "line": 24
+    },
+    {
+     "name": "test_drift_report_flags_unseen_category_and_null_delta",
+     "line": 30
+    },
+    {
+     "name": "test_drift_report_only_compares_shared_columns",
+     "line": 38
+    },
+    {
+     "name": "test_chi2_flags_shifted_categorical_only",
+     "line": 44
+    },
+    {
+     "name": "test_cvm_flags_shifted_numeric_column",
+     "line": 53
+    },
+    {
+     "name": "test_holm_adjusted_is_never_below_raw",
+     "line": 60
+    },
+    {
+     "name": "test_classifier_drift_separates_shifted_from_identical_distribution",
+     "line": 68
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_eda_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_build_report_basic",
+     "line": 5
+    },
+    {
+     "name": "test_build_report_flags_constant_column",
+     "line": 16
+    },
+    {
+     "name": "test_build_report_with_target",
+     "line": 25
+    },
+    {
+     "name": "test_build_report_missing_target_column",
+     "line": 36
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_eval_report.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_detect_task_classification",
+     "line": 19
+    },
+    {
+     "name": "test_detect_task_regression",
+     "line": 24
+    },
+    {
+     "name": "test_classification_metrics_perfect_predictions",
+     "line": 29
+    },
+    {
+     "name": "test_regression_metrics_perfect_predictions",
+     "line": 36
+    },
+    {
+     "name": "test_calibration_report_no_yprob_column",
+     "line": 43
+    },
+    {
+     "name": "test_slice_breakdown",
+     "line": 49
+    },
+    {
+     "name": "test_calibrated_probabilities_have_low_ece_and_positive_skill",
+     "line": 68
+    },
+    {
+     "name": "test_overconfident_probabilities_have_larger_ece",
+     "line": 74
+    },
+    {
+     "name": "test_brier_matches_hand_calculation_and_base_rate_has_zero_skill",
+     "line": 80
+    },
+    {
+     "name": "test_calibration_rejects_multiclass_target",
+     "line": 88
+    },
+    {
+     "name": "test_calibration_rejects_out_of_range_probabilities",
+     "line": 94
+    },
+    {
+     "name": "test_calibration_by_slice_reports_n_per_slice",
+     "line": 100
+    },
+    {
+     "name": "test_reliability_plot_writes_png",
+     "line": 107
+    },
+    {
+     "name": "test_detect_task_float_encoded_labels_are_classification",
+     "line": 112
+    },
+    {
+     "name": "test_slice_breakdown_shows_recall_so_an_imbalanced_slice_is_not_hidden",
+     "line": 117
+    },
+    {
+     "name": "test_slice_breakdown_uses_the_averaging_of_the_full_data",
+     "line": 130
+    },
+    {
+     "name": "test_slice_breakdown_keeps_rows_with_a_missing_slice_value",
+     "line": 139
+    },
+    {
+     "name": "test_string_labels_are_classification",
+     "line": 151
+    },
+    {
+     "name": "test_task_flag_overrides_inference_and_drops_the_inferred_note",
+     "line": 156
+    },
+    {
+     "name": "test_multiclass_with_y_prob_reports_instead_of_raising",
+     "line": 163
+    },
+    {
+     "name": "test_report_flags_small_slices_and_constant_probabilities",
+     "line": 176
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_generate_model_tests.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_build_test_file_substitutes_module_and_fn",
+     "line": 4
+    },
+    {
+     "name": "test_build_test_file_includes_regression_gate_todo",
+     "line": 11
+    },
+    {
+     "name": "test_build_test_file_custom_predict_fn_name",
+     "line": 17
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_load_table.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_loads_csv_and_parquet",
+     "line": 24
+    },
+    {
+     "name": "test_unsupported_extension_raises",
+     "line": 33
+    },
+    {
+     "name": "test_missing_file_raises",
+     "line": 40
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_parse_metrics.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_find_key_value_metrics_equals_form",
+     "line": 9
+    },
+    {
+     "name": "test_find_key_value_metrics_colon_form",
+     "line": 14
+    },
+    {
+     "name": "test_find_key_value_metrics_ignores_non_metric_kv",
+     "line": 19
+    },
+    {
+     "name": "test_find_tracking_urls_mlflow",
+     "line": 24
+    },
+    {
+     "name": "test_find_tracking_urls_none_found",
+     "line": 30
+    },
+    {
+     "name": "test_find_artifact_mentions",
+     "line": 35
+    },
+    {
+     "name": "test_build_summary_full",
+     "line": 42
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_repo_graph.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "make_repo",
+     "line": 26
+    },
+    {
+     "name": "test_graph_holds_imports_classes_entry_points_and_ranking",
+     "line": 36
+    },
+    {
+     "name": "test_check_reports_modules_whose_structure_changed",
+     "line": 50
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_stat_test.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_normality_passes_normal_and_fails_lognormal",
+     "line": 21
+    },
+    {
+     "name": "test_holm_matches_hand_computed",
+     "line": 27
+    },
+    {
+     "name": "test_independence_flags_repeated_ids",
+     "line": 32
+    },
+    {
+     "name": "test_identical_distributions_not_significant",
+     "line": 41
+    },
+    {
+     "name": "test_shifted_skewed_uses_mann_whitney_with_correct_sign",
+     "line": 48
+    },
+    {
+     "name": "test_auto_uses_welch_on_normal_but_stays_nonparametric_on_skewed",
+     "line": 57
+    },
+    {
+     "name": "test_three_groups_kruskal_with_holm_pairwise",
+     "line": 67
+    },
+    {
+     "name": "test_auto_three_normal_groups_picks_anova_or_alexander_govern",
+     "line": 85
+    },
+    {
+     "name": "test_paired_uses_wilcoxon",
+     "line": 99
+    },
+    {
+     "name": "test_sparse_two_by_two_uses_fisher",
+     "line": 114
+    },
+    {
+     "name": "test_zero_one_value_is_tested_as_a_proportion_with_rates",
+     "line": 120
+    },
+    {
+     "name": "test_small_group_raises",
+     "line": 131
+    },
+    {
+     "name": "test_missing_column_raises",
+     "line": 137
+    },
+    {
+     "name": "test_anova_detects_planted_interaction_and_writes_plots",
+     "line": 155
+    },
+    {
+     "name": "test_anova_handles_hostile_column_names_without_evaluating_them",
+     "line": 163
+    },
+    {
+     "name": "test_anova_falls_back_to_kruskal_on_skewed_data",
+     "line": 171
+    },
+    {
+     "name": "test_monotone_nonlinear_gets_high_spearman_and_independent_is_null",
+     "line": 181
+    },
+    {
+     "name": "test_correlate_mixed_types",
+     "line": 192
+    },
+    {
+     "name": "test_distribution_prefers_lognormal_for_lognormal_data",
+     "line": 204
+    },
+    {
+     "name": "test_clearly_better_model_is_significant_on_folds",
+     "line": 216
+    },
+    {
+     "name": "test_wilcoxon_floor_note_with_five_folds",
+     "line": 225
+    },
+    {
+     "name": "test_auto_without_ratio_raises",
+     "line": 231
+    },
+    {
+     "name": "test_mcnemar_on_known_disagreement",
+     "line": 237
+    },
+    {
+     "name": "test_groups_notes_excluded_missing_rows",
+     "line": 257
+    },
+    {
+     "name": "test_groups_without_missing_adds_no_note",
+     "line": 265
+    },
+    {
+     "name": "test_anova_notes_excluded_missing_rows",
+     "line": 271
+    },
+    {
+     "name": "test_correlate_notes_pairwise_deletion",
+     "line": 277
+    },
+    {
+     "name": "test_distribution_notes_missing_values",
+     "line": 285
+    },
+    {
+     "name": "test_models_notes_missing_fold_scores",
+     "line": 292
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_agent_reports.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_every_agent_report_ends_with_evidence_and_not_verified",
+     "line": 6
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_definition_of_done.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_key_skills_have_five_to_ten_numbered_checks",
+     "line": 11
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_dot_mode.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_every_playbook_and_principle_is_in_the_table",
+     "line": 8
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_frontmatter.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_frontmatter_is_strict_yaml",
+     "line": 19
+    },
+    {
+     "name": "test_skill_meets_opencode_rules",
+     "line": 31
+    },
+    {
+     "name": "test_skill_names_are_unique",
+     "line": 41
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_next_step.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_stage_skill_ends_with_a_next_step",
+     "line": 14
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_no_import_hacks.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_no_sys_path_edits_chdir_or_shared_imports",
+     "line": 9
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_skill_examples.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_skill_works_with_no_argument_and_shows_examples",
+     "line": 10
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_skills_map.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_every_skill_and_agent_is_in_the_skills_map",
+     "line": 6
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_versions.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_version_strings_match",
+     "line": 8
+    },
+    {
+     "name": "test_changelog_has_current_version",
+     "line": 18
+    }
+   ],
+   "entry_point": false
+  }
+ },
+ "most_imported": [],
+ "unparsable": []
+}

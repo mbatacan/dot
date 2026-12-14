@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "model": "opusplan",
+  "worktree": {
+    "baseRef": "head"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "npx -y ccstatusline@latest",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "databricks@claude-plugins-official": true,
+    "ds-lifecycle@dot": true,
+    "security-guidance@claude-plugins-official": true
+  },
+  "effortLevel": "medium",
+  "askUserQuestionTimeout": "never",
+  "pluginConfigs": {
+    "agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  },
+  "theme": "dark",
+  "editorMode": "vim",
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "attribution": {
+    "pr": "",
+    "sessionUrl": false
+  },
+  "advisorModel": "opus"
+}

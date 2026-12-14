@@ -1,0 +1,15 @@
+{
+  "name": "ds-lifecycle",
+  "description": "Full data science lifecycle toolkit: data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, deployment, ML architecture, and DS-specific code/technical review.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Matt Batacan"
+  },
+  "keywords": [
+    "data-science",
+    "machine-learning",
+    "eda",
+    "mlops",
+    "code-review"
+  ]
+}
