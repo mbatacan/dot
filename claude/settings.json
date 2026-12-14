@@ -6,11 +6,6 @@
   "worktree": {
     "baseRef": "head"
   },
-  "statusLine": {
-    "type": "command",
-    "command": "npx -y ccstatusline@latest",
-    "padding": 0
-  },
   "enabledPlugins": {
     "databricks@claude-plugins-official": true,
     "ds-lifecycle@dot": true,
@@ -27,8 +22,6 @@
   },
   "theme": "dark",
   "editorMode": "vim",
-  "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true,
   "attribution": {
     "pr": "",
     "sessionUrl": false

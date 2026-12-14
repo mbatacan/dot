@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- The shared `claude/settings.json` no longer turns on remote control, push notifications, or a status line.
 - Agents now work in a git worktree by default, branched from the current `HEAD` of the repo they were opened in.
 - `deploy-check`, `ci-setup`, `pr-reviewer`, and `/test` use uv, ruff, and ty in place of Poetry, black, and mypy.
 - Added third-party notices for the skills adapted from mattpocock/skills.
