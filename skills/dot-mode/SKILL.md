@@ -62,6 +62,7 @@ First ask: is this a question that only wants to know how something is computed 
 
 | Trigger | Use |
 |---|---|
+| Several features, or steps that need their own sessions | `/huddle` (suggest it; the user runs it) |
 | Changing code you do not know | `/how` |
 | A plan or design with open decisions | `/lock-in` |
 | Questions only an owner or expert can answer | `/tap-in` |

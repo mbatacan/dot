@@ -56,6 +56,7 @@ flowchart LR
   S7 -.->|drift, label noise| S2
   S7 -.->|calibration decay| S4
   ds-flow{{"ds-flow: stage and next step"}} -.-> S1
+  huddle{{"huddle: hands stages to workers"}} -.-> S1
 ```
 
 Rounded boxes are agents; the rest are skills.

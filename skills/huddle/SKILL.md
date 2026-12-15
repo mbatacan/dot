@@ -1,0 +1,104 @@
+---
+name: huddle
+description: >-
+  Orchestrate workers from the main checkout: break each goal or feature into steps, hand each step to a
+  worker session or agent in its own worktree, check what comes back, send follow-ups, and draft the
+  PR. User-triggered. Usage: /huddle <goal or features> | /huddle status
+disable-model-invocation: true
+---
+
+Huddle: $ARGUMENTS
+
+No argument: use the goals in the conversation. If there are none, ask for them.
+
+Examples:
+- `/huddle`
+- `/huddle test whether usage trend features improve the churn model`
+- `/huddle add a Kiro export, and run tests on pull requests`
+- `/huddle status`
+
+`status` reads the plan files and reports each step: done, running, blocked, or waiting on the user. Change nothing.
+
+You plan, hand out, and check. You do not edit the repo's files.
+
+Run this session on `opus`: it writes the goals and judges the reports. If it is on another model (`opusplan` runs Sonnet outside plan mode), say so and suggest `/model opus` before starting.
+
+## 1. Lock in the results
+
+Before planning, settle what the user wants to get back, following `skills/lock-in/SKILL.md`: rounds of questions, each with your recommended answer. Read the repo and `docs/ml_spec.md` first and ask only what they do not answer:
+
+- what each goal must produce: code, a finding, a model, a report, a PR
+- how to judge it: the check or metric, the baseline, and what result changes the decision
+- what the results should look like: tables, figures, diagrams, and where they go
+- what is off limits
+
+## 2. Break it down
+
+For each goal, pick the playbook the way `dot-mode` does, then write steps that each end in a check.
+
+- Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`rules/work.md`).
+- Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.
+
+## 3. Get one OK
+
+Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.
+
+## 4. Hand out
+
+Write each brief from `references/report.md`, naming an absolute report path beside `plan.md`. Every Claude worker's brief starts with `/ds-lifecycle:dot-mode `, so it runs dot-mode and picks its playbooks. Codex cannot run that command: give it the full path of `skills/dot-mode/SKILL.md` and of each playbook. Put the repo's test, lint, format, and type commands in each done check. At most two workers at once, one worktree and branch each. Each worker may use two helpers. A step that builds on another starts from that step's branch: make its worktree yourself (`git worktree add -b <branch> <path> <that branch>`) and launch with `claude -p`, since `--worktree` starts from the main checkout's `HEAD`. Ignored files are not copied into worktrees and relative paths break there: when the config names data or a local MLflow store, write a copy with absolute paths in the state folder and name it in the brief. For data work, the data stage writes the test rows to their own file, and every later worker is denied it with `--deny-read`. That covers Claude workers only, not Codex, your subagents, or you.
+
+First write the worker settings, once per goal, from the main checkout. `--deny-read` needs the file to exist, so a data stage gets settings without it: write them again, with it, once the stage has written the test file.
+
+```bash
+uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/huddle/scripts/worker_settings.py" \
+  --repo . --state-dir ~/.huddle/<repo>/<goal> --allow-domain <host> --deny-read <test data>
+```
+
+It turns on a sandbox that must start, and a guard that blocks pushes, deploys, secret files, skipped commit hooks, new sessions, and a third helper. Never start a Claude worker without it, and never loosen it to get a step through.
+
+Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch, and `--max-budget-usd <n>` on `claude -p`, with `<n>` shown in the plan for approval.
+
+| Worker | How |
+|---|---|
+| Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Watch with `claude agents`; end with `claude stop <id>`. The repo must have been trusted once. |
+| Claude, repo not trusted yet | Make the worktree yourself, then in it `claude -p --model <model> --max-budget-usd <n> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
+| Codex builder | Make the worktree yourself (`git worktree add -b <branch> <path>`), then `codex exec -C <path> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
+| Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
+| Codex reviewer | `codex exec -C <worktree> -s read-only -o <report> "<brief>"` |
+| A few tool calls | A subagent, per `skills/dot-mode/references/playbooks/delegation.md`. |
+
+If a check cannot run inside the sandbox, run it yourself after reading the diff. Do not widen the sandbox to fit it.
+
+A session started from the app cannot take `--settings`: use it only when the user is watching. A background worker runs under the user's default permission mode. If that is plan mode, expect it to wait for approval before editing: say so, and let the user choose the mode. If a worker cannot start or stalls, say which and why. Do not quietly do its step yourself.
+
+## 5. Check and escalate
+
+A status is a claim. Reject a report whose sandbox probe did not fail or whose guard probe was not refused.
+
+- `DONE`: read the diff, then run the `DONE WHEN` check yourself (it runs the worker's code outside the sandbox, so point any tracking at a throwaway store). Then have a read-only reviewer that did not write the change read the diff. Also read the diff for a check that was weakened: a deleted or skipped test, a changed threshold or split.
+- `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
+  - make the goal or the missing fact clearer
+  - get a second opinion from the Codex reviewer
+  - move a `haiku` reader to `sonnet`
+- Still stuck: stop that step, keep the others running, and ask the user with the goal, what was tried, the blocker, and the option you recommend.
+
+Ask the user at once, without an attempt, when the step would delete data, change the goal or its `DONE WHEN`, touch files outside its scope, read the test set, or concerns security.
+
+A data stage is done when each box in its `spec-template.md` checkpoint is checked or marked `N/A` with a reason. List any box still open in the final table and the PR, and ask before a later step builds on it.
+
+A `claude -p` run that hit the usage limit or its budget can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
+
+Update `plan.md` after each report, then start the steps that were waiting.
+
+## 6. Hand to the user
+
+One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Run `/pr-description` from that worktree, not the main checkout, adding the review aids in `references/report.md` under Results. Push, open, and merge only on the user's yes. Send their review comments to the worker that wrote the code.
+
+## Definition of done
+
+1. Every step in `plan.md` is done, blocked with a reason, or dropped with a reason.
+2. Every done step has a report with a command and its output.
+3. One claimed check per report was rerun here.
+4. The draft PR lists what to look at first and what was not verified.
+5. Every Claude worker ran with the worker settings, and its probe failed.
+6. Nothing was pushed or merged without a yes.

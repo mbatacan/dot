@@ -43,6 +43,7 @@ dot/
 | `deslop` | — | ✓ | Find stock phrases, narrating comments, and unsupported claims; propose rewrites, apply on approval |
 | `docs` | — | ✓ | Docstrings sized to the function, module specs, doc drift check |
 | `dot-mode` | — | ✓ | Task router: picks a playbook, routes to skills, sets autonomy and reply format (user-triggered) |
+| `huddle` | — | ✓ | Break goals into steps, hand them to workers in worktrees, check reports, draft the PR (user-triggered) |
 | `drift-check` | ✓ | — | PSI, KS test, null-rate delta, unseen categories between a reference and a current table |
 | `ds-flow` | — | ✓ | Guided flow through a project: reads `docs/ml_spec.md`, checks the current stage's checkpoint, names the next skills; spec template and stage playbook in `references/` |
 | `ds-ml-planning` | — | — | Experiment plan written into `docs/ml_spec.md`: framing, split strategy, leakage risks, baselines, MLflow |

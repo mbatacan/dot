@@ -30,6 +30,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 - `/model-eval` report: float-encoded 0.0/1.0 labels are treated as classification, slice tables show every metric with the full data's averaging, and rows with a missing slice value are kept.
 
 ### Added
+- `/huddle`: break goals into steps, hand each to a worker in its own worktree, check the reports, and draft the PR.
 - The repo has its own architecture doc (`docs/map_out.md`, written with `/map-out`) and a docs site: `zensical.toml` at the root and a `docs` workflow that builds it for GitHub Pages (run by hand; Pages is off).
 - `/map-out` maps a repo you are new to as one Markdown doc, `docs/map_out.md`: the problem it works on, UML diagrams in Mermaid (component, sequence, class, activity or state) with every label a real path, a reading order, and open questions. A script reads the repo's structure first (imports, classes, entry points, most-imported files) into `docs/map_out.graph.json`, so the diagrams start from facts; `/map-out update` uses it to find what changed.
 - `/map-out` maps are viewed as a Zensical site (`uv run --no-project --python 3.12 --with zensical zensical serve`): a dark blue page with one palette for every diagram, right-angle arrows on the component diagram, a ZenUML sequence diagram, and labels that lines never run through. The skill copies `zensical.toml`, a stylesheet, and a script into the mapped repo. GitHub still shows the Markdown, in its own colours and without the sequence diagram.
