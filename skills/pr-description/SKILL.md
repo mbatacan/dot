@@ -49,7 +49,7 @@ Print the title and body for review. Only if `open` was given (or the user then 
 
 1. The title is in the imperative and under 70 characters.
 2. Each Results row names the command run, and the output was seen in this session.
-3. Every number in Results matches a command output or an MLflow run id.
+3. Every number in Results matches a command output or a linked MLflow run.
 4. A "Not verified" line is present, even if it reads "nothing".
 5. `git diff <base>...HEAD --stat` files are each covered by a Summary bullet or an explicit omission.
 6. No attribution text: grep the body for `Claude`, `Co-Authored-By`, and `claude.ai`.

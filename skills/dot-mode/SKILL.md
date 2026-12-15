@@ -20,29 +20,38 @@ This routes one task. For "where is this ML project and what is next", use `/ds-
 
 ## 1. Pick the playbook
 
-Read the matching file in `references/playbooks/` and follow it. If none fits, say so and proceed with the global rules.
+A task can match several rows. Read every matching file in `references/playbooks/`, and follow them with the primary one setting the order of work. If none fits, say so and proceed with the global rules.
+
+First ask: is this a question that only wants to know how something is computed or shaped, with nothing to change or decide? That is `investigation.md`, even about data or a model. Otherwise, does the task work on data, features, a model, a metric, or an analysis? If it does, the primary playbook comes from the data science table. General playbooks (`spike.md`, `investigation.md`, `bug-fix.md`, `multi-phase-plan.md` and the rest) are then used alongside it, as many as fit, never as the replacement.
+
+### Data science
 
 | The task is... | Playbook |
 |---|---|
-| A DS/ML project, end to end (frame, data, features, model, deploy, operate) | `ds-project.md` |
+| An idea to test or a goal that spans stages (data, features, model), or a project end to end | `ds-project.md` |
 | Preparing data: quality, split, EDA, cleaning | `data-prep.md` |
 | Building features | `features.md` |
 | Shipping a model | `deploy.md` |
-| Watching a deployed model or data for drift | `monitor-drift.md` |
+| Watching a deployed model or data for drift, or a score that changed after new data | `monitor-drift.md` |
+| Turning data into a finding for readers | `analysis-readout.md` |
+| Improving a model metric | `model-hillclimb.md` |
+| Building the harness that scores a model | `eval.md` |
+
+### Any task
+
+| The task is... | Playbook |
+|---|---|
 | A repo you have not worked in | `new-repo.md` |
-| A question about how or why something is | `investigation.md` |
+| A question about how or why code or a system is the way it is | `investigation.md` |
 | Something broken | `bug-fix.md` |
 | New behaviour | `feature.md` |
 | Same behaviour, different structure | `refactor.md` |
 | An empirical question (which encoder, does it help) | `spike.md` |
-| Turning data into a finding for readers | `analysis-readout.md` |
-| Improving a model metric | `model-hillclimb.md` |
 | Unattended work | `long-run.md` |
 | Handing work to a subagent or a background run | `delegation.md` |
 | Work that needs phases, each with a check | `multi-phase-plan.md` |
 | A task with no clear shape, or one a smaller model will carry out | `fable-playbook.md` (plan, split, self-check), then the playbook that fits |
 | A design fork a sketch can settle | `prototype.md` |
-| Building the harness that scores a model | `eval.md` |
 | Something is slow | `perf-issue.md` |
 | Getting a change ready to open as a PR or MR | `opening-a-pr.md` |
 | Landing a PR or a stack | `shipping.md` |
@@ -78,7 +87,7 @@ Read the matching file in `references/playbooks/` and follow it. If none fits, s
 
 ## 3. Principles
 
-Read the file in `references/principles/` before applying one. In the reply, name each principle that changed a decision and the decision. The user can steer by name ("use subtract before you add").
+A principle never replaces a playbook. Read the file in `references/principles/` before applying one. In the reply, name each principle that changed a decision and the decision. The user can steer by name ("use subtract before you add").
 
 **Core**
 - `subtract-before-you-add`: sequencing an addition or rewrite. Remove dead weight first.
@@ -112,4 +121,4 @@ Edits happen in a worktree off the repo you were opened in (`rules/git.md`). Pro
 
 ## 6. Reply
 
-Outcome first. Then the evidence (commands run, numbers, `file:line`). Then what was not verified.
+Open with `Playbooks: <primary>, <every other one you read>`, for example `Playbooks: monitor-drift, investigation`. Then the outcome, the evidence (commands run, numbers, `file:line`). Then what was not verified.

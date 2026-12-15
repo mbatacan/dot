@@ -28,6 +28,7 @@
 ## Incremental / MERGE correctness (Delta, Databricks)
 - The incremental filter uses a watermark that can't miss rows (`>=` max with overlap and a unique key, not `>` max).
 - `unique_key` is truly unique in the source batch, otherwise MERGE fails or duplicates.
+- No new hash or surrogate key where the business columns already identify the row (`rules/sql.md`).
 - Re-running the same batch twice yields the same table (idempotent).
 - Deletes and updates upstream: does the model handle them, or only inserts?
 - Key columns have uniqueness, not-null, and referential checks that run in the pipeline, not just in docs.

@@ -77,7 +77,7 @@ Principles are in `skills/ml-architect/references/designing-ml-systems.md` (sect
 End every report with:
 
 ### Evidence
-Commands run, run ids, `file:line`. Nothing unsourced.
+Commands run, run links with readable labels, `file:line`. Nothing unsourced.
 
 ### Not verified
 What was skipped or assumed, and why.

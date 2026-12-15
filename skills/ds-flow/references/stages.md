@@ -24,7 +24,7 @@ The spec template (`spec-template.md`) holds the exit checkpoints for each stage
 ## 4. Model
 - **Goal:** the simplest model that clearly beats the baselines.
 - **Run:** `/model-dev` → `/train <script>` → `/mlflow-compare <experiment> metric=<name>` → `/stat-test models <fold_scores.csv>` before calling a winner over the baseline. For a sustained improvement run, follow `skills/model-dev/references/hillclimb.md` and keep `references/decision-log.md`.
-- **Hand forward:** the chosen run ID and its CV score.
+- **Hand forward:** the chosen run, as a link with a readable label, and its CV score.
 - **Gate:** the test set is read once per model family, with the user's go-ahead. Hillclimb attempts on the frozen split run unattended.
 - **Loop back to 3 when:** a complex model barely beats the simple baseline (the features or framing are the problem, not the model).
 

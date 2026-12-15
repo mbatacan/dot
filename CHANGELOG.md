@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/dot-mode` now picks a data science playbook first for data, feature, model, and metric tasks, and names the playbook it used.
+- Docs, code, and PR text show readable links in place of commit hashes and run IDs; tables use business keys before hashed ones.
 - The shared `claude/settings.json` no longer turns on remote control, push notifications, or a status line.
 - Agents now work in a git worktree by default, branched from the current `HEAD` of the repo they were opened in.
 - `deploy-check`, `ci-setup`, `pr-reviewer`, and `/test` use uv, ruff, and ty in place of Poetry, black, and mypy.
