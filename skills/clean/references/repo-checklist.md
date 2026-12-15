@@ -14,7 +14,7 @@ Read the repo and note each item that is off. Use `git ls-files` for what is tra
 **Hygiene**
 - `.gitignore` exists and covers data, model files, `.env`, `.venv`, notebook checkpoints.
 - No tracked data or model files (`*.csv`, `*.parquet`, `*.pkl`, `*.joblib`, `*.pt`, `*.ckpt`) and no tracked secrets (`.env`, `credentials.json`, keys).
-- Tracked notebooks have small or no outputs (`/notebook-clean`).
+- Tracked notebooks have small or no outputs (`/clean notebook`).
 
 **Docs**
 - A README that says what the repo does and how to run it.

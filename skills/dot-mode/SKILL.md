@@ -77,11 +77,11 @@ First ask: is this a question that only wants to know how something is computed 
 | Feature set changed, or a score looks too good | `/feature-engineering` |
 | Calling a pipeline or deploy done | `skills/deploy/references/verify-artifact.md` |
 | Long or unattended run | `skills/ds-flow/references/decision-log.md` |
-| Diff feels heavy, or before a PR | `/trim` |
-| Prose for other people (docs, PR text, notebook write-up) | `/deslop` |
+| Diff feels heavy, dead or bad code, or before a PR | `/clean code` |
+| Prose for other people (docs, PR text, notebook write-up) | `/clean prose` |
 | A doc describes code that changed | `/docs drift` |
 | Cutting a version | `/release` |
-| An older repo that needs to meet these rules | `/tidy` |
+| An older repo that needs to meet these rules | `/clean repo` |
 | Writing the PR | `/pr-description` |
 | The same job done a third time | `/capture` |
 | A session with corrections worth keeping | `/reflect` |
@@ -118,7 +118,7 @@ The standards are in `rules/*.md` and the global `CLAUDE.md`; they are not repea
 
 ## 5. Autonomy
 
-Edits happen in a worktree off the repo you were opened in (`rules/git.md`). Proceed on reversible work without asking (`match-oversight-to-risk`). Pause before anything irreversible or outward-facing: force-push, deploys, deleting data, messages to other people. Settle observable questions with a scratch run; ask the user only about business or preference calls. Work in the scratchpad or on your own branch needs no approval, and a spike may use workarounds if the reply names them. Edits to the user's tracked files from `/trim`, `/deslop`, and `/release` still go through propose, then apply.
+Edits happen in a worktree off the repo you were opened in (`rules/git.md`). Proceed on reversible work without asking (`match-oversight-to-risk`). Pause before anything irreversible or outward-facing: force-push, deploys, deleting data, messages to other people. Settle observable questions with a scratch run; ask the user only about business or preference calls. Work in the scratchpad or on your own branch needs no approval, and a spike may use workarounds if the reply names them. Edits to the user's tracked files from `/clean` and `/release` still go through propose, then apply.
 
 ## 6. Reply
 

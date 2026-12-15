@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/clean` replaces `/deslop`, `/trim`, `/tidy`, and `/notebook-clean`, with modes `prose`, `code`, `docs`, `notebook`, and `repo`. Its `code` mode also finds dead code and bad code (swallowed errors, SQL built from strings, copied logic). The old four commands are gone.
 - `/huddle` now takes several tasks, accepts more while it runs (`add`, `drop`, `first`), and keeps them in a queue file; the two-worker limit is shared across tasks.
 - Added `docs/dot-mode.md`: how `/dot-mode` routes a task, the playbooks that exist, and how `/huddle` works. The README now leads with `/dot-mode`.
 - `/dot-mode` now picks a data science playbook first for data, feature, model, and metric tasks, and names the playbook it used.

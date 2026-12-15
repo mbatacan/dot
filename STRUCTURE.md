@@ -36,11 +36,11 @@ dot/
 |------|:---:|:---:|-------------|
 | `blast-radius` | — | — | What a change could break outside its diff: consumers, downstream jobs, serving path; proves one safety fact by running code |
 | `capture` | — | ✓ | Turn a repeated job into a runnable playbook: interview, SKILL.md with a Definition of done, reusable files toolbox (user-triggered) |
+| `clean` | — | ✓ | Cut or fix prose filler, dead and bad code, stale docs, notebook mess, or a whole repo off the rules; propose first, apply on approval |
 | `data-clean` | ✓ | — | Null strategy, dedup, IQR outliers, dtype coercion profile → reproducible clean() module |
 | `data-pipeline` | — | ✓ | Idempotency, partitioning, schema contracts, orchestration retries (Spark/Databricks-aware) |
 | `data-quality` | ✓ | — | Row counts, key uniqueness, null ratios, dtype stability, schema diff |
 | `deploy` | — | ✓ | Packaging, inference contract, train/serve skew, monitoring, rollback; Databricks notes in `references/databricks.md` |
-| `deslop` | — | ✓ | Find stock phrases, narrating comments, and unsupported claims; propose rewrites, apply on approval |
 | `docs` | — | ✓ | Docstrings sized to the function, module specs, doc drift check |
 | `dot-mode` | — | ✓ | Task router: picks a playbook, routes to skills, sets autonomy and reply format (user-triggered) |
 | `huddle` | — | ✓ | Break goals into steps, hand them to workers in worktrees, check reports, draft the PR (user-triggered) |
@@ -65,7 +65,6 @@ dot/
 | `model-eval` | ✓ | ✓ | Task-appropriate metrics, calibration (Brier, ECE, reliability plot, per-slice), per-slice breakdown, worst errors; calibration methods and leakage rules in `references/` |
 | `model-test` | ✓ | — | Scaffolds pytest contract tests for a trained model (shape/determinism/leakage/perf-gate) |
 | `model-toolbelt` | — | — | Common-practice playbook for tabular model development: model families to try first, target transforms, small-data regularization, metric-fitted ensembling, threshold tuning, leakage/noise checks |
-| `notebook-clean` | — | — | Execution order, large outputs, hard-coded paths, secrets in cells |
 | `pr-description` | — | ✓ | PR title + body in a fixed Description / Summary / Results structure with real evidence, no AI attribution |
 | `reflect` | — | — | Review the session and propose edits to skills, rules, or memory; applies none without approval (user-triggered) |
 | `release` | — | — | Version bump, changelog entry, tag and release on GitHub or GitLab; proposes first (user-triggered) |
@@ -75,9 +74,7 @@ dot/
 | `stat-test` | ✓ | ✓ | Significance testing, nonparametric by default: distribution/normality, group tests, ANOVA with residual diagnostics, correlation, model-vs-model; effect sizes, Holm correction, Q-Q and diagnostic plots; guide in `references/` |
 | `tap-in` | — | — | Turn questions only an expert can answer into a questionnaire for them (user-triggered) |
 | `test` | — | — | Generate pytest tests |
-| `tidy` | — | ✓ | Audit a repo against the dot rules, rank findings, fix by group on separate branches after approval |
 | `train` | ✓ | — | Run a training entry point, parse metrics, emit a run summary |
-| `trim` | — | — | Find code, comments, and docstrings that can be cut; propose with lines saved, apply on approval |
 | `uv-setup` | — | — | Init/migrate a project to uv, add ruff+ty+pytest, write shared config |
 | `wait-for-reset` | ✓ | — | Pause without ending the session until a rate/usage-limit resets, via Monitor (re-armed past 30 min) |
 | `why` | — | — | Why code is the way it is, from git history and PR discussion, with cited evidence (read-only) |
