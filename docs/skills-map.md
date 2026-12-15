@@ -69,12 +69,12 @@ Rounded boxes are agents; the rest are skills.
 | `stat-test` | Features (correlate), Model (models), Evaluate (groups, models), EDA readouts |
 | `model-eval` | Evaluate, and Operate once labels mature |
 | `ml-review`, `ds-tech-review`, `review` | Review of ML code and methodology, general review |
-| `notebook-clean` | Before sharing a notebook |
+| `clean notebook` | Before sharing a notebook |
 
 ## Utilities (outside the lifecycle)
 
 `lint`, `test`, `uv-setup`, `setup-precommit`, `pr-description`, `docs`, `index`,
-`wait-for-reset`, the `dot-mode` task router, `trim`, `deslop`, `tidy`, `release`, the general helpers `how`, `why`, `blast-radius`, `reflect`, `ketchup`, and `capture`, the learning and decision helpers `learn`, `map-out`, `lock-in`, `tap-in`, and `wtf`, and the `pr-reviewer` and `test-runner` agents.
+`wait-for-reset`, the `dot-mode` task router, `clean` (prose, code, docs, notebook, and repo cleanup), `release`, the general helpers `how`, `why`, `blast-radius`, `reflect`, `ketchup`, and `capture`, the learning and decision helpers `learn`, `map-out`, `lock-in`, `tap-in`, and `wtf`, and the `pr-reviewer` and `test-runner` agents.
 
 ## Where each harness gets them
 

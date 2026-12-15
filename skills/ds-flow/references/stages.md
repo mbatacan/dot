@@ -62,6 +62,6 @@ The spec template (`spec-template.md`) holds the exit checkpoints for each stage
 | Unsupervised (clustering, anomaly detection) | 1–7 | No label window; Evaluate uses stability across seeds and windows, domain review of samples, and precision on a small labeled audit set if one exists |
 | Deep learning on unstructured data | 1–7 | Features shrink to preprocessing and augmentation; Model starts from a pretrained baseline; sklearn-specific checks become `N/A — <reason>` |
 | Analysis / experiment readout (no model shipped) | 1, 2, then Analyze and Communicate | Analyze with `/eda`, `/stat-test groups|anova|correlate|distribution`, and `/ds-tech-review`; stages 3–7 are `N/A` |
-| Research / notebook deliverable | 1–5 | Stages 6–7 are `N/A`; run `/notebook-clean` before sharing |
+| Research / notebook deliverable | 1–5 | Stages 6–7 are `N/A`; run `/clean notebook` before sharing |
 
 A checkpoint that doesn't apply is marked `N/A — <reason>`, never left blank. LLM/GenAI application evals need a different playbook and are not covered here.

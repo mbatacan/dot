@@ -13,7 +13,7 @@ Every skill can be run by hand, but you rarely need to pick one. Describe the ta
 1. Is it only a question about how something is computed or shaped? Then `investigation.md`.
 2. Does it touch data, features, a model, a metric, or an analysis? Then a data science playbook sets the order of work. General playbooks join it, never replace it.
 3. Otherwise the general table picks one or more playbooks.
-4. A trigger table adds skills at the right moment: `/how` before changing unfamiliar code, `/stat-test models` before calling a winner, `/trim` before a PR.
+4. A trigger table adds skills at the right moment: `/how` before changing unfamiliar code, `/stat-test models` before calling a winner, `/clean code` before a PR.
 5. Named principles (`smallest-change`, `prove-it-works`, and others) shape decisions, and the reply says which ones did.
 
 `/ds-flow` is the stage tracker behind the data science playbooks. `ds-project.md` calls it for you, so you only run it yourself to see where a project stands.

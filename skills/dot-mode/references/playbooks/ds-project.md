@@ -4,7 +4,7 @@ Most DS work follows one path. This playbook routes each stage to a playbook and
 
 For one idea to test ("do these features improve the model"), first write it as one sentence with the result that would change the decision, then list the stages it needs, each with its done check from the stage's exit checkpoint in `stages.md`. Show that list, then run the stages in order. Skip a stage only by saying why.
 
-1. `/ds-flow status`. With no `docs/ml_spec.md`, run `/ds-ml-planning` first. Resume at the stage it reports. If the repo does not follow `skills/ds-flow/references/project-layout.md`, scaffold a new one from it (`/uv-setup`, `/setup-precommit`), or run `/tidy` on an existing one to get the gap list.
+1. `/ds-flow status`. With no `docs/ml_spec.md`, run `/ds-ml-planning` first. Resume at the stage it reports. If the repo does not follow `skills/ds-flow/references/project-layout.md`, scaffold a new one from it (`/uv-setup`, `/setup-precommit`), or run `/clean repo` on an existing one to get the gap list.
 2. Frame: the decision, the metric, the label, the split, the baseline to beat (`stages.md` section 1).
 3. Data: `data-prep.md`. The split is locked here.
 4. Features: `features.md`.

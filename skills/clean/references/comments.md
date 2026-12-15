@@ -1,6 +1,6 @@
 # Code slop
 
-Run `/trim` for the cuts (comment restates the next line, docstring longer than the code, single-use helper, swallowed error, convoluted name). Also look for:
+The cuts that need no judgment are in `cut.md`. Also look for:
 
 - C1 A comment that narrates a step ("now we load the data"). Delete it.
 - C2 Commented-out code. Delete it; git has it.

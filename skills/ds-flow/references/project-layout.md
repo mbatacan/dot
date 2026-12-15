@@ -1,6 +1,6 @@
 # Project layout: one package per stage
 
-Where each ds-flow stage's code lives, so "implement X for stage N" always means the same place. Scaffold new repos from this; `/tidy` reports the gaps in older ones. Deployment (bundle, Docker, serving) is added per project with `/deploy`, not here. This file is the standard; a ready-made template repo is planned for the cornerstone repo.
+Where each ds-flow stage's code lives, so "implement X for stage N" always means the same place. Scaffold new repos from this; `/clean repo` reports the gaps in older ones. Deployment (bundle, Docker, serving) is added per project with `/deploy`, not here. This file is the standard; a ready-made template repo is planned for the cornerstone repo.
 
 The code has three layers, and imports only point down: scripts call the stage packages, and the stage packages use the schemas.
 
