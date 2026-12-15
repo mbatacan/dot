@@ -15,7 +15,7 @@ A loop for sustained improvement of one number. A one-off tweak does not need it
 2. Make that one change.
 3. Measure on the frozen harness and run the gate.
 4. Keep it only if the gain clears the fold noise (`/stat-test models`) and the gate is green. Otherwise revert the change in full. A tweak that might help is not kept.
-5. Log the row either way: hypothesis, change, before, after, verdict, run id.
+5. Log the row either way: hypothesis, change, before, after, verdict, and a link to the run with a readable label.
 
 ## Rules
 

@@ -28,6 +28,7 @@ Rule ids are stable. Cite them in proposals.
 - P20 Abstract nouns: north star, substrate, wedge, surface. Say the concrete thing.
 - P21 Adverbs that do not change the meaning.
 - P22 A sentence that says what the next sentence will say.
+- P23 A commit hash, run ID, or digest the reader has to look at. Put it behind a link with a readable label (`rules/concise.md`).
 
 A quick sweep before reading: `grep -nEi "delve|crucial|pivotal|leverag|seamless|serves as|not just|worth noting|in order to|north star|substrate" <paths>`, and a search for the long dash. A hit is a prompt to read the sentence, not a verdict.
 

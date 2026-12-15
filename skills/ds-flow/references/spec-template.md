@@ -5,7 +5,7 @@
 **Current stage:** <1-7>
 **Last updated:** <date>
 
-Mark a checkpoint `- [x]` only with evidence (a file, run ID, or report). Mark one that doesn't apply `- [x] N/A — <reason>`. An unexplained blank is open.
+Mark a checkpoint `- [x]` only with evidence (a file, linked run, or report). Mark one that doesn't apply `- [x] N/A — <reason>`. An unexplained blank is open.
 
 ## Stage tracker
 
@@ -89,7 +89,7 @@ Checkpoint:
 
 ## 5. Evaluate
 
-- **Final model run:** <run ID>
+- **Final model run:** [<what the run was>](<run link>)
 - **Test score (touched once):** <value>
 - **Calibration:** <ECE / Brier skill, method, fit on what>, or "ranking only"
 - **Operating threshold:** <value>, chosen on validation (after calibration) from <cost reasoning>

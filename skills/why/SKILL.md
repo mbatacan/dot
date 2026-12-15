@@ -22,4 +22,4 @@ Read history; do not change anything.
 3. If Slack, Drive, or issue-tracker tools are connected, search them for the same terms.
 4. Check whether a test, doc, or MLflow run records the reason.
 
-Answer with the reason and the evidence (commit, PR number, quote). If history shows no reason, say "no recorded reason found" and what was searched, rather than guessing a plausible one. Say whether the reason still applies.
+Answer with the reason and the evidence: the commit subject or PR title as a link, and the quote. If history shows no reason, say "no recorded reason found" and what was searched, rather than guessing a plausible one. Say whether the reason still applies.
