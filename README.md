@@ -8,21 +8,23 @@ Stack assumption throughout: pandas, scikit-learn, XGBoost/LightGBM, PyTorch/Lig
 
 ## Using it
 
-Type a skill as a slash command (`/eda data/train.parquet target=churn`) or just describe the task; Claude loads the matching skill or agent. Three entry points cover most work:
+Describe the task to `/dot-mode`: it picks the playbook, brings in the skills that playbook needs, and checks the result before saying done. Every skill can still be run by hand (`/eda data/train.parquet target=churn`). Three entry points cover most work:
 
 | You want | Run |
 |---|---|
-| To know where an ML project is and what is next | `/ds-flow` (reads `docs/ml_spec.md`, names the next skills) |
-| To do one task the right way (bug, feature, spike, hillclimb, PR) | `/dot-mode <task>` (picks a playbook and principles) |
+| To do one task the right way (data, features, a model, a bug, a feature, a PR) | `/dot-mode <task>` |
+| Several tasks, or a big one, run by workers in their own worktrees | `/huddle <tasks>` |
 | A job you repeat turned into a runnable playbook | `/capture <job>` |
+
+How routing works, every playbook, and how `/huddle` runs several tasks: [docs/dot-mode.md](docs/dot-mode.md).
 
 ### First time in a repo
 
-Nothing to install per repo: the plugin and rules are global. Open Claude Code in the repo (run `/reload-plugins` if it was already open) and run `/ds-flow`. It reads `docs/ml_spec.md`, or says there is none and points to `/ds-ml-planning`. Skill scripts run through `uv run --project`, so they never touch the repo's environment.
+Nothing to install per repo: the plugin and rules are global. Open Claude Code in the repo (run `/reload-plugins` if it was already open) and run `/dot-mode` with your task. On an ML project it reads `docs/ml_spec.md` through `/ds-flow`, or says there is none and starts `/ds-ml-planning`. Skill scripts run through `uv run --project`, so they never touch the repo's environment.
 
 ### A typical ML project
 
-Each stage ends in a check; `/ds-flow` tells you which stage you are in. Stages 2, 4, 6 and 7 have a human gate (lock the test set, read it once, deploy, retrain or promote): nothing crosses those without you.
+Each stage ends in a check; `/dot-mode` follows them in order, and `/ds-flow` shows which stage you are in. Stages 2, 4, 6 and 7 have a human gate (lock the test set, read it once, deploy, retrain or promote): nothing crosses those without you.
 
 | Stage | Run |
 |---|---|

@@ -3,7 +3,7 @@ name: huddle
 description: >-
   Orchestrate workers from the main checkout: break each goal or feature into steps, hand each step to a
   worker session or agent in its own worktree, check what comes back, send follow-ups, and draft the
-  PR. User-triggered. Usage: /huddle <goal or features> | /huddle status
+  PR. Takes several tasks and more can be added while it runs. User-triggered. Usage: /huddle <tasks> | /huddle add <task> | /huddle status
 disable-model-invocation: true
 ---
 
@@ -15,9 +15,22 @@ Examples:
 - `/huddle`
 - `/huddle test whether usage trend features improve the churn model`
 - `/huddle add a Kiro export, and run tests on pull requests`
+- `/huddle fix the flaky drift test; add a Kiro export`
+- `/huddle add run tests on pull requests`
 - `/huddle status`
 
-`status` reads the plan files and reports each step: done, running, blocked, or waiting on the user. Change nothing.
+`status` reads the queue and plan files and reports each task and its steps: done, running, blocked, or waiting on the user. Change nothing.
+
+## Tasks
+
+You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<repo>/queue.md`: one row per task with its state (`queued`, `running`, `blocked`, `done`, `dropped`), its plan folder, and its branch. After the session is compacted, reread it and each `plan.md` before acting.
+
+- Each task is its own goal: its own plan folder, worker settings, branch, and PR.
+- `add <task>` queues another while others run: lock it in, plan it, get its OK, and start it when a worker is free. `drop <task>` stops its workers and marks it `dropped`. `first <task>` moves it up the queue.
+- Lock the tasks in together, in one round: ask a question that applies to several once.
+- The two-worker limit counts every task. Start steps in queue order, and run steps from different tasks side by side only when their files do not overlap.
+- A blocked task waits on the user and does not hold the others.
+- When a worker ends, update the queue, then start the next waiting step from any task.
 
 You plan, hand out, and check. You do not edit the repo's files.
 
@@ -34,7 +47,7 @@ Before planning, settle what the user wants to get back, following `skills/lock-
 
 ## 2. Break it down
 
-For each goal, pick the playbook the way `dot-mode` does, then write steps that each end in a check.
+For each task, pick the playbook the way `dot-mode` does, then write steps that each end in a check.
 
 - Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`rules/work.md`).
 - Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.
@@ -75,6 +88,8 @@ A session started from the app cannot take `--settings`: use it only when the us
 
 A status is a claim. Reject a report whose sandbox probe did not fail or whose guard probe was not refused.
 
+Read only a worker's report and its diff, never its transcript. Start with the diff stat and open the files the report's `Look at first` names; the reviewer reads the rest and sends back a verdict.
+
 - `DONE`: read the diff, then run the `DONE WHEN` check yourself (it runs the worker's code outside the sandbox, so point any tracking at a throwaway store). Then have a read-only reviewer that did not write the change read the diff. Also read the diff for a check that was weakened: a deleted or skipped test, a changed threshold or split.
 - `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
   - make the goal or the missing fact clearer
@@ -96,7 +111,7 @@ One branch and PR per feature, unless the user asks for one. A branch that grew 
 
 ## Definition of done
 
-1. Every step in `plan.md` is done, blocked with a reason, or dropped with a reason.
+1. Every task in `queue.md` is done, blocked, or dropped, and every step in each `plan.md` is done, blocked with a reason, or dropped with a reason.
 2. Every done step has a report with a command and its output.
 3. One claimed check per report was rerun here.
 4. The draft PR lists what to look at first and what was not verified.
