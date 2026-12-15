@@ -104,7 +104,7 @@ uv tool install ty >/dev/null && note "ok       ty (uv tool)"
 #    directory may hold other skills. Instructions and agents are generated into build/
 #    (gitignored) and each file is symlinked into the harness home.
 #    Only the core skills/ and agents/ are exported. Extra plugins under plugins/ are
-#    opt-in: DOT_PLUGINS="app-dev" ./install.sh (space-separated), so web-only skills and
+#    opt-in: DOT_PLUGINS="<name>" ./install.sh (space-separated), so opt-in skills and
 #    agents never land in a shared work setup by default.
 #    DOT_PROFILE=work adds rules/work.md (parallel subagent use) to the generated AGENTS.md;
 #    DOT_WORK_MODEL / DOT_WORK_EFFORT optionally pin the Codex agents' model and reasoning effort.
@@ -154,7 +154,6 @@ if command -v claude >/dev/null 2>&1; then
   claude plugin marketplace add "$DOT_DIR"
   claude plugin install ds-lifecycle@dot
   note "ok       ds-lifecycle plugin (marketplace: $DOT_DIR)"
-  note "note     app-dev is not installed globally. In a web repo run: claude plugin install app-dev@dot --scope project"
   note "note     web/TypeScript and design rules are opt-in: add @~/.claude/rules/web.md, typescript.md, or design.md to that repo's CLAUDE.md"
 else
   note "manual   claude CLI not found. Later run: claude plugin marketplace add $DOT_DIR && claude plugin install ds-lifecycle@dot"

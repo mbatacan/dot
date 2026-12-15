@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "dot",
-  "description": "Personal marketplace: ds-lifecycle (data science/ML) and app-dev (web/app).",
+  "description": "Personal marketplace: ds-lifecycle (data science/ML).",
   "owner": {
     "name": "Matt Batacan"
   },
@@ -10,11 +10,6 @@
       "name": "ds-lifecycle",
       "source": "./",
       "description": "Full data science lifecycle toolkit for Claude Code."
-    },
-    {
-      "name": "app-dev",
-      "source": "./plugins/app-dev",
-      "description": "Web and application development toolkit for Claude Code."
     }
   ]
 }

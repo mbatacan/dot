@@ -19,7 +19,7 @@ Other tool configs live alongside it in their own top-level folders (currently `
 - **Adding things:** where a new skill, agent, rule, playbook, or plugin goes, and how to keep a work branch, is in `docs/extending.md`.
 - **Tooling is ruff + ty**, not black/mypy — `ruff format`, `ruff check --fix`, `ty check`. Hooks and the `lint` skill fail loudly if `ty` isn't installed; no silent fallback to a different type checker.
 
-- **Two plugins, one marketplace.** `ds-lifecycle` (repo root: `skills/`, `agents/`) is data science/ML; `plugins/app-dev/` is web/app. Put a new skill in the plugin whose repos need it, so each loads only where enabled. Enable `app-dev` per project: `claude plugin install app-dev@dot --scope project`.
+- **One plugin.** `ds-lifecycle` is the repo root (`skills/`, `agents/`). Setting up another tool from this layout is described in `SETUP.md`.
 
 ## Rules and what enforces them
 

@@ -14,7 +14,7 @@ Agents edit in a worktree (`rules/git.md`), but the installed plugin, rules, and
 claude --plugin-dir <worktree path>
 ```
 
-Use `<worktree path>/plugins/app-dev` for the `app-dev` plugin. `install.sh` refuses to run from a worktree, because the links in your home folder would break when the worktree is removed.
+`install.sh` refuses to run from a worktree, because the links in your home folder would break when the worktree is removed.
 
 ## How a change reaches each tool
 

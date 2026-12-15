@@ -130,7 +130,7 @@ def find_agent_files(dot: Path, plugins: list[str] | None = None) -> list[Path]:
     """List agent files from the root plugin plus any named plugins; duplicate names raise.
 
     Plugins under plugins/ are opt-in: they are skipped unless named, so work-irrelevant
-    agents (for example web-reviewer) are not exported into a shared Codex/OpenCode home.
+    agents from them are not exported into a shared Codex/OpenCode home.
     """
     files = sorted((dot / "agents").glob("*.md"))
     for name in plugins or []:
