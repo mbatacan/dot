@@ -1,0 +1,76 @@
+# dot-mode and huddle
+
+Every skill can be run by hand, but you rarely need to pick one. Describe the task to `/dot-mode`, and it chooses the playbook, brings in the skills that playbook names, and sets how much to check before it says done. For several tasks at once, `/huddle` runs them through workers.
+
+| You have | Run | What happens |
+|---|---|---|
+| One task | `/dot-mode <task>` | Reads the matching playbooks, does the work in a worktree, replies `Playbooks: <list>`, outcome, evidence, what was not verified |
+| Several tasks, or one big one | `/huddle <tasks>` | Settles what you want back, splits each task into steps, hands steps to sandboxed workers, checks their reports, drafts the PRs |
+| A skill you know you want | `/<skill>` | Runs that skill alone |
+
+## How dot-mode routes
+
+1. Is it only a question about how something is computed or shaped? Then `investigation.md`.
+2. Does it touch data, features, a model, a metric, or an analysis? Then a data science playbook sets the order of work. General playbooks join it, never replace it.
+3. Otherwise the general table picks one or more playbooks.
+4. A trigger table adds skills at the right moment: `/how` before changing unfamiliar code, `/stat-test models` before calling a winner, `/trim` before a PR.
+5. Named principles (`smallest-change`, `prove-it-works`, and others) shape decisions, and the reply says which ones did.
+
+`/ds-flow` is the stage tracker behind the data science playbooks. `ds-project.md` calls it for you, so you only run it yourself to see where a project stands.
+
+## Playbooks
+
+Playbooks are in `skills/dot-mode/references/playbooks/`. Each is a short numbered list that ends in a check.
+
+**Data science**
+
+| Playbook | Use it for |
+|---|---|
+| `ds-project` | An idea to test, or a goal that spans data, features, and a model |
+| `data-prep` | Quality checks, the split, EDA, cleaning |
+| `features` | Building features |
+| `model-hillclimb` | Improving a model metric |
+| `eval` | Building the harness that scores a model |
+| `deploy` | Shipping a model |
+| `monitor-drift` | Drift, or a score that moved after new data |
+| `analysis-readout` | Turning data into a finding for readers |
+
+**Any task**
+
+| Playbook | Use it for |
+|---|---|
+| `new-repo` | A repo you have not worked in |
+| `investigation` | A read-only question about how or why |
+| `bug-fix`, `feature`, `refactor`, `perf-issue` | Broken, new, restructured, or slow code |
+| `spike`, `prototype` | A throwaway experiment, or a sketch that settles a design fork |
+| `multi-phase-plan`, `long-run` | Work in phases, or unattended work |
+| `delegation`, `fable-playbook` | Handing work to a subagent, or structuring a task a smaller model will carry out |
+| `opening-a-pr`, `shipping` | Getting a change ready, and landing it |
+| `session-pickup`, `pause-safely` | Returning to work, and stopping mid-task |
+
+## How huddle works
+
+You talk to one orchestrator session, which runs on Opus. It plans, hands out work, and checks results. It never edits the repo itself.
+
+1. **Lock in.** It asks what each task must produce, how to judge it, what the results should look like, and what is off limits, with a recommended answer for each.
+2. **Break down.** Each task gets steps. Data science tasks follow the stages in `skills/ds-flow/references/stages.md`, and every other task gets phases that each end in a check.
+3. **One OK.** You see every step's goal, files, done check, worker, model, and budget in one table. Nothing starts before your yes.
+4. **Hand out.** Each step goes to a worker in its own worktree and branch, and the worker starts by running `/dot-mode`, so it picks its own playbooks. At most two workers run at once, each with up to two helpers. Code is written on Sonnet and read-only work runs on Haiku. Every worker can ask the Opus advisor.
+5. **Check.** A worker's status is a claim. The orchestrator reads only the report and the diff, never the worker's transcript, and opens the files the report points to first. It reads the diff, reruns one check, and has a reviewer that did not write the change read it too. A stuck step gets a clearer goal, a second opinion, or a stronger model, and then comes to you.
+6. **Hand over.** One branch and PR per task. It pushes and opens nothing without your yes.
+
+Workers run in a sandbox with a guard against pushes, deploys, secret files, and skipped hooks: see [sandbox.md](sandbox.md).
+
+### Several tasks
+
+Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>/queue.md` with every task's state and one plan folder per task.
+
+- `/huddle <task 1>; <task 2>` starts with all of them. `add <task>` queues another while others run. `drop <task>`, `first <task>`, and `status` change or show the queue.
+- Lock-in covers all tasks in one round, so a question that applies to several is asked once.
+- The two-worker limit is shared across every task. Steps from different tasks run side by side only when their files do not overlap.
+- Each task has its own branch, worker settings, and PR, so one failing task does not hold the others.
+- The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
+
+## What does not go through dot-mode
+
+Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`) are never run for you; dot-mode suggests them when their trigger fires.

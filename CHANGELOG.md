@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/huddle` now takes several tasks, accepts more while it runs (`add`, `drop`, `first`), and keeps them in a queue file; the two-worker limit is shared across tasks.
+- Added `docs/dot-mode.md`: how `/dot-mode` routes a task, the playbooks that exist, and how `/huddle` works. The README now leads with `/dot-mode`.
 - `/dot-mode` now picks a data science playbook first for data, feature, model, and metric tasks, and names the playbook it used.
 - Docs, code, and PR text show readable links in place of commit hashes and run IDs; tables use business keys before hashed ones.
 - Removed the `app-dev` plugin; the repo is now one plugin.
