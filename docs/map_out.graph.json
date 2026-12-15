@@ -210,6 +210,7 @@
   "skills/why/SKILL.md",
   "skills/wtf/SKILL.md",
   "tests/__init__.py",
+  "tests/conftest.py",
   "tests/scripts/test_export_harnesses.py",
   "tests/scripts/test_harness_exports.py",
   "tests/scripts/test_install.py",
@@ -813,6 +814,17 @@
    "imports": [],
    "classes": [],
    "functions": [],
+   "entry_point": false
+  },
+  "tests/conftest.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "no_hook_git_env",
+     "line": 5
+    }
+   ],
    "entry_point": false
   },
   "tests/scripts/test_export_harnesses.py": {
@@ -1566,7 +1578,7 @@
     },
     {
      "name": "test_changelog_has_current_version",
-     "line": 18
+     "line": 14
     }
    ],
    "entry_point": false

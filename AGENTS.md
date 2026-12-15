@@ -20,7 +20,6 @@ dot/
 │   ├── scripts/*.py           # computation only (stats, reports), testable in isolation
 │   └── references/*.md        # long checklists loaded on demand, not inline in SKILL.md
 ├── agents/*.md               # subagent definitions (Claude format; exported to Codex TOML / OpenCode md)
-├── plugins/app-dev/          # web/app skills and agents (opt-in: DOT_PLUGINS=app-dev ./install.sh)
 ├── hooks/                    # Claude Code PreToolUse/PostToolUse hooks (Claude-only)
 ├── tests/                    # pytest over skill scripts (mirrors skills/)
 ├── .agents/skills            # symlink -> ../skills (project-level discovery for Codex and OpenCode)

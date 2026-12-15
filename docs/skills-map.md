@@ -76,24 +76,12 @@ Rounded boxes are agents; the rest are skills.
 `lint`, `test`, `uv-setup`, `setup-precommit`, `pr-description`, `docs`, `index`,
 `wait-for-reset`, the `dot-mode` task router, `trim`, `deslop`, `tidy`, `release`, the general helpers `how`, `why`, `blast-radius`, `reflect`, `ketchup`, and `capture`, the learning and decision helpers `learn`, `map-out`, `lock-in`, `tap-in`, and `wtf`, and the `pr-reviewer` and `test-runner` agents.
 
-## Web plugin (`app-dev`, opt-in per project)
-
-```mermaid
-flowchart LR
-  app-deploy --> database-migrations
-  app-deploy --> docker-patterns
-  app-deploy --> deploy
-  api-design
-  web-reviewer([web-reviewer]) -.-> app-deploy
-```
-
 ## Where each harness gets them
 
 | Harness | Skills | Agents | Instructions |
 |---|---|---|---|
-| Claude Code | plugin `ds-lifecycle` (marketplace `dot`), `app-dev` per project | plugin agents | `~/.claude/CLAUDE.md` plus `rules/` |
+| Claude Code | plugin `ds-lifecycle` (marketplace `dot`) | plugin agents | `~/.claude/CLAUDE.md` plus `rules/` |
 | Codex | `~/.agents/skills/<name>` links into the repo | generated into `build/codex`, linked | generated `AGENTS.md` |
 | OpenCode | `~/.agents/skills/<name>` (shared with Codex) | generated into `build/opencode`, linked | generated `AGENTS.md` |
 
-`app-dev` skills and agents are exported only with `DOT_PLUGINS="app-dev" ./install.sh`.
 `STRUCTURE.md` (from `/index`) is the exhaustive list; this page is the map.

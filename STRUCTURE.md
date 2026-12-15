@@ -4,7 +4,7 @@ Last updated: 2026-11-11
 
 ## Overview
 
-This repo is a two-plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 47 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review; `app-dev` (`plugins/app-dev/`) has 4 skills and 1 agent for web/app work. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
+This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 47 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review; `app-dev` (`plugins/app-dev/`) has 4 skills and 1 agent for web/app work. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
 
 ## Layout
 
@@ -18,7 +18,6 @@ dot/
 │   ├── scripts/*.py          # computation only: stats and reports (10 skills)
 │   └── references/*.md       # long checklists loaded on demand (14 skills)
 ├── agents/*.md                # 13 subagent definitions
-├── plugins/app-dev/           # second plugin, opt-in (per project; DOT_PLUGINS=app-dev for Codex/OpenCode): skills/ (4), agents/ (1)
 ├── hooks/
 │   ├── hooks.json
 │   └── *.sh / *.py / *.js
@@ -26,6 +25,7 @@ dot/
 ├── claude/                    # versioned ~/.claude config: CLAUDE.md + portable settings.json
 ├── scripts/export_harnesses.py  # Claude config → Codex/OpenCode (instructions + agents)
 ├── install.sh                 # idempotent new-workstation bootstrap
+├── SETUP.md                   # prompt an agent follows to set the skills up in its own tool
 ├── tests/                     # pytest — 240 tests, mirrors skills/
 └── pyproject.toml
 ```
@@ -82,21 +82,6 @@ dot/
 | `wait-for-reset` | ✓ | — | Pause without ending the session until a rate/usage-limit resets, via Monitor (re-armed past 30 min) |
 | `why` | — | — | Why code is the way it is, from git history and PR discussion, with cited evidence (read-only) |
 | `wtf` | — | — | Re-explain the last message plainly, in the project's own terms (user-triggered) |
-
-## App-dev plugin (`plugins/app-dev/`)
-
-Enable per project: `claude plugin install app-dev@dot --scope project`.
-
-| Name | scripts/ | references/ | Description |
-|------|:---:|:---:|-------------|
-| `api-design` | — | ✓ | HTTP API design/review (FastAPI): resources, models, errors, pagination, idempotency, OpenAPI → TypeScript client |
-| `app-deploy` | — | ✓ | Deploy per the hosting split: managed host, k3s, Supabase; CI, secrets, migration ordering, rollback |
-| `database-migrations` | — | ✓ | Lock-safe Postgres migrations (Supabase CLI / Alembic), expand/contract, batched backfills, RLS, rollback |
-| `docker-patterns` | — | ✓ | Dockerfile/compose for uv Python and Next.js: multi-stage, non-root, caching, healthchecks |
-
-| Agent | Tools | Description |
-|-------|-------|-------------|
-| `web-reviewer` | Bash, Read, Grep, Glob | Read-only Next.js/React/TypeScript/Supabase review: security, server/client boundary, a11y, perf, tests |
 
 ## Agents (ds-lifecycle)
 

@@ -147,7 +147,7 @@ flowchart LR
 
 ## Reading order
 
-1. `README.md`: what the repo is for and the install steps.
+1. `README.md`: what the repo is for and how to use the skills.
 2. `claude/CLAUDE.md`: the global working rules and which `rules/` files they import.
 3. `rules/stack.md`: the default tool for each layer.
 4. `skills/dot-mode/SKILL.md`: how one task is routed to a playbook.
@@ -167,7 +167,7 @@ uv run pytest -q
 uv run ruff check . && uv run ty check
 ```
 
-`./install.sh --restore` removes the links and puts back what was there. Set `DOT_PLUGINS="app-dev"` to export the web plugin to Codex and OpenCode, and `DOT_PROFILE=work` to add `rules/work.md`.
+`./install.sh --restore` removes the links and puts back what was there. Set `DOT_PROFILE=work` to add `rules/work.md`.
 
 ## Open questions
 

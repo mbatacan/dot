@@ -6,13 +6,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_version_strings_match() -> None:
-    """The project and both plugin manifests must carry the same version."""
+    """The project and the plugin manifest must carry the same version."""
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    plugins = [
-        json.loads((ROOT / p).read_text())["version"]
-        for p in (".claude-plugin/plugin.json", "plugins/app-dev/.claude-plugin/plugin.json")
-    ]
-    assert plugins == [project, project]
+    assert json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"] == project
 
 
 def test_changelog_has_current_version() -> None:
