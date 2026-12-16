@@ -15,7 +15,7 @@ RESULTS:   what the user asked to see, from the lock-in
 
 For an experiment, `DONE WHEN` is that the question is answered, never that a metric reaches a value: "both feature sets scored on the same folds, gap and spread reported". A negative answer is `DONE`.
 
-Then these rules:
+Then the absolute path of this file, so the worker reads the rules and the report format itself:
 
 - Work toward the goal; choose your own steps. Never change `DONE WHEN`, a test, a threshold, or the split to reach it.
 - Stop as `BLOCKED` when the tries or the time are used up, a decision is not yours, or the step would delete data, leave `SCOPE`, or touch security. Do not guess.
@@ -32,6 +32,9 @@ Then these rules:
 ```markdown
 ## <step>
 STATUS:         DONE | BLOCKED | FAILED
+Result:         one line: what exists now, and the number that matters
+Needs from you: decisions, or "nothing"
+Blocker:        what is stuck, what was tried, what is needed, or "none"
 Goal:           as given
 Playbooks:      every one followed
 Sandbox probe:  the command and its error
@@ -42,11 +45,9 @@ Checks:         | check | command | result |
 Review aids:    from the table below
 Look at first:  the 1 to 3 places most likely wrong, as file:line
 Not verified:   what was not run, and why
-Blocker:        what is stuck, what was tried, what is needed, or "none"
-Needs from you: decisions, or "nothing"
 ```
 
-No bare commit hashes or run IDs: link them behind a readable label (`rules/concise.md`).
+The orchestrator reads only the first 5 lines unless something is off, so they must stand on their own. No bare commit hashes or run IDs: link them behind a readable label (`rules/concise.md`).
 
 ## Review aids in the PR
 

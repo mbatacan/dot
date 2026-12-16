@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ### Changed
 - `install.sh` names links to skills that no longer exist, with the command to remove each.
 - `/dream` reads recent Claude Code and Codex sessions and proposes edits to skills, rules, memory, and docs, with the source of each; `/dream review` applies the ones you accept. It replaces `/reflect`, now `/dream session`.
+- The `/huddle` orchestrator keeps only goals, the plan, and one line per step; it reads the top 5 lines of a report and a 10-line review, and opens details only when something is off.
 - `/huddle` keeps a Workers table (process id, start time, time limit, branch, state) in its queue file, and `/huddle status` checks it against the running processes.
 - `/huddle` workers have a time limit in minutes (default 45) in place of a dollar cap, which means little on a subscription; the plan shows each limit for approval.
 - `/clean` replaces `/deslop`, `/trim`, `/tidy`, and `/notebook-clean`, with modes `prose`, `code`, `docs`, `notebook`, and `repo`. Its `code` mode also finds dead code and bad code (swallowed errors, SQL built from strings, copied logic). The old four commands are gone.
