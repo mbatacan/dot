@@ -19,7 +19,7 @@ Examples:
 - `/huddle add run tests on pull requests`
 - `/huddle status`
 
-`status` reads the queue and plan files and reports each task and its steps: done, running, blocked, or waiting on the user. Change nothing.
+`status` reads the queue and plan files and reports each task and its steps: done, running, blocked, or waiting on the user. It also prints the Workers table below, with each row checked against `ps -p <pid>` (or `claude agents`), so a row marked running whose process is gone shows as `lost`. Change nothing.
 
 ## Tasks
 
@@ -35,6 +35,15 @@ You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<r
 You plan, hand out, and check. You do not edit the repo's files.
 
 Run this session on `opus`: it writes the goals and judges the reports. If it is on another model (`opusplan` runs Sonnet outside plan mode), say so and suggest `/model opus` before starting.
+
+## Workers table
+
+Keep one table in `queue.md`, so anyone can see what was started without running `ps`. Add a row when you launch a worker, helper, or reviewer, and update it when it ends:
+
+| Task | Step | Worker | Model | Process or session id | Started | Time limit | Branch | State |
+|---|---|---|---|---|---|---|---|---|
+
+The process id is `$!` of the background launch (the `perl` wrapper), or the id from `claude agents`. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
 
 ## 1. Lock in the results
 

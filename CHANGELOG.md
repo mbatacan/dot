@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/huddle` keeps a Workers table (process id, start time, time limit, branch, state) in its queue file, and `/huddle status` checks it against the running processes.
 - `/huddle` workers have a time limit in minutes (default 45) in place of a dollar cap, which means little on a subscription; the plan shows each limit for approval.
 - `/clean` replaces `/deslop`, `/trim`, `/tidy`, and `/notebook-clean`, with modes `prose`, `code`, `docs`, `notebook`, and `repo`. Its `code` mode also finds dead code and bad code (swallowed errors, SQL built from strings, copied logic). The old four commands are gone.
 - `/huddle` now takes several tasks, accepts more while it runs (`add`, `drop`, `first`), and keeps them in a queue file; the two-worker limit is shared across tasks.
