@@ -1,12 +1,10 @@
 ---
 name: dot-mode
 description: >-
-  Work mode for one real task: picks the playbook (bug fix, feature, refactor, data prep, features, model,
-  forecast, experiment, evaluation, deploy, analysis, and more), brings in the skills it needs, and sets how
-  much to check. Start it yourself when the user asks to build, fix, refactor, analyze, model, forecast,
-  compare, review a result, or plan work that takes several steps, even if they do not name it. Not for a
-  question that one look answers, a small edit, a one-command job, a task the user gave to another skill, or
-  inside a subagent. Usage: /dot-mode <task>
+  Start this yourself for multi-step work: build, fix, refactor, analyze, model, forecast, compare, or review
+  a result, even if the user does not name it. Not for a question one look answers, a small edit, a
+  one-command job, a task the user gave to another skill, or inside a subagent. Picks the playbook, brings in
+  the skills it needs, and sets how much to check. Usage: /dot-mode <task>
 ---
 
 Do this task in dot-mode: $ARGUMENTS
@@ -143,7 +141,7 @@ Most tasks teach nothing; then write nothing. Otherwise add one line each, three
 <date> | <project> | <what happened> -> <what should change> | <file:line, or what the user said in a few words>
 ```
 
-Only add lines, never rewrite the file, and leave out secrets. Do not edit a skill, rule, or memory because of a lesson: `/dream` checks the notes and the user decides. A worker with a report to write puts these in its `Lessons` line instead. If the file cannot be written, put the lines in the reply.
+Only add lines, never rewrite the file, and leave out secrets. Do not edit a skill, rule, or memory because of a lesson: `/dream` checks the notes and the user decides. A worker with a report to write puts these in its `Lessons` line instead. If the file cannot be written, say so in the reply with the lines, so the user can save them: `/dream` will not see them.
 
 ## 7. Reply
 
