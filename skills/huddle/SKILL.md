@@ -47,7 +47,7 @@ You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<r
 | Task | State | Plan | Branch | Finished | PR | Ticket | Note |
 |---|---|---|---|---|---|---|---|
 
-State is `queued`, `running`, `blocked`, `done`, or `dropped`. Finished is the date it became done or dropped. PR and Ticket are links, or `-`; take a ticket only from the user or the branch name. Note is one line: what came out, what it is blocked on, or what is next. Update requests and weekly reports read this table, so it must make sense without the plan.
+State is `queued`, `running`, `blocked`, `done`, or `dropped`. Finished is the date it became done or dropped. PR and Ticket are links, or `-`; take a ticket only from the user or the branch name. Note is one line: what came out, with its number and what it was compared with; what it is blocked on; or what is next. `/project-update` reads this table, so it must make sense without the plan.
 
 Reread the file before each edit: another session may have added a row. After the session is compacted, reread it and each `plan.md` before acting. Write a decision the user makes in chat into `plan.md` at once, because the next session sees only the files.
 
@@ -164,6 +164,8 @@ After each step write one line in `plan.md` (what it produced, the number that m
 ## 6. Hand to the user
 
 One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Have the last step's worker draft the PR: resume it in that worktree with the reviewer's verdict and your own check results, and ask it to follow `/pr-description`, add the review aids in `references/report.md` under Results, and write the draft to the plan folder. Read the draft once against `plan.md` before showing it. Push, open, and merge only on the user's yes. Send their review comments to the worker that wrote the code.
+
+When the user asks for a status or weekly update for other people, or the last open task of a project finishes, use or suggest `/project-update`.
 
 ## Definition of done
 

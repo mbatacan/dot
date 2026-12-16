@@ -4,7 +4,7 @@ Last updated: 2026-11-11
 
 ## Overview
 
-This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 49 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
+This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 50 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
 
 ## Layout
 
@@ -70,6 +70,7 @@ dot/
 | `model-test` | — | — | Guide: pytest tests for model behaviour (contract, determinism, direction, leaked inputs, minimum score) |
 | `model-toolbelt` | — | — | Common-practice playbook for tabular model development: model families to try first, target transforms, small-data regularization, metric-fitted ensembling, threshold tuning, leakage/noise checks |
 | `pr-description` | — | ✓ | PR title + body in a fixed Description / Summary / Results structure with real evidence, no AI attribution |
+| `project-update` | — | ✓ | Weekly update across projects, or one project's update, as text to paste; posts nothing |
 | `reframe` | — | — | Explain an idea simply, teach the expert words for it, and rewrite the user's description with them (user-triggered) |
 | `release` | — | — | Version bump, changelog entry, tag and release on GitHub or GitLab; proposes first (user-triggered) |
 | `review` | — | ✓ | General code quality review (security, docs, tests, Python/ML/TS-specific) |
