@@ -1,22 +1,14 @@
-import dq_checks
 import drift_report
-import eda_report
 import eval_report
 import pandas as pd
 import pytest
 import stat_test
-from clean_profile import load_table as clean_profile_load_table
-from compare_runs import load_table as compare_runs_load_table
 
 # Each script carries its own copy of the loader so it runs standalone; this keeps them identical.
 LOADERS = {
-    "dq_checks": dq_checks.load_table,
     "drift_report": drift_report.load_table,
-    "eda_report": eda_report.load_table,
     "eval_report": eval_report.load_table,
     "stat_test": stat_test.load_table,
-    "clean_profile": clean_profile_load_table,
-    "compare_runs": compare_runs_load_table,
 }
 
 

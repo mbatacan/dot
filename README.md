@@ -85,7 +85,7 @@ skills/<name>/
 └── references/*.md    # optional — long checklists
 ```
 
-When you type `/eda data/train.parquet target=churn`, Claude reads `skills/eda/SKILL.md`, substitutes `$ARGUMENTS`, and follows the instructions — for `/eda`, running `scripts/eda_report.py` and reporting the result.
+When you type `/eda data/train.parquet target=churn`, Claude reads `skills/eda/SKILL.md`, substitutes `$ARGUMENTS`, and follows it: what to look for, the traps, and what done means. Claude picks the method. A few skills also carry a script for maths that is easy to get wrong (`/stat-test`, `/drift-check`, `/model-eval`).
 
 See `STRUCTURE.md` for the current skill and agent inventory (regenerate with `/index`). To add a skill, agent, rule, playbook, or a work-only branch, see `docs/extending.md`.
 

@@ -1,9 +1,9 @@
 ---
 name: model-test
 description: >-
-  Scaffold pytest tests for a trained model's behavior — schema/dtype contract on predict(),
-  determinism, invariance/directional expectations, a no-leakage assertion, and a
-  minimum-performance regression gate. Usage: /model-test <module.path> [predict_fn=<name>]
+  Write pytest tests for how a trained model behaves: input and output contract, determinism, expected
+  direction of effects, no leaked inputs, and a minimum score. You choose the tests this model needs.
+  Usage: /model-test <module.path> [predict_fn=<name>]
 ---
 
 Test the model at: $ARGUMENTS
@@ -15,39 +15,43 @@ Examples:
 - `/model-test churn.scoring.predict`
 - `/model-test churn.scoring.predict predict_fn=score_batch`
 
-This tests the **model's behavior**, not the training code — complements `/test` (which covers general code) and `/ml-review` (which covers the training pipeline for leakage/split hygiene).
+The first token is the importable module; `predict_fn=<name>` names the function (default `predict`).
 
-## Step 1: Generate the scaffold
+This tests the model's behaviour. `/test` covers general code, and `/ml-review` covers the training pipeline.
 
-```bash
-uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/model-test/scripts/generate_model_tests.py" <module.path> [--predict-fn <name>] [--out <path>]
-```
+## Start from how it could fail
 
-This writes a test file with the shape/dtype contract and determinism tests filled in, plus four `TODO`/`@pytest.mark.skip` stubs the script can't complete without domain knowledge:
-- `sample_input` fixture — needs a real representative input
-- minimum-performance regression gate — needs the agreed threshold and a fixed held-out set
-- an invariance/directional-expectation test — needs a domain-specific property (e.g. "raising income shouldn't lower approval probability")
-- a no-leakage-features-in-input-schema assertion — cross-check against `/feature-engineering`'s leakage scan output for this model
+Read the predict code and the model's purpose. Then list the ways a wrong model could reach users without anyone noticing. Each one is a candidate test. A test earns its place if a plausible bug would make it fail.
 
-## Step 2: Fill in the TODOs
+## What to cover
 
-Don't leave the skipped tests skipped — that defeats the point. Work with the user to fill in:
-- A real `sample_input` (or a fixture loading one from a fixtures file)
-- The actual minimum-performance threshold (ask what floor is acceptable — don't invent one)
-- Any invariance property specific to this model's domain (delete the stub if genuinely none applies, but say so explicitly rather than leaving a silently-skipped test)
-- The leakage assertion, using the feature list from `/feature-engineering`'s scan
+- **Contract:** one output per input row, in the same order, with the right type and range, and no NaN. Include the inputs production sends: one row, a null, an unseen category, columns in another order, a missing column.
+- **Same in, same out:** two calls agree. A row scored alone matches the same row scored in a batch.
+- **Direction:** what the domain says must hold, such as "more income never lowers approval". Ask the user or take it from the spec.
+- **No change:** inputs that must not matter (an id, letter case, row order) do not.
+- **No leaked inputs:** the input columns hold nothing known only after the prediction. Check against the `/feature-engineering` spec.
+- **Minimum score:** the metric on a fixed held-out set stays above an agreed floor. Ask for the floor; use a set other than the locked test set.
+- **Saved model:** loading it from disk gives the same predictions as before saving.
 
-## Step 3: Run and verify
+Use real rows as input, from a small committed fixture with no personal data. Name the property in the test name, so a failure reads as a sentence.
 
-```bash
-uv run pytest <generated-test-file> -v
-```
+## Prove the tests work
 
-All non-skipped tests must pass before considering this done. A failing determinism test usually means unseeded randomness somewhere in the model or its preprocessing — track it down rather than loosening the assertion.
+Break the model on purpose (shuffle a column, flip a sign, return a constant) and confirm that a test fails. Then run the suite. A failing determinism test usually means unseeded randomness: find it and fix it there.
 
-## Step 4: Report
+## Report
 
-Which tests pass, which TODOs were filled in vs. explicitly judged not applicable (and why), and the file's final location.
+The properties covered, the ones judged not to apply and why, any question left for the user (a floor, a direction), and where the file is.
+
+## Definition of done
+
+1. `uv run pytest <file> -v` passes with no skipped test.
+2. Contract, determinism, direction, leaked inputs, and minimum score are each tested, or listed as not applicable with a reason.
+3. At least one deliberate break of the model made a test fail, and the output is shown.
+4. The minimum score came from the user or the spec, with its source stated.
+5. The fixture holds real-shaped rows and no personal data.
+
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
 
 ## Next step
 

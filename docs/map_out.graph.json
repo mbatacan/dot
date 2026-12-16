@@ -79,11 +79,9 @@
   "skills/clean/references/repo-checklist.md",
   "skills/clean/references/repo-fixes.md",
   "skills/data-clean/SKILL.md",
-  "skills/data-clean/scripts/clean_profile.py",
   "skills/data-pipeline/SKILL.md",
   "skills/data-pipeline/references/checklist.md",
   "skills/data-quality/SKILL.md",
-  "skills/data-quality/scripts/dq_checks.py",
   "skills/deploy/SKILL.md",
   "skills/deploy/references/checklist.md",
   "skills/deploy/references/databricks.md",
@@ -145,7 +143,6 @@
   "skills/ds-tech-review/SKILL.md",
   "skills/ds-tech-review/references/checklist.md",
   "skills/eda/SKILL.md",
-  "skills/eda/scripts/eda_report.py",
   "skills/feature-engineering/SKILL.md",
   "skills/feature-engineering/references/feature-audit.md",
   "skills/feature-engineering/references/missing-values.md",
@@ -175,7 +172,6 @@
   "skills/ml-review/SKILL.md",
   "skills/ml-review/references/checklist.md",
   "skills/mlflow-compare/SKILL.md",
-  "skills/mlflow-compare/scripts/compare_runs.py",
   "skills/model-dev/SKILL.md",
   "skills/model-dev/references/hillclimb.md",
   "skills/model-dev/references/template.md",
@@ -184,7 +180,6 @@
   "skills/model-eval/references/metric-checklist.md",
   "skills/model-eval/scripts/eval_report.py",
   "skills/model-test/SKILL.md",
-  "skills/model-test/scripts/generate_model_tests.py",
   "skills/model-toolbelt/SKILL.md",
   "skills/pr-description/SKILL.md",
   "skills/pr-description/references/template.md",
@@ -202,7 +197,6 @@
   "skills/tap-in/SKILL.md",
   "skills/test/SKILL.md",
   "skills/train/SKILL.md",
-  "skills/train/scripts/parse_metrics.py",
   "skills/uv-setup/SKILL.md",
   "skills/wait-for-reset/SKILL.md",
   "skills/wait-for-reset/scripts/compute_wait.py",
@@ -213,17 +207,11 @@
   "tests/scripts/test_export_harnesses.py",
   "tests/scripts/test_harness_exports.py",
   "tests/scripts/test_install.py",
-  "tests/skills/test_clean_profile.py",
   "tests/skills/test_collect_sessions.py",
-  "tests/skills/test_compare_runs.py",
   "tests/skills/test_compute_wait.py",
-  "tests/skills/test_dq_checks.py",
   "tests/skills/test_drift_report.py",
-  "tests/skills/test_eda_report.py",
   "tests/skills/test_eval_report.py",
-  "tests/skills/test_generate_model_tests.py",
   "tests/skills/test_load_table.py",
-  "tests/skills/test_parse_metrics.py",
   "tests/skills/test_repo_graph.py",
   "tests/skills/test_stat_test.py",
   "tests/skills/test_worker_guard.py",
@@ -333,72 +321,6 @@
    ],
    "entry_point": true
   },
-  "skills/data-clean/scripts/clean_profile.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "load_table",
-     "line": 18
-    },
-    {
-     "name": "suggest_null_strategy",
-     "line": 34
-    },
-    {
-     "name": "find_outlier_candidates",
-     "line": 56
-    },
-    {
-     "name": "find_numeric_looking_objects",
-     "line": 79
-    },
-    {
-     "name": "build_report",
-     "line": 91
-    },
-    {
-     "name": "main",
-     "line": 131
-    }
-   ],
-   "entry_point": true
-  },
-  "skills/data-quality/scripts/dq_checks.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "load_table",
-     "line": 19
-    },
-    {
-     "name": "check_row_count",
-     "line": 35
-    },
-    {
-     "name": "check_key_uniqueness",
-     "line": 44
-    },
-    {
-     "name": "check_nulls",
-     "line": 55
-    },
-    {
-     "name": "check_dtype_stability",
-     "line": 69
-    },
-    {
-     "name": "check_schema_diff",
-     "line": 81
-    },
-    {
-     "name": "main",
-     "line": 105
-    }
-   ],
-   "entry_point": true
-  },
   "skills/dream/scripts/collect_sessions.py": {
    "imports": [],
    "classes": [
@@ -498,25 +420,6 @@
    ],
    "entry_point": true
   },
-  "skills/eda/scripts/eda_report.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "load_table",
-     "line": 16
-    },
-    {
-     "name": "build_report",
-     "line": 32
-    },
-    {
-     "name": "main",
-     "line": 121
-    }
-   ],
-   "entry_point": true
-  },
   "skills/huddle/scripts/worker_guard.py": {
    "imports": [],
    "classes": [],
@@ -586,37 +489,6 @@
    ],
    "entry_point": true
   },
-  "skills/mlflow-compare/scripts/compare_runs.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "load_table",
-     "line": 19
-    },
-    {
-     "name": "rank_runs",
-     "line": 35
-    },
-    {
-     "name": "diff_params",
-     "line": 45
-    },
-    {
-     "name": "flag_suspicious",
-     "line": 52
-    },
-    {
-     "name": "load_runs",
-     "line": 77
-    },
-    {
-     "name": "main",
-     "line": 86
-    }
-   ],
-   "entry_point": true
-  },
   "skills/model-eval/scripts/eval_report.py": {
    "imports": [],
    "classes": [],
@@ -680,21 +552,6 @@
     {
      "name": "main",
      "line": 268
-    }
-   ],
-   "entry_point": true
-  },
-  "skills/model-test/scripts/generate_model_tests.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "build_test_file",
-     "line": 87
-    },
-    {
-     "name": "main",
-     "line": 92
     }
    ],
    "entry_point": true
@@ -847,37 +704,6 @@
    ],
    "entry_point": true
   },
-  "skills/train/scripts/parse_metrics.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "find_key_value_metrics",
-     "line": 17
-    },
-    {
-     "name": "find_json_metrics",
-     "line": 29
-    },
-    {
-     "name": "find_tracking_urls",
-     "line": 34
-    },
-    {
-     "name": "find_artifact_mentions",
-     "line": 44
-    },
-    {
-     "name": "build_summary",
-     "line": 49
-    },
-    {
-     "name": "main",
-     "line": 81
-    }
-   ],
-   "entry_point": true
-  },
   "skills/wait-for-reset/scripts/compute_wait.py": {
    "imports": [],
    "classes": [],
@@ -1019,41 +845,6 @@
    ],
    "entry_point": false
   },
-  "tests/skills/test_clean_profile.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "test_suggest_null_strategy_no_nulls",
-     "line": 9
-    },
-    {
-     "name": "test_suggest_null_strategy_high_null_suggests_drop",
-     "line": 13
-    },
-    {
-     "name": "test_suggest_null_strategy_numeric_suggests_median",
-     "line": 17
-    },
-    {
-     "name": "test_suggest_null_strategy_categorical_suggests_mode",
-     "line": 21
-    },
-    {
-     "name": "test_find_outlier_candidates",
-     "line": 25
-    },
-    {
-     "name": "test_find_outlier_candidates_none_when_constant",
-     "line": 31
-    },
-    {
-     "name": "test_find_numeric_looking_objects",
-     "line": 36
-    }
-   ],
-   "entry_point": false
-  },
   "tests/skills/test_collect_sessions.py": {
    "imports": [],
    "classes": [],
@@ -1097,37 +888,6 @@
     {
      "name": "test_worktrees_count_under_their_repo",
      "line": 132
-    }
-   ],
-   "entry_point": false
-  },
-  "tests/skills/test_compare_runs.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "make_runs",
-     "line": 6
-    },
-    {
-     "name": "test_rank_runs_max_orders_best_first",
-     "line": 20
-    },
-    {
-     "name": "test_rank_runs_min_orders_lowest_first",
-     "line": 25
-    },
-    {
-     "name": "test_rank_runs_unknown_metric_raises",
-     "line": 30
-    },
-    {
-     "name": "test_diff_params_only_returns_varying_params",
-     "line": 35
-    },
-    {
-     "name": "test_flag_suspicious_reports_each_reason",
-     "line": 41
     }
    ],
    "entry_point": false
@@ -1187,57 +947,6 @@
    ],
    "entry_point": false
   },
-  "tests/skills/test_dq_checks.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "test_check_row_count_pass",
-     "line": 11
-    },
-    {
-     "name": "test_check_row_count_fail",
-     "line": 15
-    },
-    {
-     "name": "test_check_row_count_skip_without_expected",
-     "line": 19
-    },
-    {
-     "name": "test_check_key_uniqueness_pass",
-     "line": 23
-    },
-    {
-     "name": "test_check_key_uniqueness_fail_on_dupes",
-     "line": 28
-    },
-    {
-     "name": "test_check_key_uniqueness_missing_column",
-     "line": 33
-    },
-    {
-     "name": "test_check_nulls_flags_above_threshold",
-     "line": 38
-    },
-    {
-     "name": "test_check_nulls_clean",
-     "line": 44
-    },
-    {
-     "name": "test_check_dtype_stability_flags_numeric_looking_object",
-     "line": 49
-    },
-    {
-     "name": "test_check_schema_diff_no_snapshot",
-     "line": 55
-    },
-    {
-     "name": "test_check_schema_diff_detects_added_column",
-     "line": 61
-    }
-   ],
-   "entry_point": false
-  },
   "tests/skills/test_drift_report.py": {
    "imports": [],
    "classes": [],
@@ -1281,29 +990,6 @@
     {
      "name": "test_classifier_drift_separates_shifted_from_identical_distribution",
      "line": 68
-    }
-   ],
-   "entry_point": false
-  },
-  "tests/skills/test_eda_report.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "test_build_report_basic",
-     "line": 5
-    },
-    {
-     "name": "test_build_report_flags_constant_column",
-     "line": 16
-    },
-    {
-     "name": "test_build_report_with_target",
-     "line": 25
-    },
-    {
-     "name": "test_build_report_missing_target_column",
-     "line": 36
     }
    ],
    "entry_point": false
@@ -1399,75 +1085,21 @@
    ],
    "entry_point": false
   },
-  "tests/skills/test_generate_model_tests.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "test_build_test_file_substitutes_module_and_fn",
-     "line": 4
-    },
-    {
-     "name": "test_build_test_file_includes_regression_gate_todo",
-     "line": 11
-    },
-    {
-     "name": "test_build_test_file_custom_predict_fn_name",
-     "line": 17
-    }
-   ],
-   "entry_point": false
-  },
   "tests/skills/test_load_table.py": {
    "imports": [],
    "classes": [],
    "functions": [
     {
      "name": "test_loads_csv_and_parquet",
-     "line": 24
+     "line": 16
     },
     {
      "name": "test_unsupported_extension_raises",
-     "line": 33
+     "line": 25
     },
     {
      "name": "test_missing_file_raises",
-     "line": 40
-    }
-   ],
-   "entry_point": false
-  },
-  "tests/skills/test_parse_metrics.py": {
-   "imports": [],
-   "classes": [],
-   "functions": [
-    {
-     "name": "test_find_key_value_metrics_equals_form",
-     "line": 9
-    },
-    {
-     "name": "test_find_key_value_metrics_colon_form",
-     "line": 14
-    },
-    {
-     "name": "test_find_key_value_metrics_ignores_non_metric_kv",
-     "line": 19
-    },
-    {
-     "name": "test_find_tracking_urls_mlflow",
-     "line": 24
-    },
-    {
-     "name": "test_find_tracking_urls_none_found",
-     "line": 30
-    },
-    {
-     "name": "test_find_artifact_mentions",
-     "line": 35
-    },
-    {
-     "name": "test_build_summary_full",
-     "line": 42
+     "line": 32
     }
    ],
    "entry_point": false

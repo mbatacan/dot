@@ -15,9 +15,13 @@ Examples:
 - `/model-eval outputs/predictions.csv`
 - `/model-eval outputs/predictions.csv slice=region`
 
-Requires an exported predictions file (CSV or Parquet) with `y_true`, `y_pred`, and optionally `y_prob` (for calibration) and a slice/subgroup column. If the user only has a live model object, first export predictions on the held-out set to a file — don't re-implement metric computation inline when the script already covers it.
+Requires an exported predictions file (CSV or Parquet) with `y_true`, `y_pred`, and optionally `y_prob` (for calibration) and a slice/subgroup column. If the user only has a live model object, first export predictions on the held-out set to a file.
 
-## Step 1: Run the report
+## Step 1: Decide what good means, then measure
+
+Say what decision the model feeds, which mistakes cost most, and which groups must not be failed. That picks the metric, the slices, and the baseline, before any number is seen.
+
+The script below is one tool. Use it for the standard metrics and calibration, where a small mistake gives a wrong number that looks right. It knows only a few metrics: compute the one the decision needs (cost, precision at the top k, error in the units users feel) with the project's own metric code, and add the plots that show where the model fails.
 
 ```bash
 uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/model-eval/scripts/eval_report.py" <predictions_file> [--slice-col <column>] [--task classification|regression] [--out <plot dir>]
@@ -49,7 +53,7 @@ Before reporting a number or a comparison, work through `references/metric-check
 
 ## Definition of done
 
-1. Every metric in the report traces to a file the script wrote.
+1. Every metric in the report traces to a script's output or to named project code.
 2. A baseline row is present, scored on the same rows.
 3. The slice table's row counts sum to the total row count.
 4. A slice with fewer than 30 rows is marked as too small to judge.

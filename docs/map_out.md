@@ -1,6 +1,6 @@
 # dot architecture
 
-Structure comes from `docs/map_out.graph.json` (47 modules, 3 classes, 17 entry points). Most of this repo is Markdown and shell, which the graph does not read, so the links below are from reading the files (inferred). Refresh with `/map-out update`.
+Structure comes from `docs/map_out.graph.json` (35 modules, 3 classes, 11 entry points). Most of this repo is Markdown and shell, which the graph does not read, so the links below are from reading the files (inferred). Refresh with `/map-out update`.
 
 ## Problem
 
@@ -153,7 +153,7 @@ flowchart LR
 4. `skills/dot-mode/SKILL.md`: how one task is routed to a playbook.
 5. `skills/ds-flow/SKILL.md` and `skills/ds-flow/references/stages.md`: the seven stages of a data science project.
 6. `docs/skills-map.md`: every skill and agent, by stage.
-7. `skills/eda/SKILL.md`: one small skill, read with its `scripts/`.
+7. `skills/eda/SKILL.md`: one guide skill. For one with a script, `skills/drift-check/`.
 8. `install.sh`: the five steps that wire a machine.
 9. `scripts/export_harnesses.py`: how rules and agents become Codex and OpenCode files.
 10. `docs/extending.md`: where a new skill, agent, or rule goes.

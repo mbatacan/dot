@@ -23,7 +23,11 @@ Once a train/test split exists, run `distribution`, `correlate`, and `groups` on
 
 Nonparametric tests are the default (`--parametric never`). `--parametric auto` switches to a parametric test only when the assumption checks pass, and the output says which check decided it. Never switch to a parametric test by hand to get a smaller p-value.
 
-## Step 1: Pick the mode
+## Step 1: Ask the question, then pick the method
+
+Write the question in plain words, what one independent observation is, and the smallest difference that would matter. Plot the data first. If the plot and the size of the difference already answer it, say so; not every difference needs a test.
+
+The script below covers the common cases, with corrections and intervals that are easy to get wrong by hand. If the question does not fit a mode (time series, clustered data, survival, a Bayesian estimate), use the right method from scipy or statsmodels and say why.
 
 | Question | Mode | Required options |
 |---|---|---|
@@ -36,7 +40,7 @@ Nonparametric tests are the default (`--parametric never`). `--parametric auto` 
 
 If the right test is unclear, read `references/test-selection.md`. It has the decision tree and the pitfalls.
 
-## Step 2: Run it
+## Step 2: Run it, when a mode fits
 
 ```bash
 uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/stat-test/scripts/stat_test.py" <mode> <path> [options]
