@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/reframe` explains an idea simply, teaches the words experts use for it, and rewrites your description with them; `/reframe simple <topic>` gives only the explanation.
+- The bug-fix playbook starts from one command that shows the bug, shrinks the case, and ranks several causes before fixing. `/dream` proposes a check, not a rule, for a mistake seen twice.
+- Added a third-party notice for the parts adapted from pstack.
 - `/eda`, `/data-quality`, `/data-clean`, `/model-test`, `/train`, and `/mlflow-compare` are now guides: what to look for, the traps, and what done means, with the method left to the agent. Their scripts are gone. `/stat-test`, `/drift-check`, and `/model-eval` keep theirs as one tool among others.
 - `install.sh` names links to skills that no longer exist, with the command to remove each.
 - `/dream` reads recent Claude Code and Codex sessions and proposes edits to skills, rules, memory, and docs, with the source of each; `/dream review` applies the ones you accept. It replaces `/reflect`, now `/dream session`.

@@ -22,7 +22,7 @@ The workspace lives in `learn/<system>/` in the current repo, or in the current 
 
 ## Ground rules
 
-- **Sources over memory.** Every claim cites a source: `file:line` for code, document and page or section for a manual, a URL for public docs. If no source backs a claim, say so and add it to `OPEN.md` instead of teaching it. Never fill gaps from model knowledge for a physical or safety-relevant system.
+- **Sources over memory.** Every claim cites a source: `file:line` for code, document and page or section for a manual, a URL for public docs, opened in this session. If no source backs a claim, say so and add it to `OPEN.md` instead of teaching it. Never fill gaps from model knowledge for a physical or safety-relevant system.
 - **The goal comes first.** If `GOAL.md` is empty, first ask why the user is learning this and what they need to be able to do. Every lesson ties back to it.
 - **Glossary terms only.** Once `GLOSSARY.md` defines a term or acronym, use it exactly that way in every lesson.
 - **Small steps.** One lesson teaches one thing the user can do or explain afterwards, and fits on one screen.

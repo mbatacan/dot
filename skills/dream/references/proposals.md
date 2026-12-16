@@ -6,7 +6,7 @@ Pick the first row that fits. Prefer one changed line in a file that exists over
 
 | The lesson is | Goes to |
 |---|---|
-| Something a check could catch | A test or hook, named in the "Rules and what enforces them" table in `CLAUDE.md` |
+| Something a check could catch | A test, lint rule, or hook, named in the "Rules and what enforces them" table in `CLAUDE.md`. The proposal names a real past mistake the check must fail on; show that failure when applying it |
 | True in any project | A skill, its `references/`, or `rules/*.md` in dot, in general words |
 | How this user likes to work | The global `CLAUDE.md` or a `feedback` memory note |
 | True only in one project | That project's `CLAUDE.md`, or its memory when it is private or still changing |
