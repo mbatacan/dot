@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/huddle` now hears back from background workers: it is told when one finishes, waits on an approval, or reaches its time limit, and stops it at the limit. When a step ends, it shows you the report and the results you asked for.
 - `/project-update` writes a weekly update across projects, or one project's update, from huddle task lists, specs, and merged work. It is grouped by project, gives every number its comparison, and posts nothing.
 - One `/huddle` per repo: a second session offers to queue your task with the first, or takes over if it has ended. `/huddle status all` shows every repo's tasks in one table, with finish date, PR, ticket, and a note.
 - Claude starts `/dot-mode` on its own for multi-step work and says so; questions and small edits skip it. It suggests `/huddle` for several tasks but never starts it.

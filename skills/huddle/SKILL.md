@@ -85,7 +85,7 @@ Keep one table in `queue.md`, so anyone can see what was started without running
 | Task | Step | Worker | Model | Process or session id | Started | Time limit | Branch | State |
 |---|---|---|---|---|---|---|---|---|
 
-Started has the date and time. The process id is the `perl` wrapper's, or the id from `claude agents`. Launch with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
+Started has the date and time. The process id is the `perl` wrapper's, or the id `claude --bg` prints. Launch `perl` and Codex workers with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
 
 ## 1. Lock in the results
 
@@ -122,16 +122,35 @@ It turns on a sandbox that must start, and a guard that blocks pushes, deploys, 
 
 Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch.
 
-No dollar caps: on a subscription the limit is the usage window, not money. Each step has a time limit in minutes (default 45), shown in the plan for approval. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; for a `--bg` worker, note the start time and run `claude stop <id>` when the limit passes. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
+No dollar caps: on a subscription the limit is the usage window, not money. Each step has a time limit in minutes (default 45), shown in the plan for approval. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
 
 | Worker | How |
 |---|---|
-| Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Watch with `claude agents`; end with `claude stop <id>`. The repo must have been trusted once. |
+| Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Start its wait command (below) right after. The repo must have been trusted once. |
 | Claude, repo not trusted yet | Make the worktree yourself, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
 | Codex builder | Make the worktree yourself (`git worktree add -b <branch> <path>`), then `codex exec -C <path> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
 | Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
 | Codex reviewer | `codex exec -C <worktree> -s read-only -o <report> "<brief>"` |
 | A few tool calls | A subagent, per `skills/dot-mode/references/playbooks/delegation.md`. |
+
+`claude --bg` returns at once and sends no notice when the worker ends. Right after each launch, run this with the shell tool's background option, one per worker: its "completed" notice is the worker ending. Keep the option's timeout above the limit.
+
+```bash
+id=<id> limit=<seconds>; SECONDS=0
+while :; do
+  state=$(claude agents --json --all | python3 -c 'import json,sys; print(next(r["state"] for r in json.load(sys.stdin) if r.get("id") == sys.argv[1]))' "$id") || exit 1
+  [ "$state" = working ] || break
+  if [ "$SECONDS" -ge "$limit" ]; then claude stop "$id" || exit 1; state="stopped (time)"; break; fi
+  sleep 30
+done
+echo "worker $id: $state"
+```
+
+- `done`: check the report (section 5). No report file means it did not finish: read `claude logs <id>`.
+- `blocked`: it waits for an answer or an approval. Tell the user to run `claude attach <id>`, then start the wait again with the time left.
+- Anything else: record it in the Workers table as `stopped (time)` or `failed`.
+
+A wait ends with your session. After a restart or a takeover, start one again for each `--bg` row still `running`.
 
 If a check cannot run inside the sandbox, run it yourself after reading the diff. Do not widen the sandbox to fit it.
 
@@ -160,6 +179,8 @@ A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in 
 If the report has lessons, or you had to correct a worker, or the user corrected you, add a line for each to `~/.dream/inbox.md` in the format under "Note lessons" in `skills/dot-mode/SKILL.md`. Workers cannot write there. `/dream` turns them into proposals; change no skill or rule yourself.
 
 After each step write one line in `plan.md` (what it produced, the number that matters, what is still open), then start the steps that were waiting.
+
+When a step ends, done or stuck, show the user its report without being asked: a line with the result and your verdict (`ACCEPT`, `REJECT`, or not checked), and the report file with any tables, figures, or diagrams the lock-in asked for. Send the files with your file-sending tool if you have one; otherwise give their full paths. Showing a file does not mean you read it in full.
 
 ## 6. Hand to the user
 
