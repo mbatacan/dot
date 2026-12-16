@@ -14,9 +14,19 @@ A gap is only one way a reading goes missing. Look for each, per sensor:
 | Pinned at a limit | Flat top or bottom at the sensor's maximum or minimum | The true value is beyond the limit, not at it. Flag it; do not treat it as exact |
 | Spike | One reading far off, back to normal the next | Compare with a rolling median. Check it is not the event you care about |
 | Slow drift | Moves away from a nearby sensor over weeks | Recalibrate if there is a reference; otherwise flag |
-| Level jump | A step at one time that then stays | Look for a replacement, recalibration, or unit change. Treat before and after separately |
+| Level jump | A step at one time that then stays. Seasons and load usually hide it in the raw plot, so use the check below | Look for a replacement, recalibration, or unit change. Treat before and after separately |
 | Clock trouble | Duplicate, out-of-order, or shifted times; an odd hour twice a year | Fix the time first. Store in UTC |
 | Device off | Every sensor on one machine silent together | Not a sensor fault. The machine was off, and that is information |
+
+### Find jumps and drift that the seasons hide
+
+A raw plot rarely shows a sensor that started reading 5 degrees high. Take out what explains the value, then look at what is left:
+
+1. For each sensor, predict its value from the other inputs at the same time (load, weather, hour), fitted on an early stretch. This is a check on the sensor, not the forecast.
+2. Plot the weekly average of actual minus predicted over the whole period, one line per unit. Also plot each unit minus the average of its sister units.
+3. A step that stays is a jump. A slope is drift. One unit moving alone points to its sensor; all moving together points to the process or the season.
+
+Put a date and size on each one, and ask whether anything was replaced that day. Until that is settled, do not trust a fixed alarm limit on that unit: a sensor reading high gives false alarms, and one reading low hides real ones.
 
 Mark bad readings as missing in a new column with the reason. Keep the raw column.
 

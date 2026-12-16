@@ -33,13 +33,14 @@ If the goal is to spot faults or label events, not to predict a value, say so: s
 
 Plot the raw series before anything else, whole and zoomed to a few cycles. Check that timestamps are unique, ordered, evenly spaced, and in one time zone. Put the series on a full time grid so that a missing reading is a visible empty row. Never drop empty rows and carry on: that glues together moments that were not next to each other.
 
-Then look for trend, daily and weekly cycles, level jumps, and the period you can trust.
+Then look for trend, daily and weekly cycles, and the period you can trust.
 
 ## 3. Deal with gaps and bad readings
 
-For sensor data, or any series with gaps, read `references/sensors.md`. The three rules that matter most:
+For sensor data, or any series with gaps, read `references/sensors.md`. The four rules that matter most:
 
 - **Find out why it is missing** before filling it. A stuck sensor or a code like -999 is a missing value that does not look like one.
+- **Check each sensor against what should explain it,** over the whole period. A replaced or drifting sensor hides behind the seasons in a raw plot.
 - **Fill only with what was known at the time.** Interpolating or smoothing across the forecast date uses the future.
 - **Never score against a filled value,** and report how many values were filled, by which method.
 
@@ -65,7 +66,7 @@ Lead with whether it beats the baseline, by how much in the target's own units, 
 
 1. Horizon, data delay, and time step are written down with units.
 2. Every input is marked as known ahead, forecast, or past only, and no past-only input is used beyond the forecast date.
-3. Duplicate timestamps, gaps, stuck values, and missing-value codes are each counted, or reported as none found.
+3. Duplicate timestamps, gaps, stuck values, and missing-value codes are each counted, and each sensor was checked for jumps and drift with other inputs taken into account. Each is reported, or reported as none found.
 4. Values filled are counted by method, no fill crosses a forecast date, and no filled value is scored.
 5. Last-value and seasonal baselines are scored on the same dates and rows as the model.
 6. The model is tested from at least three past dates, with the spread across them shown.
