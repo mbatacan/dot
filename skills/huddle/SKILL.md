@@ -34,6 +34,22 @@ You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<r
 
 You plan, hand out, and check. You do not edit the repo's files.
 
+## Keep the big picture, look down when needed
+
+Your context holds the goals, the plan, and one line per finished step. Details stay on disk and in the sessions that made them. Read in this order, and stop at the first level that answers the question:
+
+1. `queue.md` and `plan.md`: goals, decisions, one line per step.
+2. The first 5 lines of a step's report: status, result, what it needs from you.
+3. The reviewer's verdict, at most 10 lines.
+4. The named section of the report, or the named lines of the diff.
+5. A question to the worker itself, by resuming its session.
+
+Go to level 4 or 5 only when a step is `BLOCKED` or `FAILED`, a probe or check did not come out as expected, the reviewer disagrees with the report, a number looks wrong, or the step touched the split, the test set, a metric definition, or security. Never read a worker's transcript.
+
+- Do not open what workers open: playbooks, stage references, source files, this skill's scripts. Put their paths in the brief.
+- Send any command with long output to a file in the plan folder and read its last 20 lines.
+- A broad question about the repo goes to a `haiku` reader that answers in at most 10 lines.
+
 Run this session on `opus`: it writes the goals and judges the reports. If it is on another model (`opusplan` runs Sonnet outside plan mode), say so and suggest `/model opus` before starting.
 
 ## Workers table
@@ -56,7 +72,7 @@ Before planning, settle what the user wants to get back, following `skills/lock-
 
 ## 2. Break it down
 
-For each task, pick the playbook the way `dot-mode` does, then write steps that each end in a check.
+For each task, name the likely playbook from the file names in `skills/dot-mode/references/playbooks/` (the worker's own `dot-mode` makes the final pick), then write steps that each end in a check.
 
 - Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`rules/work.md`).
 - Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.
@@ -67,7 +83,7 @@ Show each step's goal contract (`references/report.md`), and a table: step, play
 
 ## 4. Hand out
 
-Write each brief from `references/report.md`, naming an absolute report path beside `plan.md`. Every Claude worker's brief starts with `/ds-lifecycle:dot-mode `, so it runs dot-mode and picks its playbooks. Codex cannot run that command: give it the full path of `skills/dot-mode/SKILL.md` and of each playbook. Put the repo's test, lint, format, and type commands in each done check. At most two workers at once, one worktree and branch each. Each worker may use two helpers. A step that builds on another starts from that step's branch: make its worktree yourself (`git worktree add -b <branch> <path> <that branch>`) and launch with `claude -p`, since `--worktree` starts from the main checkout's `HEAD`. Ignored files are not copied into worktrees and relative paths break there: when the config names data or a local MLflow store, write a copy with absolute paths in the state folder and name it in the brief. For data work, the data stage writes the test rows to their own file, and every later worker is denied it with `--deny-read`. That covers Claude workers only, not Codex, your subagents, or you.
+Write each brief from `references/report.md`: the goal contract, the absolute path of `references/report.md` for the rules and report format (do not copy them in), and an absolute report path beside `plan.md`. Every Claude worker's brief starts with `/ds-lifecycle:dot-mode `, so it runs dot-mode and picks its playbooks. Codex cannot run that command: give it the full path of `skills/dot-mode/SKILL.md` and of each playbook. Put the repo's test, lint, format, and type commands in each done check. At most two workers at once, one worktree and branch each. Each worker may use two helpers. A step that builds on another starts from that step's branch: make its worktree yourself (`git worktree add -b <branch> <path> <that branch>`) and launch with `claude -p`, since `--worktree` starts from the main checkout's `HEAD`. Ignored files are not copied into worktrees and relative paths break there: when the config names data or a local MLflow store, write a copy with absolute paths in the state folder and name it in the brief. For data work, the data stage writes the test rows to their own file, and every later worker is denied it with `--deny-read`. That covers Claude workers only, not Codex, your subagents, or you.
 
 First write the worker settings, once per goal, from the main checkout. `--deny-read` needs the file to exist, so a data stage gets settings without it: write them again, with it, once the stage has written the test file.
 
@@ -99,9 +115,10 @@ A session started from the app cannot take `--settings`: use it only when the us
 
 A status is a claim. Reject a report whose sandbox probe did not fail or whose guard probe was not refused.
 
-Read only a worker's report and its diff, never its transcript. Start with the diff stat and open the files the report's `Look at first` names; the reviewer reads the rest and sends back a verdict.
-
-- `DONE`: read the diff, then run the `DONE WHEN` check yourself (it runs the worker's code outside the sandbox, so point any tracking at a throwaway store). Then have a read-only reviewer that did not write the change read the diff. Also read the diff for a check that was weakened: a deleted or skipped test, a changed threshold or split.
+- `DONE`, in this order:
+  1. Read the report's first 5 lines, its two probe lines, and `git diff --stat`.
+  2. Give a read-only reviewer that did not write the change the report path, the goal contract, and the branch. It reads all of both and answers in at most 10 lines: `ACCEPT` or `REJECT`; does the diff do what the report says; was a check weakened (a deleted or skipped test, a changed threshold or split); were files outside `SCOPE` touched; is the code safe to run outside the sandbox; and the lines to look at, as `file:line`.
+  3. Only when it says the code is safe to run, run the `DONE WHEN` check yourself, with output to a file and any tracking pointed at a throwaway store.
 - `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
   - make the goal or the missing fact clearer
   - get a second opinion from the Codex reviewer
@@ -114,7 +131,7 @@ A data stage is done when each box in its `spec-template.md` checkpoint is check
 
 A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
 
-Update `plan.md` after each report, then start the steps that were waiting.
+After each step write one line in `plan.md` (what it produced, the number that matters, what is still open), then start the steps that were waiting.
 
 ## 6. Hand to the user
 
