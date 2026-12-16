@@ -34,6 +34,8 @@ First ask: is this a question that only wants to know how something is computed 
 | Shipping a model | `deploy.md` |
 | Watching a deployed model or data for drift, or a score that changed after new data | `monitor-drift.md` |
 | Turning data into a finding for readers | `analysis-readout.md` |
+| Predicting a value over time, or sensor data with gaps | `forecast.md` |
+| Finding out whether a change causes a result: an A/B test, or a change already made | `experiment.md` |
 | Improving a model metric | `model-hillclimb.md` |
 | Building the harness that scores a model | `eval.md` |
 
@@ -71,6 +73,10 @@ First ask: is this a question that only wants to know how something is computed 
 | Any DS/ML project work (data, features, model, deploy) | `/ds-flow status`, then `references/playbooks/ds-project.md` |
 | Checking drift or choosing a drift detector | `skills/drift-check/references/detector-selection.md` |
 | Reporting a model or metric number | `skills/model-eval/references/metric-checklist.md` |
+| Choosing a validation split, or a live score below the offline one | `skills/ds-ml-planning/references/validation.md` |
+| Someone asks why a model gave an answer, or a model goes to stakeholders | `/explain-model` |
+| Sensor or time data with dropouts, stuck values, or odd codes | `skills/forecast/references/sensors.md` |
+| A claim that something caused a result | `/experiment review` |
 | Claiming one model beats another | `/stat-test models` |
 | Choosing which run to keep | `/mlflow-compare` |
 | A notebook or report whose conclusion others will act on | `/ds-tech-review` |

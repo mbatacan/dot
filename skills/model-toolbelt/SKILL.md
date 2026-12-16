@@ -31,6 +31,8 @@ Examples:
    extrapolates. Often the best blend partner when the signal is mostly linear.
 4. Neural nets only when there is a lot of data or embeddings to learn.
 
+For values over time, use the list in `skills/forecast/references/models.md`, which includes ready-made forecasting models (Chronos, TimesFM) and their licences.
+
 Always run a dummy baseline and a simple linear baseline first; a complex model must clearly beat both.
 
 ## 3. Cheap, high-yield adjustments

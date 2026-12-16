@@ -15,7 +15,7 @@ Examples:
 - `/model-dev data/train.parquet`
 - `/model-dev binary churn classifier on the features table`
 
-If a data path or existing training script is referenced, read it first. If this is a fresh start, confirm the task type (classification/regression/ranking/time-series) and the split strategy before writing code — check whether `/ds-ml-planning` has already been run for this project; if not, consider running it first to settle framing and split strategy.
+If a data path or existing training script is referenced, read it first. If this is a fresh start, confirm the task type (classification/regression/ranking/time-series) and the split strategy before writing code — check whether `/ds-ml-planning` has already been run for this project; if not, consider running it first to settle framing and split strategy. The split has to match how new rows arrive: `skills/ds-ml-planning/references/validation.md`. For a forecast, use `/forecast` for the test and the baselines.
 
 ## Step 1: Baseline first, always
 

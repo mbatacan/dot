@@ -30,7 +30,7 @@ The spec template (`spec-template.md`) holds the exit checkpoints for each stage
 
 ## 5. Evaluate
 - **Goal:** evidence the model is good enough, in the places that matter.
-- **Run:** `/model-eval <predictions> slice=<col>` → `/stat-test groups --value <error> --group <slice>` (are slice differences real, with effect sizes) → calibration check on `y_prob` (calibrate on validation or CV if probabilities are consumed, then pick the threshold) → `/model-test <module>` → `/ml-review <path>` (or `ml-reviewer` agent) → `/ds-tech-review` when conclusions go into a report.
+- **Run:** `/model-eval <predictions> slice=<col>` → `/stat-test groups --value <error> --group <slice>` (are slice differences real, with effect sizes) → calibration check on `y_prob` (calibrate on validation or CV if probabilities are consumed, then pick the threshold) → `/model-test <module>` → `/ml-review <path>` (or `ml-reviewer` agent) → `/explain-model` when people outside the team will use or question the model → `/ds-tech-review` when conclusions go into a report.
 - **Hand forward:** test score, threshold, slice results, review verdict.
 - **Loop back when:** a slice fails (3 or 2), the review finds leakage (3), or the metric doesn't match the decision (1).
 
@@ -57,11 +57,11 @@ The spec template (`spec-template.md`) holds the exit checkpoints for each stage
 | Type | Stages | Substitutions |
 |---|---|---|
 | Supervised tabular (classification/regression) | 1–7 | none |
-| Forecasting | 1–7 | Features are lags and as-of windows; Evaluate uses a rolling-origin backtest against a naive / seasonal-naive baseline |
+| Forecasting, sensor data | 1–7 | `/forecast` covers gaps, inputs, models, and ranges across stages 2 to 5; Evaluate is a test from several past dates against last-value and same-as-last-season forecasts |
 | Ranking / recommendation | 1–7 | Evaluate uses NDCG/MRR and a feedback-loop check; Operate adds exposure logging and interleaving / A/B |
 | Unsupervised (clustering, anomaly detection) | 1–7 | No label window; Evaluate uses stability across seeds and windows, domain review of samples, and precision on a small labeled audit set if one exists |
 | Deep learning on unstructured data | 1–7 | Features shrink to preprocessing and augmentation; Model starts from a pretrained baseline; sklearn-specific checks become `N/A — <reason>` |
-| Analysis / experiment readout (no model shipped) | 1, 2, then Analyze and Communicate | Analyze with `/eda`, `/stat-test groups|anova|correlate|distribution`, and `/ds-tech-review`; stages 3–7 are `N/A` |
+| Analysis / experiment readout (no model shipped) | 1, 2, then Analyze and Communicate | `/experiment` first when the data does not exist yet or the claim is about cause; analyze with `/eda`, `/stat-test groups|anova|correlate|distribution`, and `/ds-tech-review`; stages 3–7 are `N/A` |
 | Research / notebook deliverable | 1–5 | Stages 6–7 are `N/A`; run `/clean notebook` before sharing |
 
 A checkpoint that doesn't apply is marked `N/A — <reason>`, never left blank. LLM/GenAI application evals need a different playbook and are not covered here.

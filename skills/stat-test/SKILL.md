@@ -38,6 +38,8 @@ The script below covers the common cases, with corrections and intervals that ar
 | Which features relate to the target, or to each other? | `correlate` | `--cols a b c` (optional `--target t`) |
 | Is model A really better than model B or the baseline? | `models` | per-fold scores file and/or `--preds <file> --truth <col>` |
 
+If the data does not exist yet, or a claim about cause rests on data that was not randomized, start with `/experiment`.
+
 If the right test is unclear, read `references/test-selection.md`. It has the decision tree and the pitfalls.
 
 ## Step 2: Run it, when a mode fits

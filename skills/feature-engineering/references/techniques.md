@@ -26,6 +26,7 @@ Checks and the options table are in `missing-values.md`.
 - Lags, rolling means, counts and time-since-last-event, all computed "as of" the prediction time.
 - Default: `groupby(entity)[col].shift(1).rolling(n)` so the window ends before the prediction row.
 - Trap: a rolling window that includes the current row or later rows looks clean on raw columns and leaks after engineering. Re-run the leakage scan on the engineered set.
+- Sensor and forecast inputs (data delay, known-ahead inputs, sensor health): `skills/forecast/references/features.md`.
 - Add calendar features (hour, day of week, month) when seasonality matters.
 
 ## 6. Crosses and interactions

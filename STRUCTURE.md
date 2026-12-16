@@ -4,7 +4,7 @@ Last updated: 2026-11-11
 
 ## Overview
 
-This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 46 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review; `app-dev` (`plugins/app-dev/`) has 4 skills and 1 agent for web/app work. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
+This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 49 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review; `app-dev` (`plugins/app-dev/`) has 4 skills and 1 agent for web/app work. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
 
 ## Layout
 
@@ -47,10 +47,13 @@ dot/
 | `dream` | ✓ | ✓ | Read recent sessions and propose edits to skills, rules, memory, and docs; applies none without approval (user-triggered) |
 | `drift-check` | ✓ | — | PSI, KS test, null-rate delta, unseen categories between a reference and a current table |
 | `ds-flow` | — | ✓ | Guided flow through a project: reads `docs/ml_spec.md`, checks the current stage's checkpoint, names the next skills; spec template and stage playbook in `references/` |
-| `ds-ml-planning` | — | — | Experiment plan written into `docs/ml_spec.md`: framing, split strategy, leakage risks, baselines, MLflow |
+| `ds-ml-planning` | — | ✓ | Experiment plan written into `docs/ml_spec.md`: framing, split strategy, leakage risks, baselines, MLflow |
 | `ds-tech-review` | — | ✓ | Analytical validity review — question framing, metric choice, stats, confounds, claim-vs-evidence |
 | `eda` | — | — | Guide: explore data to answer a question; what to look for, traps, and what done means |
+| `experiment` | — | ✓ | Guide: plan an experiment (what to randomize, sample size, stopping) or judge a change that was not randomized |
+| `explain-model` | — | ✓ | Guide: what a model relies on and why it gave a prediction, checked and in plain words |
 | `feature-engineering` | — | ✓ | Leakage check, feature audit (correlation plots, solo and permutation importance, combination-leakage check, ablation), feature spec, sklearn Pipeline fit on train only, optional PCA/SVD and feature selection; techniques, missing values, and lifecycle leakage in `references/` |
+| `forecast` | — | ✓ | Guide: forecast over time, with sensor gaps and filling, tests on past dates, models and licences, and ranges |
 | `how` | — | — | Explain how a subsystem works before changing it, with file:line citations (read-only) |
 | `index` | — | — | Regenerate this file |
 | `k8s-deploy` | — | ✓ | k3s manifests for model serving: probes, resources, Traefik ingress, secrets, HPA, rollback |
