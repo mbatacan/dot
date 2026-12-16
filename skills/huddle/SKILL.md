@@ -54,7 +54,7 @@ For each task, pick the playbook the way `dot-mode` does, then write steps that 
 
 ## 3. Get one OK
 
-Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.
+Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, time limit, what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.
 
 ## 4. Hand out
 
@@ -69,12 +69,14 @@ uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/hu
 
 It turns on a sandbox that must start, and a guard that blocks pushes, deploys, secret files, skipped commit hooks, new sessions, and a third helper. Never start a Claude worker without it, and never loosen it to get a step through.
 
-Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch, and `--max-budget-usd <n>` on `claude -p`, with `<n>` shown in the plan for approval.
+Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch.
+
+No dollar caps: on a subscription the limit is the usage window, not money. Each step has a time limit in minutes (default 45), shown in the plan for approval. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; for a `--bg` worker, note the start time and run `claude stop <id>` when the limit passes. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
 
 | Worker | How |
 |---|---|
 | Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Watch with `claude agents`; end with `claude stop <id>`. The repo must have been trusted once. |
-| Claude, repo not trusted yet | Make the worktree yourself, then in it `claude -p --model <model> --max-budget-usd <n> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
+| Claude, repo not trusted yet | Make the worktree yourself, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
 | Codex builder | Make the worktree yourself (`git worktree add -b <branch> <path>`), then `codex exec -C <path> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
 | Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
 | Codex reviewer | `codex exec -C <worktree> -s read-only -o <report> "<brief>"` |
@@ -101,7 +103,7 @@ Ask the user at once, without an attempt, when the step would delete data, chang
 
 A data stage is done when each box in its `spec-template.md` checkpoint is checked or marked `N/A` with a reason. List any box still open in the final table and the PR, and ask before a later step builds on it.
 
-A `claude -p` run that hit the usage limit or its budget can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
+A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
 
 Update `plan.md` after each report, then start the steps that were waiting.
 

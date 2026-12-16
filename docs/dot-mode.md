@@ -54,7 +54,7 @@ You talk to one orchestrator session, which runs on Opus. It plans, hands out wo
 
 1. **Lock in.** It asks what each task must produce, how to judge it, what the results should look like, and what is off limits, with a recommended answer for each.
 2. **Break down.** Each task gets steps. Data science tasks follow the stages in `skills/ds-flow/references/stages.md`, and every other task gets phases that each end in a check.
-3. **One OK.** You see every step's goal, files, done check, worker, model, and budget in one table. Nothing starts before your yes.
+3. **One OK.** You see every step's goal, files, done check, worker, model, and time limit in one table. Nothing starts before your yes.
 4. **Hand out.** Each step goes to a worker in its own worktree and branch, and the worker starts by running `/dot-mode`, so it picks its own playbooks. At most two workers run at once, each with up to two helpers. Code is written on Sonnet and read-only work runs on Haiku. Every worker can ask the Opus advisor.
 5. **Check.** A worker's status is a claim. The orchestrator reads only the report and the diff, never the worker's transcript, and opens the files the report points to first. It reads the diff, reruns one check, and has a reviewer that did not write the change read it too. A stuck step gets a clearer goal, a second opinion, or a stronger model, and then comes to you.
 6. **Hand over.** One branch and PR per task. It pushes and opens nothing without your yes.

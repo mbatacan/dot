@@ -64,7 +64,7 @@ No sandbox setting covers these.
 - **Credentials:** short-lived, dev-only, and only the ones the step needs.
 - **Shared services:** a separate MLflow experiment per goal; no deploys or registry promotion from a worker.
 - **Main branch:** turn on branch protection, so a worker's push cannot change it.
-- **Cost and count:** run at most two workers at once, and cap a headless Claude run with `--max-budget-usd`.
+- **Usage and count:** run at most two workers at once, and give each a time limit (`/huddle` ends a headless run with an `alarm`). Dollar caps are API-price estimates and mean little on a subscription.
 - **Work code:** confirm it may be sent to each vendor before adding that tool as a worker.
 
 For more isolation than this, run the workers in a container that holds only the repo and dev credentials.
