@@ -59,7 +59,7 @@ Keep one table in `queue.md`, so anyone can see what was started without running
 | Task | Step | Worker | Model | Process or session id | Started | Time limit | Branch | State |
 |---|---|---|---|---|---|---|---|---|
 
-The process id is `$!` of the background launch (the `perl` wrapper), or the id from `claude agents`. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
+The process id is the `perl` wrapper's, or the id from `claude agents`. Launch with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
 
 ## 1. Lock in the results
 
