@@ -122,15 +122,23 @@ It turns on a sandbox that must start, and a guard that blocks pushes, deploys, 
 
 Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch.
 
+| Role | Claude | Codex: `-m` | Codex effort |
+|---|---|---|---|
+| Complex work: planning, review, second opinion | `opus` | `gpt-6.3-astra` | `medium` |
+| Builder: writes code | `sonnet` | `gpt-6.2-sol` | `medium` |
+| Reader: reads and searches | `haiku` | `gpt-6-luna` | `medium` |
+
+Name both on every `codex exec`, or it takes whatever the user's config says. If Codex refuses a model or hits its usage limit, say so; do not switch models on your own.
+
 No dollar caps: on a subscription the limit is the usage window, not money. Each step has a time limit in minutes (default 45), shown in the plan for approval. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
 
 | Worker | How |
 |---|---|
 | Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Start its wait command (below) right after. The repo must have been trusted once. |
 | Claude, repo not trusted yet | Make the worktree yourself, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
-| Codex builder | Make the worktree yourself (`git worktree add -b <branch> <path>`), then `codex exec -C <path> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
+| Codex builder | Make the worktree yourself (`git worktree add -b <branch> <path>`), then `codex exec -C <path> -m <builder model> -c model_reasoning_effort=medium -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
 | Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
-| Codex reviewer | `codex exec -C <worktree> -s read-only -o <report> "<brief>"` |
+| Codex reviewer | `codex exec -C <worktree> -m <complex-work model> -c model_reasoning_effort=medium -s read-only -o <report> "<brief>"` |
 | A few tool calls | A subagent, per `skills/dot-mode/references/playbooks/delegation.md`. |
 
 `claude --bg` returns at once and sends no notice when the worker ends. Right after each launch, run this with the shell tool's background option, one per worker: its "completed" notice is the worker ending. Keep the option's timeout above the limit.
