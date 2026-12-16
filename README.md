@@ -14,6 +14,7 @@ Describe the task to `/dot-mode`: it picks the playbook, brings in the skills th
 |---|---|
 | To do one task the right way (data, features, a model, a bug, a feature, a PR) | `/dot-mode <task>` |
 | Several tasks, or a big one, run by workers in their own worktrees | `/huddle <tasks>` |
+| A weekly update, or one project's update for a manager | `/project-update`, `/project-update <project>` |
 | A job you repeat turned into a runnable playbook | `/capture <job>` |
 | Lessons from recent sessions proposed as edits to skills, rules, and memory | `/dream`, then `/dream review` |
 

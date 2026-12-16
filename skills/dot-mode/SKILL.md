@@ -89,6 +89,7 @@ First ask: is this a question that only wants to know how something is computed 
 | Cutting a version | `/release` |
 | An older repo that needs to meet these rules | `/clean repo` |
 | Writing the PR | `/pr-description` |
+| A weekly update, or a project update for a manager or stakeholder | `/project-update` |
 | The same job done a third time | `/capture` |
 | A session with corrections worth keeping | `/dream session` |
 
