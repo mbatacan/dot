@@ -135,7 +135,7 @@ After each step write one line in `plan.md` (what it produced, the number that m
 
 ## 6. Hand to the user
 
-One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Run `/pr-description` from that worktree, not the main checkout, adding the review aids in `references/report.md` under Results. Push, open, and merge only on the user's yes. Send their review comments to the worker that wrote the code.
+One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Have the last step's worker draft the PR: resume it in that worktree with the reviewer's verdict and your own check results, and ask it to follow `/pr-description`, add the review aids in `references/report.md` under Results, and write the draft to the plan folder. Read the draft once against `plan.md` before showing it. Push, open, and merge only on the user's yes. Send their review comments to the worker that wrote the code.
 
 ## Definition of done
 
