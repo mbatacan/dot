@@ -7,7 +7,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 for tool in uv gitleaks; do
   command -v "$tool" >/dev/null 2>&1 || {
-    echo "pre-commit: '$tool' not found. Install it (see README, Pre-commit checks), then commit again." >&2
+    echo "pre-commit: '$tool' not found. Install it, then commit again." >&2
     exit 1
   }
 done

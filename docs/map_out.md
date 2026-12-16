@@ -1,6 +1,6 @@
 # dot architecture
 
-Structure comes from `docs/map_out.graph.json` (41 modules, 2 classes, 14 entry points). Most of this repo is Markdown and shell, which the graph does not read, so the links below are from reading the files (inferred). Refresh with `/map-out update`.
+Structure comes from `docs/map_out.graph.json` (47 modules, 3 classes, 17 entry points). Most of this repo is Markdown and shell, which the graph does not read, so the links below are from reading the files (inferred). Refresh with `/map-out update`.
 
 ## Problem
 
@@ -43,7 +43,7 @@ flowchart LR
   classDef outside fill:#0b1220,stroke:#8fb0e8,color:#dbe7ff,stroke-dasharray:4 3
 ```
 
-- Claude Code reads the repo directly. `~/.claude/CLAUDE.md` and `~/.claude/rules` are symlinks, and the repo is a local plugin marketplace (`.claude-plugin/marketplace.json`) with two plugins: `ds-lifecycle` at the root and `app-dev` in `plugins/app-dev/`. An edit to a skill is live.
+- Claude Code reads the repo directly. `~/.claude/CLAUDE.md` and `~/.claude/rules` are symlinks, and the repo is a local plugin marketplace (`.claude-plugin/marketplace.json`) with one plugin, `ds-lifecycle`, at the root. An edit to a skill is live.
 - Codex and OpenCode cannot read Claude's formats, so `scripts/export_harnesses.py` flattens `claude/CLAUDE.md` and its `rules/` imports into one `AGENTS.md` and converts each file in `agents/` to Codex TOML and OpenCode Markdown. The output lands in `build/` (gitignored) and each file is symlinked into the tool's home.
 - Skills need no conversion. Each skill folder is symlinked into `~/.agents/skills`, which both Codex and OpenCode read.
 

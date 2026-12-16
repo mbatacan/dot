@@ -74,3 +74,18 @@ def test_install_links_backs_up_and_restores(tmp_path: Path) -> None:
     _run(home, stubs, "--restore")
     assert agents.read_text() == "work instructions" and not agents.is_symlink()
     assert (home / ".vimrc").read_text() == "work vimrc"
+
+
+def test_install_reports_a_link_to_a_removed_skill(tmp_path: Path) -> None:
+    """A dead link into this repo is named but left alone; a dead link elsewhere is ignored."""
+    home, stubs = tmp_path / "home", tmp_path / "stubs"
+    stubs.mkdir()
+    (home / ".codex").mkdir(parents=True)
+    skills = home / ".agents" / "skills"
+    skills.mkdir(parents=True)
+    (skills / "gone").symlink_to(ROOT / "skills" / "gone")
+    (skills / "other").symlink_to(tmp_path / "elsewhere")
+
+    stderr = _run(home, stubs).stderr
+    assert f"stale    {skills / 'gone'}" in stderr and "other" not in stderr
+    assert (skills / "gone").is_symlink()

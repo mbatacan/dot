@@ -54,6 +54,7 @@ extra-paths = [
     "skills/mlflow-compare/scripts",
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
+    "skills/dream/scripts",
 ]
 
 [tool.ty.analysis]
@@ -75,4 +76,5 @@ pythonpath = [
     "skills/mlflow-compare/scripts",
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
+    "skills/dream/scripts",
 ]

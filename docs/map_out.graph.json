@@ -11,6 +11,7 @@
   "CLAUDE.md",
   "LICENSE",
   "README.md",
+  "SETUP.md",
   "STRUCTURE.md",
   "THIRD_PARTY_NOTICES.md",
   "agents/ci-setup.md",
@@ -28,11 +29,13 @@
   "agents/test-runner.md",
   "claude/CLAUDE.md",
   "claude/settings.json",
+  "docs/dot-mode.md",
   "docs/extending.md",
   "docs/index.md",
   "docs/javascripts/mermaid.mjs",
   "docs/map_out.graph.json",
   "docs/map_out.md",
+  "docs/sandbox.md",
   "docs/skills-map.md",
   "docs/stylesheets/map.css",
   "hooks/hooks.json",
@@ -42,17 +45,6 @@
   "hooks/pre-tool-security.js",
   "hooks/pre-tool-write-guard.js",
   "install.sh",
-  "plugins/app-dev/.claude-plugin/plugin.json",
-  "plugins/app-dev/agents/web-reviewer.md",
-  "plugins/app-dev/skills/api-design/SKILL.md",
-  "plugins/app-dev/skills/api-design/references/checklist.md",
-  "plugins/app-dev/skills/app-deploy/SKILL.md",
-  "plugins/app-dev/skills/app-deploy/references/checklist.md",
-  "plugins/app-dev/skills/database-migrations/SKILL.md",
-  "plugins/app-dev/skills/database-migrations/references/checklist.md",
-  "plugins/app-dev/skills/docker-patterns/SKILL.md",
-  "plugins/app-dev/skills/docker-patterns/references/checklist.md",
-  "plugins/app-dev/skills/docker-patterns/references/templates.md",
   "pyproject.toml",
   "rules/concise.md",
   "rules/databricks.md",
@@ -138,6 +130,9 @@
   "skills/dot-mode/references/principles/subtract-before-you-add.md",
   "skills/dot-mode/references/principles/test-behavior.md",
   "skills/dot-mode/references/principles/verifiable-units.md",
+  "skills/dream/SKILL.md",
+  "skills/dream/references/proposals.md",
+  "skills/dream/scripts/collect_sessions.py",
   "skills/drift-check/SKILL.md",
   "skills/drift-check/references/detector-selection.md",
   "skills/drift-check/scripts/drift_report.py",
@@ -156,6 +151,10 @@
   "skills/feature-engineering/references/missing-values.md",
   "skills/feature-engineering/references/techniques.md",
   "skills/how/SKILL.md",
+  "skills/huddle/SKILL.md",
+  "skills/huddle/references/report.md",
+  "skills/huddle/scripts/worker_guard.py",
+  "skills/huddle/scripts/worker_settings.py",
   "skills/index/SKILL.md",
   "skills/k8s-deploy/SKILL.md",
   "skills/k8s-deploy/references/checklist.md",
@@ -189,7 +188,6 @@
   "skills/model-toolbelt/SKILL.md",
   "skills/pr-description/SKILL.md",
   "skills/pr-description/references/template.md",
-  "skills/reflect/SKILL.md",
   "skills/release/SKILL.md",
   "skills/review/SKILL.md",
   "skills/review/references/checklist.md",
@@ -216,6 +214,7 @@
   "tests/scripts/test_harness_exports.py",
   "tests/scripts/test_install.py",
   "tests/skills/test_clean_profile.py",
+  "tests/skills/test_collect_sessions.py",
   "tests/skills/test_compare_runs.py",
   "tests/skills/test_compute_wait.py",
   "tests/skills/test_dq_checks.py",
@@ -227,6 +226,7 @@
   "tests/skills/test_parse_metrics.py",
   "tests/skills/test_repo_graph.py",
   "tests/skills/test_stat_test.py",
+  "tests/skills/test_worker_guard.py",
   "tests/test_agent_reports.py",
   "tests/test_definition_of_done.py",
   "tests/test_dot_mode.py",
@@ -399,6 +399,62 @@
    ],
    "entry_point": true
   },
+  "skills/dream/scripts/collect_sessions.py": {
+   "imports": [],
+   "classes": [
+    {
+     "name": "Entry",
+     "line": 49,
+     "bases": [
+      "NamedTuple"
+     ],
+     "methods": []
+    }
+   ],
+   "functions": [
+    {
+     "name": "clean",
+     "line": 57
+    },
+    {
+     "name": "joined_text",
+     "line": 63
+    },
+    {
+     "name": "records",
+     "line": 70
+    },
+    {
+     "name": "read_claude",
+     "line": 81
+    },
+    {
+     "name": "read_codex",
+     "line": 106
+    },
+    {
+     "name": "collect",
+     "line": 128
+    },
+    {
+     "name": "project_name",
+     "line": 156
+    },
+    {
+     "name": "render",
+     "line": 161
+    },
+    {
+     "name": "start_time",
+     "line": 190
+    },
+    {
+     "name": "main",
+     "line": 198
+    }
+   ],
+   "entry_point": true
+  },
   "skills/drift-check/scripts/drift_report.py": {
    "imports": [],
    "classes": [],
@@ -457,6 +513,40 @@
     {
      "name": "main",
      "line": 121
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/huddle/scripts/worker_guard.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "blocked_command",
+     "line": 28
+    },
+    {
+     "name": "check",
+     "line": 59
+    },
+    {
+     "name": "main",
+     "line": 87
+    }
+   ],
+   "entry_point": true
+  },
+  "skills/huddle/scripts/worker_settings.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "build_settings",
+     "line": 12
+    },
+    {
+     "name": "main",
+     "line": 57
     }
    ],
    "entry_point": true
@@ -921,6 +1011,10 @@
     {
      "name": "test_install_links_backs_up_and_restores",
      "line": 51
+    },
+    {
+     "name": "test_install_reports_a_link_to_a_removed_skill",
+     "line": 79
     }
    ],
    "entry_point": false
@@ -956,6 +1050,53 @@
     {
      "name": "test_find_numeric_looking_objects",
      "line": 36
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_collect_sessions.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_keeps_typed_messages_and_skips_injected_ones",
+     "line": 39
+    },
+    {
+     "name": "test_skips_headless_claude_sessions",
+     "line": 53
+    },
+    {
+     "name": "test_skips_codex_exec_reviews_and_imported_chats",
+     "line": 59
+    },
+    {
+     "name": "test_skips_a_later_import_into_an_open_codex_chat",
+     "line": 72
+    },
+    {
+     "name": "test_a_background_session_counts_only_when_the_user_came_back_to_it",
+     "line": 83
+    },
+    {
+     "name": "test_skips_the_summary_that_continues_a_compacted_session",
+     "line": 92
+    },
+    {
+     "name": "test_old_messages_and_long_repeats_are_dropped",
+     "line": 98
+    },
+    {
+     "name": "test_secrets_are_redacted",
+     "line": 108
+    },
+    {
+     "name": "test_digest_pairs_a_correction_with_the_reply_and_groups_errors",
+     "line": 119
+    },
+    {
+     "name": "test_worktrees_count_under_their_repo",
+     "line": 132
     }
    ],
    "entry_point": false
@@ -1469,6 +1610,41 @@
     {
      "name": "test_models_notes_missing_fold_scores",
      "line": 292
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/skills/test_worker_guard.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_blocks",
+     "line": 29
+    },
+    {
+     "name": "test_allows",
+     "line": 46
+    },
+    {
+     "name": "test_two_helpers_and_no_helpers_of_helpers",
+     "line": 50
+    },
+    {
+     "name": "test_helpers_must_name_a_cheap_model",
+     "line": 61
+    },
+    {
+     "name": "test_settings_force_the_sandbox_and_protect_git_hooks",
+     "line": 66
+    },
+    {
+     "name": "test_workers_cannot_edit_the_guard",
+     "line": 84
+    },
+    {
+     "name": "test_denied_data_cannot_be_read",
+     "line": 94
     }
    ],
    "entry_point": false

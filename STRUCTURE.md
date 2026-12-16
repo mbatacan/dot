@@ -44,6 +44,7 @@ dot/
 | `docs` | — | ✓ | Docstrings sized to the function, module specs, doc drift check |
 | `dot-mode` | — | ✓ | Task router: picks a playbook, routes to skills, sets autonomy and reply format (user-triggered) |
 | `huddle` | — | ✓ | Break goals into steps, hand them to workers in worktrees, check reports, draft the PR (user-triggered) |
+| `dream` | ✓ | ✓ | Read recent sessions and propose edits to skills, rules, memory, and docs; applies none without approval (user-triggered) |
 | `drift-check` | ✓ | — | PSI, KS test, null-rate delta, unseen categories between a reference and a current table |
 | `ds-flow` | — | ✓ | Guided flow through a project: reads `docs/ml_spec.md`, checks the current stage's checkpoint, names the next skills; spec template and stage playbook in `references/` |
 | `ds-ml-planning` | — | — | Experiment plan written into `docs/ml_spec.md`: framing, split strategy, leakage risks, baselines, MLflow |
@@ -66,7 +67,6 @@ dot/
 | `model-test` | ✓ | — | Scaffolds pytest contract tests for a trained model (shape/determinism/leakage/perf-gate) |
 | `model-toolbelt` | — | — | Common-practice playbook for tabular model development: model families to try first, target transforms, small-data regularization, metric-fitted ensembling, threshold tuning, leakage/noise checks |
 | `pr-description` | — | ✓ | PR title + body in a fixed Description / Summary / Results structure with real evidence, no AI attribution |
-| `reflect` | — | — | Review the session and propose edits to skills, rules, or memory; applies none without approval (user-triggered) |
 | `release` | — | — | Version bump, changelog entry, tag and release on GitHub or GitLab; proposes first (user-triggered) |
 | `review` | — | ✓ | General code quality review (security, docs, tests, Python/ML/TS-specific) |
 | `setup-precommit` | — | — | Pre-commit config (local hooks only: ruff, ty, gitleaks) |

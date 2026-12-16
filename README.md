@@ -8,13 +8,14 @@ Stack assumption throughout: pandas, scikit-learn, XGBoost/LightGBM, PyTorch/Lig
 
 ## Using it
 
-Describe the task to `/dot-mode`: it picks the playbook, brings in the skills that playbook needs, and checks the result before saying done. Every skill can still be run by hand (`/eda data/train.parquet target=churn`). Three entry points cover most work:
+Describe the task to `/dot-mode`: it picks the playbook, brings in the skills that playbook needs, and checks the result before saying done. Every skill can still be run by hand (`/eda data/train.parquet target=churn`). Four entry points cover most work:
 
 | You want | Run |
 |---|---|
 | To do one task the right way (data, features, a model, a bug, a feature, a PR) | `/dot-mode <task>` |
 | Several tasks, or a big one, run by workers in their own worktrees | `/huddle <tasks>` |
 | A job you repeat turned into a runnable playbook | `/capture <job>` |
+| Lessons from recent sessions proposed as edits to skills, rules, and memory | `/dream`, then `/dream review` |
 
 How routing works, every playbook, and how `/huddle` runs several tasks: [docs/dot-mode.md](docs/dot-mode.md).
 
@@ -45,7 +46,7 @@ After each stage skill finishes, its reply ends with `Next: <invocation>` taken 
 | Question | Where |
 |---|---|
 | Which stage is the project in, what is next | `docs/ml_spec.md` (stage tracker, checkpoints), read by `/ds-flow` |
-| What was tried, kept, or reverted | The decision log: dated rows in the spec, or a TSV per `decision-log.md`. `/reflect` turns reverted rows into "do not retry" notes |
+| What was tried, kept, or reverted | The decision log: dated rows in the spec, or a TSV per `decision-log.md`. `/dream` turns reverted rows into "do not retry" notes |
 | What I left half-done | `pause-safely` writes a handoff; `/ketchup` and `session-pickup` read it back |
 | What shipped | `CHANGELOG.md` Unreleased and the PRs |
 

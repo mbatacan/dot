@@ -1,0 +1,133 @@
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+from collect_sessions import clean, collect, project_name, render
+
+SINCE = datetime(2026, 1, 1, tzinfo=UTC)
+
+
+def _claude(kind: str, text: str, minute: int = 0, **extra: object) -> dict:
+    return {
+        "type": kind,
+        "timestamp": f"2026-01-02T00:{minute:02}:00Z",
+        "cwd": "/home/me/git/shop",
+        "message": {"content": text},
+        **extra,
+    }
+
+
+def _codex(kind: str, text: str, minute: int) -> dict:
+    item = {"type": kind, "content": [{"type": "text", "text": text}]}
+    when = f"2026-01-03T00:{minute:02}:00Z"
+    return {"timestamp": when, "payload": {"type": "item_completed", "item": item}}
+
+
+def _meta(source: object) -> dict:
+    payload = {"cwd": "/home/me/git/shop", "source": source}
+    return {"type": "session_meta", "timestamp": "2026-01-03T00:00:00Z", "payload": payload}
+
+
+def _write(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(row) for row in rows))
+
+
+HUMAN = {"origin": {"kind": "human"}}
+
+
+def test_keeps_typed_messages_and_skips_injected_ones(tmp_path: Path) -> None:
+    rows = [
+        _claude("assistant", "I used pip."),
+        _claude("user", "no, use uv", 1, **HUMAN),
+        _claude("user", "<task-notification>done</task-notification>", 2),
+        _claude("user", "a helper's brief", 3, isSidechain=True, **HUMAN),
+        _claude("user", "<system-reminder>be nice</system-reminder>", 4, **HUMAN),
+    ]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    entries = collect(tmp_path, SINCE)
+    assert [(e.kind, e.text) for e in entries] == [("reply", "I used pip."), ("user", "no, use uv")]
+    assert entries[1].source.endswith("a.jsonl:2")
+
+
+def test_skips_headless_claude_sessions(tmp_path: Path) -> None:
+    rows = [_claude("user", "worker brief"), _claude("assistant", "done", 1)]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    assert collect(tmp_path, SINCE) == []
+
+
+def test_skips_codex_exec_reviews_and_imported_chats(tmp_path: Path) -> None:
+    folder = tmp_path / ".codex/sessions/2026"
+    typed = _codex("UserMessage", "typed in codex", 5)
+    _write(folder / "exec.jsonl", [_meta("exec"), typed])
+    _write(folder / "review.jsonl", [_meta({"subagent": "guardian"}), typed])
+    imported = [
+        _codex("UserMessage", "copied from claude", 0),
+        _codex("AgentMessage", "[external_agent_tool_call: Bash]", 0),
+    ]
+    _write(folder / "chat.jsonl", [_meta("vscode"), *imported, typed])
+    assert [e.text for e in collect(tmp_path, SINCE)] == ["typed in codex"]
+
+
+def test_skips_a_later_import_into_an_open_codex_chat(tmp_path: Path) -> None:
+    rows = [
+        _meta("vscode"),
+        _codex("UserMessage", "typed before", 5),
+        _codex("UserMessage", "copied later", 30),
+        _codex("AgentMessage", "[external_agent_tool_call: Bash]", 30),
+    ]
+    _write(tmp_path / ".codex/sessions/2026/chat.jsonl", rows)
+    assert [e.text for e in collect(tmp_path, SINCE)] == ["typed before"]
+
+
+def test_a_background_session_counts_only_when_the_user_came_back_to_it(tmp_path: Path) -> None:
+    rows = [_claude("user", f"message {i}", i, sessionKind="bg", **HUMAN) for i in range(2)]
+    path = tmp_path / ".claude/projects/shop/a.jsonl"
+    _write(path, rows[:1])
+    assert collect(tmp_path, SINCE) == []
+    _write(path, rows)
+    assert len(collect(tmp_path, SINCE)) == 2
+
+
+def test_skips_the_summary_that_continues_a_compacted_session(tmp_path: Path) -> None:
+    rows = [_claude("user", "This session is being continued from a previous one.", 0, **HUMAN)]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    assert collect(tmp_path, SINCE) == []
+
+
+def test_old_messages_and_long_repeats_are_dropped(tmp_path: Path) -> None:
+    long = "please always run the tests first"
+    rows = [
+        {**_claude("user", "too old", 0, **HUMAN), "timestamp": "2025-12-01T00:00:00Z"},
+        *[_claude("user", text, i, **HUMAN) for i, text in enumerate([long, long, "yes", "yes"])],
+    ]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    assert [e.text for e in collect(tmp_path, SINCE)] == [long, "yes", "yes"]
+
+
+def test_secrets_are_redacted() -> None:
+    samples = [
+        "ghp_" + "a1" * 18,
+        "password=hunter2hunter2",
+        "Authorization: Bearer " + "x" * 30,
+        "postgres://admin:s3cr3tpw@db/prod",
+    ]
+    for sample in samples:
+        assert "[redacted]" in clean(f"use {sample} here", 500), sample
+
+
+def test_digest_pairs_a_correction_with_the_reply_and_groups_errors(tmp_path: Path) -> None:
+    error = [{"type": "tool_result", "is_error": True, "content": "no such table"}]
+    rows = [
+        _claude("assistant", "I used pip."),
+        _claude("user", "no, use uv", 1, **HUMAN),
+        *[{**_claude("user", "", m), "message": {"content": error}} for m in (2, 3)],
+    ]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    digest = render("shop", collect(tmp_path, SINCE))
+    assert "- agent, line 1: I used pip.\n- **user**, line 2: no, use uv" in digest
+    assert "- 2 times, last at" in digest
+
+
+def test_worktrees_count_under_their_repo() -> None:
+    assert project_name("/home/me/git/shop/.claude/worktrees/fix") == "shop"

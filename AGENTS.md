@@ -57,6 +57,7 @@ A rule that nothing enforces is a wish. When a mistake repeats, add an enforcer 
 | Install links into the repo, backs up what it replaces, and the test never touches the repo's `build/` | `tests/scripts/test_install.py` |
 | No secrets in the repo | `gitleaks` in `scripts/git-hooks/pre-commit` |
 | Formatting, lint, types, tests pass | `scripts/git-hooks/pre-commit` on every commit (no CI gate yet) |
+| No raw hashes or run IDs in text people read | `/clean prose` (rule P23) |
 | Skills stay thin, long checklists in `references/` | judgment, no enforcer |
 
 ## Development approach
