@@ -1,6 +1,11 @@
+---
+paths:
+  - "**/*.{css,svg,mmd,tsx,jsx,astro}"
+---
+
 # Design Defaults
 
-> Opt-in. Not imported by `claude/CLAUDE.md`, so it does not load in every session. `/map-out` reads it when drawing. In a repo with a docs site, diagrams, or UI, add `@~/.claude/rules/design.md` to that repo's `CLAUDE.md`.
+> Loads when Claude works on a style, diagram, or page file, and `/map-out` reads it when drawing. To load it from the start, add `@~/.claude/rules/design.md` to a repo's `CLAUDE.md`. Not in the Codex/OpenCode exports.
 
 The house look for anything visual: docs sites, diagrams, internal tools, slides. A repo with its own brand or design system wins over this file.
 

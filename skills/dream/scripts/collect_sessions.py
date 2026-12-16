@@ -195,6 +195,25 @@ def start_time(state_dir: Path, now: datetime) -> datetime:
     return now - timedelta(days=FIRST_RUN_DAYS)
 
 
+def take_notes(state_dir: Path, run_dir: Path) -> int:
+    """Copy the lessons noted during work into the run folder, one per line, without secrets."""
+    inbox = state_dir / "inbox.md"
+    if not inbox.exists():
+        return 0
+    notes = [SECRET.sub("[redacted]", line) for line in inbox.read_text().splitlines()]
+    (run_dir / "notes.md").write_text("".join(f"{note}\n" for note in notes))
+    return len(notes)
+
+
+def drop_notes(state_dir: Path, run_dir: Path) -> None:
+    """Remove the lines this run read; lines added since then stay for the next run."""
+    if not (run_dir / "notes.md").exists():
+        return
+    read = len((run_dir / "notes.md").read_text().splitlines())
+    inbox = state_dir / "inbox.md"
+    inbox.write_text("".join(inbox.read_text().splitlines(keepends=True)[read:]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state-dir", type=Path, default=Path.home() / ".dream")
@@ -206,6 +225,7 @@ def main() -> None:
         if not (args.finish / "proposals.md").exists():
             sys.exit(f"{args.finish}/proposals.md is missing; the run is not finished")
         (args.state_dir / "last_run").write_text((args.finish / "started").read_text())
+        drop_notes(args.state_dir, args.finish)
         return
 
     now = datetime.now(UTC)
@@ -218,6 +238,7 @@ def main() -> None:
     run_dir.mkdir(parents=True, mode=0o700)
     (run_dir / "started").write_text(now.isoformat())
     print(f"Run folder: {run_dir}\nSessions since: {since:%Y-%m-%d %H:%M} UTC")
+    print(f"notes.md: {take_notes(args.state_dir, run_dir)} lessons noted during work")
     for project, entries in sorted(by_project.items()):
         if not any(entry.kind == "user" for entry in entries):
             continue

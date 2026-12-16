@@ -1,6 +1,6 @@
 # dot-mode and huddle
 
-Every skill can be run by hand, but you rarely need to pick one. Describe the task to `/dot-mode`, and it chooses the playbook, brings in the skills that playbook names, and sets how much to check before it says done. For several tasks at once, `/huddle` runs them through workers.
+Every skill can be run by hand, but you rarely need to pick one. Describe the task to `/dot-mode`, and it chooses the playbook, brings in the skills that playbook names, and sets how much to check before it says done. Claude also starts it on its own for multi-step work, and says so; a question or a small edit skips it. For several tasks at once, `/huddle` runs them through workers: Claude suggests it and you start it.
 
 | You have | Run | What happens |
 |---|---|---|
@@ -30,6 +30,8 @@ Playbooks are in `skills/dot-mode/references/playbooks/`. Each is a short number
 | `data-prep` | Quality checks, the split, EDA, cleaning |
 | `features` | Building features |
 | `model-hillclimb` | Improving a model metric |
+| `forecast` | Predicting values over time, including sensor data |
+| `experiment` | Planning a test, or judging a change already made |
 | `eval` | Building the harness that scores a model |
 | `deploy` | Shipping a model |
 | `monitor-drift` | Drift, or a score that moved after new data |
@@ -75,6 +77,10 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 - Each task has its own branch, worker settings, and PR, so one failing task does not hold the others.
 - The queue file also holds a Workers table: every worker, helper, and reviewer with its process id, start time, time limit, branch, and state. `/huddle status` checks each row against the running processes.
 - The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
+
+## Lessons
+
+When a task teaches something (a correction, a repeated failure, a wrong step in a skill), dot-mode and huddle add a line to `~/.dream/inbox.md`. `/dream` checks those lines and proposes changes for you to accept.
 
 ## What does not go through dot-mode
 

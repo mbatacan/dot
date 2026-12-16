@@ -2,7 +2,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from collect_sessions import clean, collect, project_name, render
+from collect_sessions import clean, collect, drop_notes, project_name, render, take_notes
 
 SINCE = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -131,3 +131,17 @@ def test_digest_pairs_a_correction_with_the_reply_and_groups_errors(tmp_path: Pa
 
 def test_worktrees_count_under_their_repo() -> None:
     assert project_name("/home/me/git/shop/.claude/worktrees/fix") == "shop"
+
+
+def test_notes_are_read_once_and_later_ones_wait_for_the_next_run(tmp_path: Path) -> None:
+    inbox, run_dir = tmp_path / "inbox.md", tmp_path / "run"
+    run_dir.mkdir()
+    assert take_notes(tmp_path, run_dir) == 0
+    drop_notes(tmp_path, run_dir)
+    inbox.write_text("first\npassword=hunter2hunter2\n")
+    assert take_notes(tmp_path, run_dir) == 2
+    assert (run_dir / "notes.md").read_text() == "first\n[redacted]\n"
+    with inbox.open("a") as file:
+        file.write("written during the run\n")
+    drop_notes(tmp_path, run_dir)
+    assert inbox.read_text() == "written during the run\n"

@@ -167,7 +167,7 @@ uv run pytest -q
 uv run ruff check . && uv run ty check
 ```
 
-`./install.sh --restore` removes the links and puts back what was there. Set `DOT_PROFILE=work` to add `rules/work.md`.
+`./install.sh --restore` removes the links and puts back what was there. Set `DOT_PROFILE=work` to add `claude/work.md`.
 
 ## Open questions
 

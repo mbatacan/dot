@@ -74,7 +74,7 @@ Before planning, settle what the user wants to get back, following `skills/lock-
 
 For each task, name the likely playbook from the file names in `skills/dot-mode/references/playbooks/` (the worker's own `dot-mode` makes the final pick), then write steps that each end in a check.
 
-- Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`rules/work.md`).
+- Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`claude/work.md`).
 - Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.
 
 ## 3. Get one OK
@@ -130,6 +130,8 @@ Ask the user at once, without an attempt, when the step would delete data, chang
 A data stage is done when each box in its `spec-template.md` checkpoint is checked or marked `N/A` with a reason. List any box still open in the final table and the PR, and ask before a later step builds on it.
 
 A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
+
+If the report has lessons, or you had to correct a worker, or the user corrected you, add a line for each to `~/.dream/inbox.md` in the format under "Note lessons" in `skills/dot-mode/SKILL.md`. Workers cannot write there. `/dream` turns them into proposals; change no skill or rule yourself.
 
 After each step write one line in `plan.md` (what it produced, the number that matters, what is still open), then start the steps that were waiting.
 

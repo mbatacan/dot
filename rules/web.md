@@ -1,8 +1,13 @@
+---
+paths:
+  - "**/*.{tsx,jsx,astro}"
+  - "**/next.config.*"
+  - "**/supabase/**"
+---
+
 # Web App Standards
 
-> Opt-in. Not imported by `claude/CLAUDE.md`, so it never loads in Python/Databricks repos or in
-> the Codex/OpenCode exports. In a web repo, add `@~/.claude/rules/web.md` (and
-> `@~/.claude/rules/typescript.md`) to that repo's `CLAUDE.md`.
+> Loads when Claude works on a web app file. To load it from the start, add `@~/.claude/rules/web.md` to a repo's `CLAUDE.md`. Not in the Codex/OpenCode exports.
 
 ## Web stack defaults
 
