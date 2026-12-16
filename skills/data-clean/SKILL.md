@@ -1,9 +1,9 @@
 ---
 name: data-clean
 description: >-
-  Produce a reproducible data-cleaning module (not ad-hoc notebook edits) — null strategy per
-  column, dedup, outlier policy, dtype coercion, categorical normalization. Usage: /data-clean
-  <path> [out=<module_path>]
+  Agree a cleaning plan and turn it into a tested, reusable module (not notebook edits): nulls,
+  duplicates, outliers, types, categories. You choose the treatment each column needs. Usage:
+  /data-clean <path> [out=<module_path>]
 ---
 
 Clean: $ARGUMENTS
@@ -15,58 +15,45 @@ Examples:
 - `/data-clean data/raw/customers.parquet`
 - `/data-clean data/raw/customers.parquet out=src/churn/etl/clean.py`
 
-Parse the arguments: the first token is the file path; an optional `out=<path>` names where to write the cleaning module (default: `src/<pkg>/clean.py`, or ask if the project layout is unclear).
+The first token is the file path. `out=<path>` is where the cleaning module goes (default: `src/<pkg>/clean.py`, or ask if the layout is unclear).
 
-## Step 1: Profile
+## 1. Find what needs cleaning, and why it is that way
 
-```bash
-uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/data-clean/scripts/clean_profile.py" <path>
-```
+Work on the training split only, so validation and test rows do not shape the plan. Start from the `/eda` and `/data-quality` findings if they exist. For each problem, ask how it got there before choosing a treatment: a null can mean "none", "not asked", or "lost", and each needs a different answer.
 
-Run it on the training split only, not the full dataset, so val/test rows don't shape the plan. This proposes a null-handling strategy per column, flags duplicate rows, IQR-method outlier candidates, and object columns that look numeric. It's a proposal, not a decision — the actual strategy depends on domain knowledge the script doesn't have.
+- **Nulls:** keep as a category or flag when being missing means something; impute when it does not; drop the column only when it carries nothing. Above about 60% null, dropping is worth considering. Under about 5%, the choice rarely matters. Options are in `skills/feature-engineering/references/missing-values.md`.
+- **Duplicates:** exact copies, and rows that share a key but disagree. The second kind needs a rule for which one wins.
+- **Outliers:** separate errors (age 999) from real extremes (the largest customer). The 1.5 x IQR rule finds candidates, not errors; on skewed data it flags good rows.
+- **Types:** numbers and dates stored as text, mixed units, lost leading zeros.
+- **Categories:** case, spacing, spelling, and rare levels.
 
-## Step 2: Confirm the plan with the user
+## 2. Agree the plan
 
-Present the profile. For anything non-obvious (dropping a column, dropping >5% of rows to outlier removal, imputing a column that looks target-adjacent), ask before proceeding rather than picking silently — per this project's "Think Before Coding" default.
+Show a table: column, problem, rows affected, proposed treatment, why. Ask before dropping a column, removing more than 5% of rows, or imputing a column close to the target. State the rest and go on.
 
-## Step 3: Write the cleaning module
+## 3. Write the module
 
-Write a single, reusable function — not inline notebook edits — e.g.:
+Write one reusable function, `clean(df) -> pd.DataFrame`, safe to call on training data and on new data at serving time.
 
-```python
-def clean(df: pd.DataFrame) -> pd.DataFrame:
-    """Apply the agreed cleaning steps. Must be safe to call on train and
-    on new/serving data without re-fitting anything (no imputer means/modes
-    computed from `df` itself if this will run on data at inference time —
-    fit those upstream in a Pipeline instead and pass them in).
-    """
-    ...
-```
+- Log or return every dropped row and column with the reason.
+- Fit any statistic (a median, an outlier bound) on the training split and pass it in. Computing it inside `clean()` leaks test data into training and drifts at serving.
+- Convert types with `errors="raise"`, after confirming the column is safe, so a bad value stops the job.
 
-Rules:
-- Never silently drop rows/columns — log or return what was dropped and why.
-- Any statistic used for imputation (median, mode) or outlier bounds that will also apply to future/serving data must be **fit on train only** and passed in or stored — don't recompute it inside `clean()` from whatever DataFrame happens to be passed, or you'll leak validation/test statistics into training and drift silently at serving time.
-- Keep dtype coercions explicit (`pd.to_numeric(..., errors="raise")` after the profile has confirmed the column is safe to coerce — not `errors="coerce"` silently in production code).
+## 4. Check and report
 
-## Step 4: Verify
-
-Run the module against the input file and re-run `clean_profile.py` against the *output* to confirm the flagged issues are resolved. Write a pytest test for `clean()` covering at least: a null-heavy column, a duplicate row, and one outlier case, in `tests/` mirroring the project's structure.
-
-## Step 5: Report
-
-Summarize what changed (rows dropped, columns dropped/imputed/coerced) as a before/after diff, and where the module and its test now live.
+Look at the output with fresh eyes, not only at the problems you planned for. Add a pytest test in `tests/` for each treatment. Report rows and columns before and after, what changed and why, and where the module and its test live.
 
 ## Definition of done
 
 1. The cleaning module imports and `clean()` runs on the input file without error.
 2. Row count before and after is printed, and every dropped row or column has a logged reason.
-3. Re-running `clean_profile.py` on the output no longer flags the issues the plan listed.
+3. Each problem in the plan is counted again on the output and is gone, or is listed as left on purpose.
 4. No statistic used for imputation or outlier bounds is computed inside `clean()` from the frame it is given (grep for `.median()`, `.mean()`, `.mode()` in the module).
 5. No `errors="coerce"` in the module.
-6. `pytest` passes on the new test, which covers a null-heavy column, a duplicate row, and an outlier.
+6. `pytest` passes on the new tests, which cover every treatment in the plan.
 7. Running `clean()` twice gives the same frame as running it once.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

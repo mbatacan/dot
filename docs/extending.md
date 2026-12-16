@@ -30,7 +30,7 @@ The `post-merge` and `post-checkout` hooks that `install.sh` links into `.git/ho
 ## A skill
 
 1. Create `skills/<name>/SKILL.md`. Frontmatter needs `name` (same as the directory, lowercase and hyphens) and `description` (strict YAML; quote anything with a colon). Add `disable-model-invocation: true` if only the user should trigger it.
-2. Keep it thin: parse arguments, name the script, describe the output. Long checklists go in `references/`.
+2. Write a guide, not a script to run: the question to start from, what to look for, the traps, and a `## Definition of done` that says what must be found, not how. Add a script only for maths that is easy to get wrong, and offer it as one tool. Long checklists go in `references/`.
 3. Describe argument parsing in prose so Codex reads it the same way (it does not substitute `$ARGUMENTS`). Every skill must work with no argument: after the opening paragraph, add a `No argument:` line saying what it uses instead (the diff, the spec, the file under discussion) and when to ask, then an `Examples:` list whose first item is the bare command.
 4. Scripts go in `scripts/` and import only the stdlib and declared dependencies. Add the script directory to `[tool.pytest.ini_options].pythonpath` and `[tool.ty.environment].extra-paths` in `pyproject.toml`, and a test in `tests/skills/`.
 5. Name it in `docs/skills-map.md` and run `/index` to refresh `STRUCTURE.md`.

@@ -4,7 +4,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
 WITH_DONE = (
     "ds-ml-planning data-clean feature-engineering model-dev model-eval deploy ds-tech-review "
-    "pr-description"
+    "pr-description eda data-quality model-test train mlflow-compare"
 ).split()
 
 

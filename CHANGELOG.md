@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/eda`, `/data-quality`, `/data-clean`, `/model-test`, `/train`, and `/mlflow-compare` are now guides: what to look for, the traps, and what done means, with the method left to the agent. Their scripts are gone. `/stat-test`, `/drift-check`, and `/model-eval` keep theirs as one tool among others.
 - `install.sh` names links to skills that no longer exist, with the command to remove each.
 - `/dream` reads recent Claude Code and Codex sessions and proposes edits to skills, rules, memory, and docs, with the source of each; `/dream review` applies the ones you accept. It replaces `/reflect`, now `/dream session`.
 - The `/huddle` orchestrator keeps only goals, the plan, and one line per step; it reads the top 5 lines of a report and a 10-line review, and opens details only when something is off.

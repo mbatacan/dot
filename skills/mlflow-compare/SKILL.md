@@ -1,8 +1,8 @@
 ---
 name: mlflow-compare
 description: >-
-  Compare MLflow runs — rank by a metric, show which params actually differ, and flag suspicious
-  runs (too-good metric, train/val gap, missing seed, failed). Usage: /mlflow-compare
+  Compare MLflow runs and recommend which to keep or what to rerun: whether they are comparable, what
+  actually made the difference, and which results to distrust. Usage: /mlflow-compare
   <experiment-name-or-runs.csv> metric=<name> [mode=max|min] [top=<N>] [train_metric=<name>]
 ---
 
@@ -15,28 +15,43 @@ Examples:
 - `/mlflow-compare churn-xgb metric=val_auc`
 - `/mlflow-compare runs.csv metric=val_rmse mode=min top=5 train_metric=train_rmse`
 
-The first token is an MLflow experiment name, or a CSV/Parquet export of `mlflow.search_runs()`. `metric=` is required and is the metric name without the `metrics.` prefix.
+The first token is an MLflow experiment name, or a CSV or Parquet export of `mlflow.search_runs()`. `metric=` is required, without the `metrics.` prefix. `mode=` says whether higher or lower is better; work it out from the metric if it is not given, and say which you used.
 
-## Step 1: Run the comparison
+Read a live experiment with `mlflow.search_runs()` from the project's own environment, with `MLFLOW_TRACKING_URI` set. If the server cannot be reached, report the error as it is and stop.
 
-From a file export:
+## Are they comparable?
 
-```bash
-uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/mlflow-compare/scripts/compare_runs.py" <runs.csv> --metric <name> [--mode max|min] [--top N] [--train-metric <name>]
-```
+Settle this before ranking. Runs compare only if they share the data version, the split, and the metric's definition. Where one of these was not logged, say so: the ranking is then a guess. Set aside runs that failed or never finished, and say how many.
 
-From a live experiment, add `--group mlflow` after `uv run` (and make sure `MLFLOW_TRACKING_URI` is set; Databricks users also need workspace auth). If the tracking server is unreachable, report the error as it is. Don't fall back to guessing from memory.
+## What made the difference?
 
-## Step 2: Read the output critically
+Show only the params that vary across the top runs. Then look for what explains the score: one param that tracks it, a pair that only works together, or nothing at all. Runs that differ in several things at once cannot show which one mattered, so name the run that would.
 
-- The best metric is not automatically the best run. Check the "Suspicious runs" section first, since a leaked run will always rank first.
-- The params table shows only what varies across the top runs, which is the actual signal about what moved the metric. If one param explains the ranking, say so.
-- If the top runs differ by less than the run-to-run noise (same params, different seeds), call it a tie instead of crowning a winner.
-- Confirm all compared runs used the same data version and split. If that is not logged as a param or tag, flag it.
+## Which results to distrust?
 
-## Step 3: Report
+The best score is the likeliest to be wrong. Look harder at:
 
-Top runs in a short table, the params that mattered, suspicious runs with reasons, and one recommendation: which run to promote, or what to rerun first (e.g. seeds, a clean split) before deciding. Promotion itself goes through `/model-eval` on the held-out set.
+- a score that is too good for the problem (AUC above 0.99, or an error near zero);
+- a wide gap between training and validation (0.05 on an AUC-like metric is a common alarm);
+- no seed logged, or a single seed;
+- a lead smaller than the spread between seeds or folds. That is a tie: prefer the simpler or cheaper model;
+- a winner picked from very many tries, which is partly luck.
+
+Use `/stat-test models` on per-fold scores when the choice matters.
+
+## Report
+
+A short table of the top runs, the params that mattered, the runs you distrust and why, and one recommendation: keep this run, or rerun these first. Promotion goes through `/model-eval` on held-out data. Name runs by what they are ("depth 6, target encoding"), with the link behind the name.
+
+## Definition of done
+
+1. Data version, split, and metric definition are confirmed the same, or the gap is stated.
+2. The number of runs read, and the number set aside with reasons, are given.
+3. The lead over second place is compared with the spread across seeds or folds, or the report says no spread was logged.
+4. The winner was checked against every item in the distrust list.
+5. The recommendation names one run to keep or the exact runs to do next.
+
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

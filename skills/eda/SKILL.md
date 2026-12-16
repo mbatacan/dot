@@ -1,34 +1,62 @@
 ---
 name: eda
 description: >-
-  Run a standard EDA report on a CSV, Parquet, JSON, or Feather file. Usage: /eda <path>
+  Explore a dataset to answer a question: what one row is, what drives the target, what looks wrong, and
+  what to do next. A guide to what to look for; you choose the method. Usage: /eda <path>
   [target=<column>]
 ---
 
-Run a standard EDA report on: $ARGUMENTS
+Explore: $ARGUMENTS
 
-No argument: report on the dataset the conversation is about, else the data path in `docs/ml_spec.md` (the training split once a split exists), with the spec's target. If neither names one file, ask for the path.
+No argument: explore the dataset the conversation is about, else the data path in `docs/ml_spec.md` (the training split once a split exists), with the spec's target. If neither names one file, ask for the path.
 
 Examples:
 - `/eda`
 - `/eda data/train.parquet`
 - `/eda data/train.parquet target=churned`
 
-Parse the arguments: the first token is the file path; a `target=<col>` token names the target column for correlation analysis.
+The first token is the file or table; `target=<col>` names the target.
 
-Run:
+This is a guide, not a script. Write whatever code the data calls for, and let each finding pick the next look. Two datasets should not get the same analysis.
 
-```bash
-uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/eda/scripts/eda_report.py" <path> [--target <col>]
-```
+## Start from the question
 
-The script prints a markdown report: schema, nulls, duplicates, numeric summary (with skew flags), categorical cardinality, and — if a target is given — its distribution, top correlations, and a possible-leakage flag for any feature correlated ≥0.95 with the target.
+Say in one line what decision this feeds (a model, a report, whether the data is usable) and what one row is. If you cannot say what one row is, finding out is the first task. Then write down three things you expect to see, so a surprise is visible.
 
-The report is a baseline, not the whole analysis. It covers per-column summaries and pairwise correlation with the target. It does not see joins, time effects, group structure, nonlinear relationships, or leakage below the 0.95 flag. Present the output, call out what warrants it (a leakage flag, a constant column, a target that wasn't found), then say what it cannot see for this dataset and run one or two follow-ups worth the cost (a plot of the top features against the target, a split by time or group, missingness by target). If you found nothing further, say so. Thresholds in the report are defaults, not rules.
+Once a split exists, explore the training split only. Full data is fine for schema, nulls, and grain, which do not drive modelling choices.
 
-Once a split exists, run this on the training split only. Use a full-data run just for schema, nulls, and grain checks that don't drive modeling choices; don't use val or test rows to pick features, thresholds, or transforms.
+## What to look for
 
-For significance tests on what the report shows (is this column normal, does the target differ by group, is this correlation real), run `/stat-test`.
+Cover each of these, as deep as this data deserves:
+
+- **Shape of the data:** types, nulls, duplicates, constant columns, numbers or dates stored as text, codes standing in for missing (-1, 999, "unknown").
+- **Each column that matters:** spread, skew, spikes, impossible values. Plot it: a summary table hides two peaks and a pile-up at a limit.
+- **The target:** balance or spread, outliers, how it was recorded, and whether it changed definition over time.
+- **What moves the target:** plot the strongest relationships. Correlation misses curves, thresholds, and effects that flip between groups.
+- **Too good to be true:** a column that nearly determines the target (an absolute correlation around 0.95 or more is a common alarm) is a leak until you know when it gets written.
+- **Structure:** repeated customers, time order, sites, batches. This decides the split, so say which split it calls for.
+- **What is missing, and why:** nulls that follow the target or a group are information, not noise.
+
+On a large table, sample for plots but count nulls and duplicates on all rows: a sample hides duplicates.
+
+## Follow what you find
+
+Take the two or three findings that could change the decision and go one level deeper: which rows, since when, in which group, and what would explain it. Use `/stat-test` when a difference has to be shown to be real.
+
+## Report
+
+Lead with what was learned and what it changes, not with a tour of the columns. Give each finding its number and its plot. Save the plots and the analysis code where the project keeps them, or in `reports/eda/`, and link them; a temporary folder loses them. Then say what you did not look at.
+
+## Definition of done
+
+1. One row of the data is described in a sentence, and a check for duplicates on all rows backs it.
+2. Every column is accounted for: used, noted as a problem, or named as not examined.
+3. Nulls, constant columns, and numbers stored as text are each reported, or reported as none found.
+4. If there is a target, its distribution and its strongest relationships are plotted, and every near-perfect one is explained or flagged as a possible leak.
+5. Each finding says what to do about it.
+6. The rows used (training split, full data, or sample) are stated.
+
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

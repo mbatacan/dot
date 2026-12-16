@@ -19,10 +19,6 @@ dev = [
     "ruff>=0.6",
     "ty>=0.0.1",
 ]
-# Only needed by /mlflow-compare when reading a live experiment (not a CSV export).
-mlflow = [
-    "mlflow-skinny>=2.10",
-]
 
 [tool.ruff]
 line-length = 100
@@ -41,39 +37,23 @@ select = ["E", "F", "I", "UP", "B"]
 # through [tool.pytest.ini_options] pythonpath, and ty resolves them through these roots.
 # Keep the two lists in sync.
 extra-paths = [
-    "skills/data-quality/scripts",
-    "skills/eda/scripts",
-    "skills/train/scripts",
-    "skills/data-clean/scripts",
-    "skills/model-test/scripts",
     "skills/model-eval/scripts",
     "skills/wait-for-reset/scripts",
     "skills/map-out/scripts",
     "scripts",
     "skills/drift-check/scripts",
-    "skills/mlflow-compare/scripts",
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
     "skills/dream/scripts",
 ]
 
-[tool.ty.analysis]
-# Optional `mlflow` group: the check passes whether or not it is synced.
-allowed-unresolved-imports = ["mlflow", "mlflow.**"]
-
 [tool.pytest.ini_options]
 pythonpath = [
     "scripts",
-    "skills/data-quality/scripts",
-    "skills/eda/scripts",
-    "skills/train/scripts",
-    "skills/data-clean/scripts",
-    "skills/model-test/scripts",
     "skills/model-eval/scripts",
     "skills/wait-for-reset/scripts",
     "skills/map-out/scripts",
     "skills/drift-check/scripts",
-    "skills/mlflow-compare/scripts",
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
     "skills/dream/scripts",

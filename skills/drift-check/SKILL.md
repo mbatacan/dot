@@ -17,13 +17,17 @@ Examples:
 
 The first token is the reference file (training data or a past window), the second is the current file; both are CSV, Parquet, JSON, or Feather. An optional `cols=` restricts the comparison to named columns. If the user only has a table name or a live model, first export both windows to files.
 
-## Step 1: Run the report
+## Step 1: Decide what would matter, then look
+
+Say what the comparison is for (retrain, alert, explain a score change), which columns the model leans on, and what could have changed upstream. That picks the windows, the columns, and the method. Plot the columns that matter before trusting one number for them.
+
+The script below is one tool. Use it for a first pass over many columns of two tables: it computes PSI and the corrected p-values, which are easy to get subtly wrong by hand. Use something else when it fits better: a plot over time for a gradual change, a detector from `references/detector-selection.md`, or the model's own error when labels exist.
 
 ```bash
 uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/drift-check/scripts/drift_report.py" <reference> <current> [--cols a b c]
 ```
 
-The script prints one row per shared column, sorted by PSI: `psi`, `severity` (ok < 0.1, moderate < 0.25, high), `ks_pvalue` and `cvm_pvalue` (numeric), `chi2_pvalue` (categorical), a Holm-adjusted `*_p_adj` for each, `null_delta`, and `unseen_categories`. It also lists columns present in only one table.
+It prints one row per shared column, sorted by PSI: `psi`, `severity` (ok < 0.1, moderate < 0.25, high), `ks_pvalue` and `cvm_pvalue` (numeric), `chi2_pvalue` (categorical), a Holm-adjusted `*_p_adj` for each, `null_delta`, and `unseen_categories`. It also lists columns present in only one table.
 
 Add `--classifier` for a multivariate check: AUC of a model telling the two tables apart (0.5 = no drift) and the columns that separate them. It is slower and subsamples to `--max-rows` per table.
 

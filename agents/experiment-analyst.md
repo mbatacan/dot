@@ -21,9 +21,6 @@ If the inputs for the question don't exist (no runs export, no reference/current
 Plugin root = the directory containing `.claude-plugin/` (`${CLAUDE_PLUGIN_ROOT}` if set; otherwise locate with Glob).
 
 ```bash
-# Compare runs (CSV/Parquet export of mlflow.search_runs(), or an experiment name with --group mlflow)
-uv run --project "$ROOT" python "$ROOT/skills/mlflow-compare/scripts/compare_runs.py" <runs.csv> --metric <name> --mode max --train-metric <train_name>
-
 # Evaluate predictions (y_true, y_pred, optional y_prob, optional slice column)
 uv run --project "$ROOT" python "$ROOT/skills/model-eval/scripts/eval_report.py" <predictions.csv> --slice-col <col>
 
@@ -34,7 +31,7 @@ uv run --project "$ROOT" python "$ROOT/skills/drift-check/scripts/drift_report.p
 uv run --project "$ROOT" python "$ROOT/skills/stat-test/scripts/stat_test.py" models <fold_scores.csv> [--preds <predictions.csv> --truth y_true]
 ```
 
-(`ROOT` is the plugin root.) Run only what the question needs.
+(`ROOT` is the plugin root.) To compare runs, follow `skills/mlflow-compare/SKILL.md`; it has no script. Run only what the question needs, and use another method when it fits the question better.
 
 ## Step 3: Interpret with discipline
 

@@ -1,11 +1,11 @@
 ---
 name: train
 description: >-
-  Run a training entry point, capture metrics from stdout/logs, and emit a concise run summary.
-  Usage: /train <script-or-config> [args...]
+  Run a training job properly: check it is worth starting, watch it, and report what the run shows about
+  the model. Usage: /train <script-or-config> [args...]
 ---
 
-Run training for: $ARGUMENTS
+Train: $ARGUMENTS
 
 No argument: use the repo's training entry point (`scripts/train*.py`, a train job in `databricks.yml`, or the command in `docs/ml_spec.md`) with its default config. If there are several, ask which.
 
@@ -14,63 +14,49 @@ Examples:
 - `/train scripts/train.py`
 - `/train configs/xgb.yaml`
 
-## Step 1: Identify the entry point
+The first token is a script, a config file, or a name; the rest is passed on.
 
-- Ends in `.py` → run as `uv run python <script> [remaining args]`
-- Ends in `.yaml`/`.yml` → look for a trainer script that accepts `--config`; common pattern: `uv run python train.py --config <file>`
-- Bare name (no extension) → check `scripts/train_<name>.py`, `src/<name>/train.py`, or a `Makefile` target
+## Before starting
 
-Fall back to `python -m <module>` if `uv` isn't available in the target project.
+Find how this project trains (its README, `docs/ml_spec.md`, a Makefile, or `scripts/`) and run it that way. A config file goes to the script that reads it.
 
-## Step 2: Pre-flight checks
+A wasted run costs more than a look. Check what could waste this one:
 
-- Verify the entry point file exists.
-- If deps look missing, run `uv sync` first.
-- Check that data paths referenced in the config/script exist; warn if not.
-- Check that a random seed is set in the script or config.
+- The data it reads exists and is the version you think it is.
+- The split, the seed, and the metric are set, and the test set is not being scored.
+- The run will be recorded: where the tracking goes, with params, data version, and git SHA.
+- For a long run, a tiny version (a few rows, one epoch) finishes first.
 
-## Step 3: Run training
+Say what result you expect and what would surprise you, such as the baseline score.
 
-```bash
-uv run python <script> [args] 2>&1 | tee /tmp/train_run.log
-```
+## While it runs
 
-If there's no output for >2 minutes, note that training may still be running rather than assuming it's stuck.
+Keep the full log in a file. Run a long job in the background and look at it when something should have changed. Silence is not failure: check that the process is alive and using CPU or GPU before calling it stuck. Stop early when the loss is NaN, flat from the start, or the job is reading the wrong data, and say why.
 
-## Step 4: Parse metrics
+## Read the result
 
-```bash
-uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/train/scripts/parse_metrics.py" /tmp/train_run.log
-```
+Take the numbers from the tracking record or the metrics file, and from the log only if there is neither. Then say what they mean:
 
-This extracts key=value metrics, counts JSON metric lines, finds MLflow/W&B run URLs, and lists recent artifact-file mentions from the captured log.
+- Against the baseline and the last good run, on the same split.
+- Training against validation: a wide gap is overfitting, and both poor is underfitting.
+- Curves: still improving at the end, or best long before it.
+- Spread across folds or seeds. A gain smaller than that is a tie.
+- Too good (AUC above 0.99, say): look for a leak before celebrating.
+- Warnings in the log, which often explain the score.
 
-## Step 5: Check for artifacts
+## Report
 
-Look for new `.pt`, `.pkl`, `.h5`, `.ckpt`, `.joblib`, `.bin` files in `models/`, `checkpoints/`, `artifacts/`, or the current directory (cross-check against what `parse_metrics.py` found in the log). Report path and size; warn if >100 MB that it shouldn't be committed to git.
+Lead with the score against the baseline and whether to keep the run. Then the run's tracking link, where the model is saved and its size, how long it took, anything odd in the log, and one next step. A saved model stays out of git.
 
-## Step 6: Report
+## Definition of done
 
-```
-## Training Run: <script>
+1. The command, its exit status, and the log's path are given.
+2. The reported score is traced to the tracking record or the metrics file.
+3. It is compared with a baseline on the same split, or the report says there is none.
+4. Seed, params, data version, and git SHA are recorded with the run, or the missing ones are named.
+5. The saved model exists at the stated path and is not staged in git.
 
-**Status**: completed / failed (exit code <N>)
-
-### Metrics
-[from parse_metrics.py output]
-
-### Artifacts
-- Path: <path> — Size: <MB>
-
-### Tracking
-- MLflow / W&B run URLs (from parse_metrics.py), or "not detected"
-
-### Issues
-- [Any flags from pre-flight or training output]
-
-### Suggested next steps
-1. ...
-```
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 
