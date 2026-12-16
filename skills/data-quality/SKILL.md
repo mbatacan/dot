@@ -48,7 +48,7 @@ Lead with the verdict: usable, usable with named limits, or not usable for this 
 4. Each pass or fail states its threshold and why it fits this column.
 5. The verdict names the purpose it was judged for.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

@@ -51,7 +51,7 @@ A short table of the top runs, the params that mattered, the runs you distrust a
 4. The winner was checked against every item in the distrust list.
 5. The recommendation names one run to keep or the exact runs to do next.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

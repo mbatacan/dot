@@ -45,7 +45,7 @@ Take the two or three findings that could change the decision and go one level d
 
 ## Report
 
-Lead with what was learned and what it changes, not with a tour of the columns. Give each finding its number and its plot. Then say what you did not look at.
+Lead with what was learned and what it changes, not with a tour of the columns. Give each finding its number and its plot. Save the plots and the analysis code where the project keeps them, or in `reports/eda/`, and link them; a temporary folder loses them. Then say what you did not look at.
 
 ## Definition of done
 
@@ -56,7 +56,7 @@ Lead with what was learned and what it changes, not with a tour of the columns. 
 5. Each finding says what to do about it.
 6. The rows used (training split, full data, or sample) are stated.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

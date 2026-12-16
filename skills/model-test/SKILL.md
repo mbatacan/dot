@@ -51,7 +51,7 @@ The properties covered, the ones judged not to apply and why, any question left 
 4. The minimum score came from the user or the spec, with its source stated.
 5. The fixture holds real-shaped rows and no personal data.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

@@ -53,7 +53,7 @@ Look at the output with fresh eyes, not only at the problems you planned for. Ad
 6. `pytest` passes on the new tests, which cover every treatment in the plan.
 7. Running `clean()` twice gives the same frame as running it once.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 

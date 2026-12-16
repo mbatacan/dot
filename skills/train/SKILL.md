@@ -56,7 +56,7 @@ Lead with the score against the baseline and whether to keep the run. Then the r
 4. Seed, params, data version, and git SHA are recorded with the run, or the missing ones are named.
 5. The saved model exists at the stated path and is not staged in git.
 
-Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
+Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun. In the reply, say in one line how many passed, and name only those that failed or could not be checked.
 
 ## Next step
 
