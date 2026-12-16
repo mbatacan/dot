@@ -1,6 +1,11 @@
+---
+paths:
+  - "**/*.{ts,tsx}"
+---
+
 # TypeScript Standards
 
-> Opt-in. Not imported by `claude/CLAUDE.md`; add `@~/.claude/rules/typescript.md` to a TypeScript repo's `CLAUDE.md`.
+> Loads when Claude works on a TypeScript file. To load it from the start, add `@~/.claude/rules/typescript.md` to a repo's `CLAUDE.md`. Not in the Codex/OpenCode exports.
 
 - `strict` TypeScript. No `any`: use `unknown` and narrow. No `!` non-null assertion without a comment saying why it is safe.
 - Validate external input (HTTP bodies, env vars, third-party responses) at the boundary with a schema (zod) and infer types from it.

@@ -29,6 +29,7 @@
   "agents/test-runner.md",
   "claude/CLAUDE.md",
   "claude/settings.json",
+  "claude/work.md",
   "docs/dot-mode.md",
   "docs/extending.md",
   "docs/index.md",
@@ -57,7 +58,6 @@
   "rules/stack.md",
   "rules/typescript.md",
   "rules/web.md",
-  "rules/work.md",
   "scripts/check_harnesses.py",
   "scripts/export_harnesses.py",
   "scripts/git-hooks/pre-commit",
@@ -239,6 +239,7 @@
   "tests/test_frontmatter.py",
   "tests/test_next_step.py",
   "tests/test_no_import_hacks.py",
+  "tests/test_rules_loading.py",
   "tests/test_skill_examples.py",
   "tests/test_skills_map.py",
   "tests/test_versions.py",
@@ -389,8 +390,16 @@
      "line": 190
     },
     {
-     "name": "main",
+     "name": "take_notes",
      "line": 198
+    },
+    {
+     "name": "drop_notes",
+     "line": 208
+    },
+    {
+     "name": "main",
+     "line": 217
     }
    ],
    "entry_point": true
@@ -804,31 +813,31 @@
     },
     {
      "name": "test_flatten_unknown_profile_raises",
-     "line": 96
+     "line": 99
     },
     {
      "name": "test_flatten_missing_rule_file_raises",
-     "line": 101
+     "line": 104
     },
     {
      "name": "test_write_generated_new_unchanged_and_changed",
-     "line": 106
+     "line": 109
     },
     {
      "name": "test_find_agent_files_defaults_to_core_only",
-     "line": 124
+     "line": 127
     },
     {
      "name": "test_find_agent_files_includes_named_plugin",
-     "line": 130
+     "line": 133
     },
     {
      "name": "test_find_agent_files_unknown_plugin_raises",
-     "line": 136
+     "line": 139
     },
     {
      "name": "test_find_agent_files_duplicate_name_raises",
-     "line": 142
+     "line": 145
     }
    ],
    "entry_point": false
@@ -906,6 +915,10 @@
     {
      "name": "test_worktrees_count_under_their_repo",
      "line": 132
+    },
+    {
+     "name": "test_notes_are_read_once_and_later_ones_wait_for_the_next_run",
+     "line": 136
     }
    ],
    "entry_point": false
@@ -1369,6 +1382,17 @@
     {
      "name": "test_no_sys_path_edits_chdir_or_shared_imports",
      "line": 9
+    }
+   ],
+   "entry_point": false
+  },
+  "tests/test_rules_loading.py": {
+   "imports": [],
+   "classes": [],
+   "functions": [
+    {
+     "name": "test_every_rule_is_imported_or_limited_to_matching_files",
+     "line": 6
     }
    ],
    "entry_point": false

@@ -70,7 +70,7 @@ The full skill and agent inventory is in `STRUCTURE.md`; the map of how they con
 
 Give your coding agent the prompt in [SETUP.md](SETUP.md). It reads the repo, maps the skills, agents, and rules onto its own format, and asks before changing anything outside the clone.
 
-For Claude Code and Codex, `./install.sh` from the clone does it directly. It links rather than copies, backs up what it replaces, and `./install.sh --restore` undoes it. `DOT_PROFILE=work` adds `rules/work.md` (parallel reviewers) to the Codex instructions.
+For Claude Code and Codex, `./install.sh` from the clone does it directly. It links rather than copies, backs up what it replaces, and `./install.sh --restore` undoes it. `DOT_PROFILE=work` adds `claude/work.md` (parallel reviewers) to the Codex instructions.
 
 ---
 

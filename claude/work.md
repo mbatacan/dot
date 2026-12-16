@@ -1,6 +1,6 @@
 # Work Profile
 
-> Opt-in: `DOT_PROFILE=work ./install.sh` appends this to the generated Codex/OpenCode `AGENTS.md`. Not imported by `claude/CLAUDE.md`, so it never loads on a personal setup.
+> `DOT_PROFILE=work ./install.sh` adds this to the generated Codex/OpenCode `AGENTS.md`. It sits outside `rules/` because Claude Code loads every file in that folder.
 
 Spend subagents where they buy independence or speed.
 

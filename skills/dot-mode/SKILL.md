@@ -1,10 +1,12 @@
 ---
 name: dot-mode
 description: >-
-  Work mode for a single task: picks a playbook (bug-fix, feature, refactor, spike, eval, perf-issue,
-  opening-a-pr, shipping, and more), applies named principles, routes to the right skills, and sets
-  the autonomy and reply format. User-triggered. Usage: /dot-mode <task>
-disable-model-invocation: true
+  Work mode for one real task: picks the playbook (bug fix, feature, refactor, data prep, features, model,
+  forecast, experiment, evaluation, deploy, analysis, and more), brings in the skills it needs, and sets how
+  much to check. Start it yourself when the user asks to build, fix, refactor, analyze, model, forecast,
+  compare, review a result, or plan work that takes several steps, even if they do not name it. Not for a
+  question that one look answers, a small edit, a one-command job, a task the user gave to another skill, or
+  inside a subagent. Usage: /dot-mode <task>
 ---
 
 Do this task in dot-mode: $ARGUMENTS

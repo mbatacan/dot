@@ -1,6 +1,6 @@
 # dot-mode and huddle
 
-Every skill can be run by hand, but you rarely need to pick one. Describe the task to `/dot-mode`, and it chooses the playbook, brings in the skills that playbook names, and sets how much to check before it says done. For several tasks at once, `/huddle` runs them through workers.
+Every skill can be run by hand, but you rarely need to pick one. Describe the task to `/dot-mode`, and it chooses the playbook, brings in the skills that playbook names, and sets how much to check before it says done. Claude also starts it on its own for multi-step work, and says so; a question or a small edit skips it. For several tasks at once, `/huddle` runs them through workers: Claude suggests it and you start it.
 
 | You have | Run | What happens |
 |---|---|---|
@@ -30,6 +30,8 @@ Playbooks are in `skills/dot-mode/references/playbooks/`. Each is a short number
 | `data-prep` | Quality checks, the split, EDA, cleaning |
 | `features` | Building features |
 | `model-hillclimb` | Improving a model metric |
+| `forecast` | Predicting values over time, including sensor data |
+| `experiment` | Planning a test, or judging a change already made |
 | `eval` | Building the harness that scores a model |
 | `deploy` | Shipping a model |
 | `monitor-drift` | Drift, or a score that moved after new data |

@@ -14,4 +14,4 @@ One default per layer. Deviate only with a stated reason; repos marked "experime
 
 Not for new projects: Flask, Django.
 
-Web/app layers (frontend, web database, hosting) are in `rules/web.md`, which is opt-in per repo.
+Web/app layers (frontend, web database, hosting) are in `rules/web.md`, which loads only with web files.

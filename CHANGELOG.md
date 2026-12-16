@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- Claude starts `/dot-mode` on its own for multi-step work and says so; questions and small edits skip it. It suggests `/huddle` for several tasks but never starts it.
+- The global instructions are shorter. The web, TypeScript, and design rules were loading in every session by mistake; they now load only with matching files. The work profile moved to `claude/work.md`, so it no longer loads on a personal setup.
 - `/dot-mode` and `/huddle` note lessons as they work (a correction, a repeated failure, a wrong step in a skill), one line each in `~/.dream/inbox.md`. `/dream` checks the notes and proposes edits; nothing changes without your yes.
 - `/forecast` guides work on values over time, including sensor data: dropouts, stuck readings, which filling methods use the future, testing from past dates, ranges, and a list of models with their licences.
 - `/experiment` plans a test (what to randomize, sample size, when to stop) or judges a change that was not randomized. `/explain-model` says what a model relies on and why it gave an answer, in plain words.

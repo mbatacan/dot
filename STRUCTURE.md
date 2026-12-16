@@ -4,7 +4,7 @@ Last updated: 2026-11-11
 
 ## Overview
 
-This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 49 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review; `app-dev` (`plugins/app-dev/`) has 4 skills and 1 agent for web/app work. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
+This repo is a plugin marketplace (`dot`). `ds-lifecycle` (repo root) has 49 skills and 13 agents covering the full data science lifecycle — data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, drift monitoring, deployment (Databricks and k3s/Kubernetes), ML architecture, SQL review, and DS-specific code/technical review. Registered as a local plugin marketplace (`dot`) so it loads live from this repo — no copy/sync step. Alongside the plugin it versions the global Claude config (`claude/`, `rules/`) and an `install.sh` to bootstrap a new workstation. Tooling is `uv` + `ruff` + `ty`; a `pyproject.toml` and `tests/` give skill scripts their own isolated, testable environment independent of whatever project they're invoked against.
 
 ## Layout
 
@@ -21,7 +21,7 @@ dot/
 ├── hooks/
 │   ├── hooks.json
 │   └── *.sh / *.py / *.js
-├── rules/*.md                 # standards: always loaded (stack, python, sql, databricks, ml, notebooks, git); opt-in per repo (web, typescript)
+├── rules/*.md                 # standards: always loaded (stack, python, sql, databricks, ml, notebooks, git, concise); loaded with matching files (web, typescript, design)
 ├── claude/                    # versioned ~/.claude config: CLAUDE.md + portable settings.json
 ├── scripts/export_harnesses.py  # Claude config → Codex/OpenCode (instructions + agents)
 ├── install.sh                 # idempotent new-workstation bootstrap
@@ -42,7 +42,7 @@ dot/
 | `data-quality` | — | — | Guide: can this table be trusted for its purpose (key, counts, nulls, types, values, freshness, schema) |
 | `deploy` | — | ✓ | Packaging, inference contract, train/serve skew, monitoring, rollback; Databricks notes in `references/databricks.md` |
 | `docs` | — | ✓ | Docstrings sized to the function, module specs, doc drift check |
-| `dot-mode` | — | ✓ | Task router: picks a playbook, routes to skills, sets autonomy and reply format (user-triggered) |
+| `dot-mode` | — | ✓ | Task router: picks a playbook, routes to skills, sets autonomy and reply format; Claude starts it for multi-step work |
 | `huddle` | — | ✓ | Break goals into steps, hand them to workers in worktrees, check reports, draft the PR (user-triggered) |
 | `dream` | ✓ | ✓ | Read recent sessions and propose edits to skills, rules, memory, and docs; applies none without approval (user-triggered) |
 | `drift-check` | ✓ | — | PSI, KS test, null-rate delta, unseen categories between a reference and a current table |

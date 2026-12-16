@@ -86,11 +86,14 @@ def test_flatten_inlines_rules_and_drops_import_lines(tmp_path):
 
 
 def test_flatten_work_profile_appends_work_rules_only_when_asked(tmp_path):
-    (tmp_path / "work.md").write_text("# Work Profile\n- fan out\n")
-    personal = flatten_instructions("# CLAUDE.md\n", tmp_path, "/repo/dot")
+    (tmp_path / "claude").mkdir()
+    (tmp_path / "claude/work.md").write_text("# Work Profile\n- fan out\n")
+    personal, work = (
+        flatten_instructions("# CLAUDE.md\n", tmp_path / "rules", str(tmp_path), profile)
+        for profile in ("", "work")
+    )
     assert "Work Profile" not in personal
-    assert personal == flatten_instructions("# CLAUDE.md\n", tmp_path, "/repo/dot", "")
-    assert "# Work Profile" in flatten_instructions("# CLAUDE.md\n", tmp_path, "/repo/dot", "work")
+    assert "# Work Profile" in work
 
 
 def test_flatten_unknown_profile_raises(tmp_path):
