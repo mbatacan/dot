@@ -7,6 +7,7 @@ STAGE_SKILLS = [
     "ds-ml-planning", "data-pipeline", "data-quality", "eda", "data-clean", "feature-engineering",
     "model-dev", "train", "mlflow-compare", "model-eval", "model-test", "ml-review",
     "ds-tech-review", "ml-architect", "deploy", "k8s-deploy", "drift-check",
+    "forecast", "experiment", "explain-model",
 ]  # fmt: skip
 
 

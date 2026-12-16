@@ -44,7 +44,7 @@ Flag immediately:
 
 ## Step 3: Split strategy
 
-State the recommended split and why:
+State the recommended split and why. Start from how a new row will arrive in real use; `references/validation.md` has the choices, the harder cases, and how to check the split matches:
 
 - **Random split**: only if data is i.i.d. and no temporal leakage risk
 - **Temporal split**: required for any time-based prediction; specify the cutoff dates for train / val / test
@@ -89,7 +89,7 @@ Stack defaults by task:
 - Tabular classification/regression (≤1M rows): XGBoost or LightGBM first; logistic regression as baseline
 - Tabular with >1M rows or Spark context: LightGBM with early stopping; consider Spark MLlib
 - Deep learning: PyTorch/Lightning only if tabular approaches underperform or input is unstructured
-- Time series: statsmodels (ARIMA/ETS) as baseline; then LightGBM with lag features; then TFT/N-BEATS
+- Time series: last value and same-as-last-season as baselines, then up the list in `skills/forecast/references/models.md`
 
 ## Step 7: Evaluation plan
 
@@ -102,7 +102,7 @@ State the primary metric and at minimum one secondary metric:
 | Multiclass | Macro F1 | Per-class F1 |
 | Regression | RMSE | MAE (robustness to outliers) |
 | Ranking | NDCG@K | MRR |
-| Time series | MAPE or RMSSE | Directional accuracy |
+| Time series | MAE, or MASE / RMSSE across series of different sizes | WAPE; how often the range holds. Not MAPE when actuals get near zero |
 
 Also state:
 - Whether to use cross-validation or a single val split (and why)

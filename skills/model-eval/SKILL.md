@@ -19,7 +19,7 @@ Requires an exported predictions file (CSV or Parquet) with `y_true`, `y_pred`, 
 
 ## Step 1: Decide what good means, then measure
 
-Say what decision the model feeds, which mistakes cost most, and which groups must not be failed. That picks the metric, the slices, and the baseline, before any number is seen.
+Say what decision the model feeds, which mistakes cost most, and which groups must not be failed. That picks the metric, the slices, and the baseline, before any number is seen. Check too that the scored rows look like live use (`skills/ds-ml-planning/references/validation.md`); a good score on the wrong rows means nothing.
 
 The script below is one tool. Use it for the standard metrics and calibration, where a small mistake gives a wrong number that looks right. It knows only a few metrics: compute the one the decision needs (cost, precision at the top k, error in the units users feel) with the project's own metric code, and add the plots that show where the model fails.
 

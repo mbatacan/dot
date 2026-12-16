@@ -8,6 +8,7 @@ How the skills and agents fit the data science lifecycle (the seven stages in
 flowchart LR
   subgraph S1["1 Frame"]
     ds-ml-planning
+    experiment
     ml-planner([ml-planner])
   end
   subgraph S2["2 Data"]
@@ -25,6 +26,7 @@ flowchart LR
   end
   subgraph S4["4 Model"]
     model-dev
+    forecast
     model-toolbelt
     train
     mlflow-compare
@@ -32,6 +34,7 @@ flowchart LR
   end
   subgraph S5["5 Evaluate"]
     model-eval
+    explain-model
     stat-test
     model-test
     ml-review
@@ -67,6 +70,8 @@ Rounded boxes are agents; the rest are skills.
 |---|---|
 | `ds-flow` | Tracks the stage and next step in `docs/ml_spec.md` |
 | `stat-test` | Features (correlate), Model (models), Evaluate (groups, models), EDA readouts |
+| `forecast` | Data (gaps and filling), Features, Model, Evaluate for anything over time |
+| `experiment` | Frame (plan a test), and analysis work where the claim is about cause |
 | `model-eval` | Evaluate, and Operate once labels mature |
 | `ml-review`, `ds-tech-review`, `review` | Review of ML code and methodology, general review |
 | `clean notebook` | Before sharing a notebook |

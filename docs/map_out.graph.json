@@ -97,9 +97,11 @@
   "skills/dot-mode/references/playbooks/deploy.md",
   "skills/dot-mode/references/playbooks/ds-project.md",
   "skills/dot-mode/references/playbooks/eval.md",
+  "skills/dot-mode/references/playbooks/experiment.md",
   "skills/dot-mode/references/playbooks/fable-playbook.md",
   "skills/dot-mode/references/playbooks/feature.md",
   "skills/dot-mode/references/playbooks/features.md",
+  "skills/dot-mode/references/playbooks/forecast.md",
   "skills/dot-mode/references/playbooks/investigation.md",
   "skills/dot-mode/references/playbooks/long-run.md",
   "skills/dot-mode/references/playbooks/model-hillclimb.md",
@@ -140,13 +142,28 @@
   "skills/ds-flow/references/spec-template.md",
   "skills/ds-flow/references/stages.md",
   "skills/ds-ml-planning/SKILL.md",
+  "skills/ds-ml-planning/references/validation.md",
   "skills/ds-tech-review/SKILL.md",
   "skills/ds-tech-review/references/checklist.md",
   "skills/eda/SKILL.md",
+  "skills/experiment/SKILL.md",
+  "skills/experiment/references/early-looks.md",
+  "skills/experiment/references/randomizing.md",
+  "skills/experiment/references/sample-size.md",
+  "skills/experiment/references/without-randomizing.md",
+  "skills/explain-model/SKILL.md",
+  "skills/explain-model/references/plain-language.md",
+  "skills/explain-model/references/shap.md",
   "skills/feature-engineering/SKILL.md",
   "skills/feature-engineering/references/feature-audit.md",
   "skills/feature-engineering/references/missing-values.md",
   "skills/feature-engineering/references/techniques.md",
+  "skills/forecast/SKILL.md",
+  "skills/forecast/references/backtest.md",
+  "skills/forecast/references/features.md",
+  "skills/forecast/references/models.md",
+  "skills/forecast/references/ranges.md",
+  "skills/forecast/references/sensors.md",
   "skills/how/SKILL.md",
   "skills/huddle/SKILL.md",
   "skills/huddle/references/report.md",
@@ -1299,7 +1316,7 @@
    "functions": [
     {
      "name": "test_key_skills_have_five_to_ten_numbered_checks",
-     "line": 11
+     "line": 12
     }
    ],
    "entry_point": false
@@ -1340,7 +1357,7 @@
    "functions": [
     {
      "name": "test_stage_skill_ends_with_a_next_step",
-     "line": 14
+     "line": 15
     }
    ],
    "entry_point": false

@@ -29,11 +29,11 @@ Each stage ends in a check; `/dot-mode` follows them in order, and `/ds-flow` sh
 
 | Stage | Run |
 |---|---|
-| 1 Frame | `/ds-ml-planning <problem>` writes `docs/ml_spec.md`; `ml-planner` agent for a read-only draft |
+| 1 Frame | `/ds-ml-planning <problem>` writes `docs/ml_spec.md`; `/experiment` when the question is whether a change works; `ml-planner` agent for a read-only draft |
 | 2 Data | `/data-quality`, then lock the split, then `/eda`, `/stat-test`, `/data-clean` (train split only) |
 | 3 Features | `/feature-engineering <path> target=<col>` |
-| 4 Model | `/model-dev`, `/train`, `/mlflow-compare`, `/stat-test models` before calling a winner |
-| 5 Evaluate | `/model-eval <predictions> slice=<col>`, `/model-test`, `/ml-review`, `/ds-tech-review` for reports |
+| 4 Model | `/model-dev` (`/forecast` for values over time and sensor data), `/train`, `/mlflow-compare`, `/stat-test models` before calling a winner |
+| 5 Evaluate | `/model-eval <predictions> slice=<col>`, `/model-test`, `/ml-review`, `/explain-model` for stakeholders, `/ds-tech-review` for reports |
 | 6 Deploy | `/ml-architect`, `/deploy` (Databricks) or `/k8s-deploy`, then `deploy-check` agent |
 | 7 Operate | `/drift-check`, `/model-eval` on the recent window, `experiment-analyst` agent to decide retrain or not |
 

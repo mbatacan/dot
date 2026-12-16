@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/forecast` guides work on values over time, including sensor data: dropouts, stuck readings, which filling methods use the future, testing from past dates, ranges, and a list of models with their licences.
+- `/experiment` plans a test (what to randomize, sample size, when to stop) or judges a change that was not randomized. `/explain-model` says what a model relies on and why it gave an answer, in plain words.
+- `/dot-mode` has `forecast` and `experiment` playbooks. One validation guide is shared by planning, training, evaluation, and forecasting. `/ds-ml-planning` no longer suggests MAPE as the main forecast metric.
 - `/reframe` explains an idea simply, teaches the words experts use for it, and rewrites your description with them; `/reframe simple <topic>` gives only the explanation.
 - The bug-fix playbook starts from one command that shows the bug, shrinks the case, and ranks several causes before fixing. `/dream` proposes a check, not a rule, for a mistake seen twice.
 - Added a third-party notice for the parts adapted from pstack.
