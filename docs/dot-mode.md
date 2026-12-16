@@ -69,6 +69,7 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 - Lock-in covers all tasks in one round, so a question that applies to several is asked once.
 - The two-worker limit is shared across every task. Steps from different tasks run side by side only when their files do not overlap.
 - Each task has its own branch, worker settings, and PR, so one failing task does not hold the others.
+- The queue file also holds a Workers table: every worker, helper, and reviewer with its process id, start time, time limit, branch, and state. `/huddle status` checks each row against the running processes.
 - The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
 
 ## What does not go through dot-mode

@@ -1,9 +1,19 @@
 # Set up these skills
 
-Paste the prompt below into the coding agent you want to use (Claude Code, Codex, Kiro, OpenCode, or another), with a clone of this repo where it can read it.
+Paste the prompt below into the coding agent you want to use (Claude Code, Codex, Kiro, OpenCode, or another), with a clone of this repo where it can read it. Fill in the tools you are allowed to use on this machine; setups differ, and the answer changes what gets installed.
+
+| Tool | What it gets today |
+|---|---|
+| Claude Code | Everything: skills, agents, rules, hooks, and `/huddle` with sandboxed workers. |
+| Codex | Skills, agents, and rules through `install.sh`. It can be a `/huddle` builder or reviewer, without the worker guard. |
+| Kiro and others | Not tried. The prompt below has the agent work out the mapping. |
+
+`/huddle` needs Claude Code for the orchestrator and its guarded workers. Without it, use `/dot-mode` one task at a time.
 
 ```text
 Set up the skills from my dot repo in this tool. The repo is at: <path to the clone>
+The coding tools I use on this machine: <for example Claude Code and Codex>
+Set up only those. Tell me which parts of the repo depend on a tool I do not have.
 
 1. Read AGENTS.md, then install.sh and scripts/export_harnesses.py to see what is already automated.
 2. Work out how this tool loads skills, agents, instructions, and hooks. Check its current docs; do not assume it works like Claude Code.
