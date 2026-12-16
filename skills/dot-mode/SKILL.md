@@ -84,7 +84,7 @@ First ask: is this a question that only wants to know how something is computed 
 | An older repo that needs to meet these rules | `/clean repo` |
 | Writing the PR | `/pr-description` |
 | The same job done a third time | `/capture` |
-| A session with corrections worth keeping | `/reflect` |
+| A session with corrections worth keeping | `/dream session` |
 
 ## 3. Principles
 

@@ -74,4 +74,4 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 
 ## What does not go through dot-mode
 
-Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`) are never run for you; dot-mode suggests them when their trigger fires.
+Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`, `/dream`) are never run for you; dot-mode suggests them when their trigger fires.
