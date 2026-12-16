@@ -37,6 +37,8 @@ The `post-merge` and `post-checkout` hooks that `install.sh` links into `.git/ho
 
 Enforced by `tests/test_frontmatter.py`, `tests/test_skill_examples.py`, `tests/test_skills_map.py`, `tests/test_no_import_hacks.py`.
 
+Try a skill that runs a whole workflow on a project with the layout in `skills/ds-flow/references/project-layout.md` (config, spec, tests, commit hook, ignored data) before calling it done. A toy repo hides problems with paths, hooks, and ignored files.
+
 ## An agent
 
 Add `agents/<name>.md` with `name`, `description`, and `tools`. An agent without write tools is exported to Codex with a read-only sandbox. Name it in `docs/skills-map.md`.

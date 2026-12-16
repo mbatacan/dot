@@ -132,6 +132,11 @@ if [ "${#EXPORT_ARGS[@]}" -gt 4 ]; then
   for skill_dir in "${skill_dirs[@]}"; do
     link "${skill_dir%/}" "$HOME/.agents/skills/$(basename "$skill_dir")"
   done
+  for skill_link in "$HOME/.agents/skills"/*; do
+    if [ -L "$skill_link" ] && [ ! -e "$skill_link" ] && [[ "$(readlink "$skill_link")" == "$DOT_DIR"/* ]]; then
+      echo "stale    $skill_link: its skill is gone. Remove it with: rm $skill_link" >&2
+    fi
+  done
   if [ -n "$DOT_PROFILE" ]; then
     EXPORT_ARGS+=(--profile "$DOT_PROFILE")
     [ -z "${DOT_WORK_MODEL:-}" ] || EXPORT_ARGS+=(--model "$DOT_WORK_MODEL")
