@@ -45,6 +45,7 @@ Checks:         | check | command | result |
 Review aids:    from the table below
 Look at first:  the 1 to 3 places most likely wrong, as file:line
 Not verified:   what was not run, and why
+Lessons:        one line each, as in "Note lessons" in dot-mode, or "none"
 ```
 
 The orchestrator reads only the first 5 lines unless something is off, so they must stand on their own. No bare commit hashes or run IDs: link them behind a readable label (`rules/concise.md`).

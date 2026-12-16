@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/dot-mode` and `/huddle` note lessons as they work (a correction, a repeated failure, a wrong step in a skill), one line each in `~/.dream/inbox.md`. `/dream` checks the notes and proposes edits; nothing changes without your yes.
 - `/forecast` guides work on values over time, including sensor data: dropouts, stuck readings, which filling methods use the future, testing from past dates, ranges, and a list of models with their licences.
 - `/experiment` plans a test (what to randomize, sample size, when to stop) or judges a change that was not randomized. `/explain-model` says what a model relies on and why it gave an answer, in plain words.
 - `/dot-mode` has `forecast` and `experiment` playbooks. One validation guide is shared by planning, training, evaluation, and forecasting. `/ds-ml-planning` no longer suggests MAPE as the main forecast metric.

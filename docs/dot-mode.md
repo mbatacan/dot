@@ -76,6 +76,10 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 - The queue file also holds a Workers table: every worker, helper, and reviewer with its process id, start time, time limit, branch, and state. `/huddle status` checks each row against the running processes.
 - The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
 
+## Lessons
+
+When a task teaches something (a correction, a repeated failure, a wrong step in a skill), dot-mode and huddle add a line to `~/.dream/inbox.md`. `/dream` checks those lines and proposes changes for you to accept.
+
 ## What does not go through dot-mode
 
 Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`, `/dream`) are never run for you; dot-mode suggests them when their trigger fires.

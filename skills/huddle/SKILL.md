@@ -131,6 +131,8 @@ A data stage is done when each box in its `spec-template.md` checkpoint is check
 
 A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
 
+If the report has lessons, or you had to correct a worker, or the user corrected you, add a line for each to `~/.dream/inbox.md` in the format under "Note lessons" in `skills/dot-mode/SKILL.md`. Workers cannot write there. `/dream` turns them into proposals; change no skill or rule yourself.
+
 After each step write one line in `plan.md` (what it produced, the number that matters, what is still open), then start the steps that were waiting.
 
 ## 6. Hand to the user

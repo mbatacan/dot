@@ -126,6 +126,23 @@ The standards are in `rules/*.md` and the global `CLAUDE.md`; they are not repea
 
 Edits happen in a worktree off the repo you were opened in (`rules/git.md`). Proceed on reversible work without asking (`match-oversight-to-risk`). Pause before anything irreversible or outward-facing: force-push, deploys, deleting data, messages to other people. Settle observable questions with a scratch run; ask the user only about business or preference calls. Work in the scratchpad or on your own branch needs no approval, and a spike may use workarounds if the reply names them. Edits to the user's tracked files from `/clean` and `/release` still go through propose, then apply.
 
-## 6. Reply
+## 6. Note lessons
 
-Open with `Playbooks: <primary>, <every other one you read>`, for example `Playbooks: monitor-drift, investigation`. Then the outcome, the evidence (commands run, numbers, `file:line`). Then what was not verified.
+When the task ends, ask whether it taught something the next session should know:
+
+- the user corrected you, or rejected an approach
+- the same thing failed twice for the same reason
+- a playbook, skill, or rule was wrong, missing a step, or in the way
+- the user approved an approach that no skill or rule describes
+
+Most tasks teach nothing; then write nothing. Otherwise add one line each, three at most, to the end of `~/.dream/inbox.md` (create it if needed):
+
+```text
+<date> | <project> | <what happened> -> <what should change> | <file:line, or what the user said in a few words>
+```
+
+Only add lines, never rewrite the file, and leave out secrets. Do not edit a skill, rule, or memory because of a lesson: `/dream` checks the notes and the user decides. A worker with a report to write puts these in its `Lessons` line instead. If the file cannot be written, put the lines in the reply.
+
+## 7. Reply
+
+Open with `Playbooks: <primary>, <every other one you read>`, for example `Playbooks: monitor-drift, investigation`. Then the outcome, the evidence (commands run, numbers, `file:line`). Then what was not verified, and each lesson noted, in one line.
