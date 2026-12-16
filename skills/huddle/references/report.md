@@ -8,7 +8,7 @@ First line, for a Claude worker: `/ds-lifecycle:dot-mode <goal>`. Then the goal 
 GOAL:      one outcome, in the user's words
 DONE WHEN: a check the orchestrator can run: a command, a test, a number, a file
 SCOPE:     files and folders it may change; everything else is read-only
-LIMITS:    failed tries at DONE WHEN before stopping (default 2; fixing your own lint or type error is not one), and the time limit in minutes
+LIMITS:    failed tries at DONE WHEN before stopping (default 2; fixing your own lint or type error is not one), and the time limit in minutes; the job limit, if one is approved
 INPUTS:    absolute paths, tables, the split, linked runs
 RESULTS:   what the user asked to see, from the lock-in
 ```
@@ -24,6 +24,7 @@ Then the absolute path of this file, so the worker reads the rules and the repor
 - At most two helpers, each started with `model: haiku` to read, search, or review, or `model: sonnet` to write code.
 - Ask the advisor before settling on an approach and before reporting done. If you have no advisor tool, say so in the report.
 - A helper that writes gets files nobody else touches. Helpers start no helpers.
+- A command expected to take over 10 minutes is a long job: follow `jobs.md` beside this file.
 - Commit on your own branch. Do not push.
 - End with the report below.
 
@@ -31,7 +32,7 @@ Then the absolute path of this file, so the worker reads the rules and the repor
 
 ```markdown
 ## <step>
-STATUS:         DONE | BLOCKED | FAILED
+STATUS:         DONE | WAITING | BLOCKED | FAILED
 Result:         one line: what exists now, and the number that matters
 Needs from you: decisions, or "nothing"
 Blocker:        what is stuck, what was tried, what is needed, or "none"

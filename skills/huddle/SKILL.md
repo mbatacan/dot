@@ -85,7 +85,7 @@ Keep one table in `queue.md`, so anyone can see what was started without running
 | Task | Step | Worker | Model | Process or session id | Started | Time limit | Branch | State |
 |---|---|---|---|---|---|---|---|---|
 
-Started has the date and time. The process id is the `perl` wrapper's, or the id `claude --bg` prints. Launch `perl` and Codex workers with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
+Started has the date and time. The process id is the `perl` wrapper's, or the id `claude --bg` prints. Launch `perl` and Codex workers with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `waiting on job`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
 
 ## 1. Lock in the results
 
@@ -105,7 +105,7 @@ For each task, name the likely playbook from the file names in `skills/dot-mode/
 
 ## 3. Get one OK
 
-Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, time limit, what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.
+Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, worker limit, job limit if it has a long job (or `after the estimate`), what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.
 
 ## 4. Hand out
 
@@ -130,7 +130,7 @@ Models: a worker or helper that writes code runs on `sonnet`, one that only read
 
 Name both on every `codex exec`, or it takes whatever the user's config says. If Codex refuses a model or hits its usage limit, say so; do not switch models on your own.
 
-No dollar caps: on a subscription the limit is the usage window, not money. Each step has a time limit in minutes (default 45), shown in the plan for approval. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
+No dollar caps: on a subscription the limit is the usage window, not money. Each step has a worker time limit in minutes (default 45), shown in the plan for approval. Training and other long jobs have their own job limit and run apart from the worker: follow `references/jobs.md` for any step that may run a command over 10 minutes, and whenever you stop a step. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
 
 | Worker | How |
 |---|---|
@@ -172,6 +172,8 @@ A status is a claim. Reject a report whose sandbox probe did not fail or whose g
   1. Read the report's first 5 lines, its two probe lines, and `git diff --stat`.
   2. Give a read-only reviewer that did not write the change the report path, the goal contract, and the branch. It reads all of both and answers in at most 10 lines: `ACCEPT` or `REJECT`; does the diff do what the report says; was a check weakened (a deleted or skipped test, a changed threshold or split); were files outside `SCOPE` touched; is the code safe to run outside the sandbox; and the lines to look at, as `file:line`.
   3. Only when it says the code is safe to run, run the `DONE WHEN` check yourself, with output to a file and any tracking pointed at a throwaway store.
+- `WAITING`: a long job is running; wait for it as in `references/jobs.md`.
+- `BLOCKED` for a job limit: give the user the estimate and ask for the limit, then resume the worker with it. It is not a failed try.
 - `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
   - make the goal or the missing fact clearer
   - get a second opinion from the Codex reviewer
