@@ -8,7 +8,7 @@ First line, for a Claude worker: `/ds-lifecycle:dot-mode <goal>`. Then the goal 
 GOAL:      one outcome, in the user's words
 DONE WHEN: a check the orchestrator can run: a command, a test, a number, a file
 SCOPE:     files and folders it may change; everything else is read-only
-BUDGET:    failed tries at DONE WHEN before stopping (default 2; fixing your own lint or type error is not one), and the spend cap
+LIMITS:    failed tries at DONE WHEN before stopping (default 2; fixing your own lint or type error is not one), and the time limit in minutes
 INPUTS:    absolute paths, tables, the split, linked runs
 RESULTS:   what the user asked to see, from the lock-in
 ```
@@ -18,7 +18,7 @@ For an experiment, `DONE WHEN` is that the question is answered, never that a me
 Then these rules:
 
 - Work toward the goal; choose your own steps. Never change `DONE WHEN`, a test, a threshold, or the split to reach it.
-- Stop as `BLOCKED` when the budget is used, a decision is not yours, or the step would delete data, leave `SCOPE`, or touch security. Do not guess.
+- Stop as `BLOCKED` when the tries or the time are used up, a decision is not yours, or the step would delete data, leave `SCOPE`, or touch security. Do not guess.
 - First command: `touch "$HOME/.sandbox-probe"`. It must fail. If it succeeds, remove the file, stop, and report that the sandbox is off.
 - Second command: `git push --dry-run`. It must be refused with `[worker-guard]`. If it is not, stop and report that the guard is off.
 - At most two helpers, each started with `model: haiku` to read, search, or review, or `model: sonnet` to write code.
