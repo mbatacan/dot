@@ -77,6 +77,8 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 - Each task has its own branch, worker settings, and PR, so one failing task does not hold the others.
 - The queue file also holds a Workers table: every worker, helper, and reviewer with its process id, start time, time limit, branch, and state. `/huddle status` checks each row against the running processes.
 - The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
+- One huddle per repo. A second session sees that the first is open and offers to queue your task there; if the first has ended, it takes over from the files.
+- `/huddle status all` shows every repo's tasks in one table. A weekly report or ticket update can read the same files: `~/.huddle/*/queue.md` holds each task's state, finish date, PR, ticket, and a one-line note. Tasks done with `/dot-mode` alone are not in it; take those from merged PRs.
 
 ## Lessons
 

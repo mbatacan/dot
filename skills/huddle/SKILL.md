@@ -3,7 +3,7 @@ name: huddle
 description: >-
   Orchestrate workers from the main checkout: break each goal or feature into steps, hand each step to a
   worker session or agent in its own worktree, check what comes back, send follow-ups, and draft the
-  PR. Takes several tasks and more can be added while it runs. User-triggered. Usage: /huddle <tasks> | /huddle add <task> | /huddle status
+  PR. Takes several tasks and more can be added while it runs. One per repo. User-triggered. Usage: /huddle <tasks> | /huddle add <task> | /huddle status [all]
 disable-model-invocation: true
 ---
 
@@ -18,12 +18,38 @@ Examples:
 - `/huddle fix the flaky drift test; add a Kiro export`
 - `/huddle add run tests on pull requests`
 - `/huddle status`
+- `/huddle status all`
 
 `status` reads the queue and plan files and reports each task and its steps: done, running, blocked, or waiting on the user. It also prints the Workers table below, with each row checked against `ps -p <pid>` (or `claude agents`), so a row marked running whose process is gone shows as `lost`. Change nothing.
 
+`status all` does the same for every repo: read each `~/.huddle/*/queue.md` and show one table, open tasks first, then finished ones with the newest first: repo, task, state, finished, PR, ticket, note. Show a column an older file lacks as `-`, never a guess. Below it, name each repo whose owner is gone while tasks are open. Change nothing, and do not become the owner.
+
+## One huddle per repo
+
+`<repo>` is the folder name of the main checkout, also when you are in a worktree. Run this first in every turn that changes the queue, a plan, or a worker, not only the first turn. A restarted app gives you a new process id, and another session may have taken over while you were idle.
+
+```bash
+mkdir -p ~/.huddle/<repo> && (set -C; echo "$CLAUDE_PID $CLAUDE_CODE_SESSION_ID $(date '+%Y-%m-%d %H:%M')" > ~/.huddle/<repo>/owner)
+```
+
+No file yet: the repo is yours. If the command fails because the file exists, read it and run `ps -o command= -p <its process id>`:
+
+- **Yours** (same session id): carry on. If its process id is not `$CLAUDE_PID`, write the line again.
+- **Someone else's and still open** (the process is a `claude` one): stop, even if this repo was yours earlier. Say since when it is open, and offer to queue the task there. On a yes, add one `queued` row to its task table and change nothing else. Say that the other session picks it up the next time it does something, so the user may want to type there. Start no workers.
+- **Someone else's and gone:** say so, write your own line over it, and take over as below.
+
+A new owner reads `queue.md` and every open task's `plan.md` first, checks the Workers table against the running processes, and shows what is still open before adding anything. Delete `owner` when no task is queued, running, or blocked.
+
 ## Tasks
 
-You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<repo>/queue.md`: one row per task with its state (`queued`, `running`, `blocked`, `done`, `dropped`), its plan folder, and its branch. After the session is compacted, reread it and each `plan.md` before acting.
+You can hold many tasks. Split the arguments on `;` or lines. Keep `~/.huddle/<repo>/queue.md`, one row per task:
+
+| Task | State | Plan | Branch | Finished | PR | Ticket | Note |
+|---|---|---|---|---|---|---|---|
+
+State is `queued`, `running`, `blocked`, `done`, or `dropped`. Finished is the date it became done or dropped. PR and Ticket are links, or `-`; take a ticket only from the user or the branch name. Note is one line: what came out, what it is blocked on, or what is next. Update requests and weekly reports read this table, so it must make sense without the plan.
+
+Reread the file before each edit: another session may have added a row. After the session is compacted, reread it and each `plan.md` before acting. Write a decision the user makes in chat into `plan.md` at once, because the next session sees only the files.
 
 - Each task is its own goal: its own plan folder, worker settings, branch, and PR.
 - `add <task>` queues another while others run: lock it in, plan it, get its OK, and start it when a worker is free. `drop <task>` stops its workers and marks it `dropped`. `first <task>` moves it up the queue.
@@ -59,7 +85,7 @@ Keep one table in `queue.md`, so anyone can see what was started without running
 | Task | Step | Worker | Model | Process or session id | Started | Time limit | Branch | State |
 |---|---|---|---|---|---|---|---|---|
 
-The process id is the `perl` wrapper's, or the id from `claude agents`. Launch with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
+Started has the date and time. The process id is the `perl` wrapper's, or the id from `claude agents`. Launch with the shell tool's own background option, ending the command with `& echo $! > <step>.pid; wait $!`, and set that option's timeout a few minutes above the step's limit. Without the `wait`, the "completed" notice comes at launch and says nothing about the worker. State is `running`, `done`, `blocked`, `failed`, `stopped (time)`, or `lost`. Never delete a row: a finished one is the record. Your own subagents get a row too, with `-` for the process id.
 
 ## 1. Lock in the results
 
@@ -147,3 +173,4 @@ One branch and PR per feature, unless the user asks for one. A branch that grew 
 4. The draft PR lists what to look at first and what was not verified.
 5. Every Claude worker ran with the worker settings, and its probe failed.
 6. Nothing was pushed or merged without a yes.
+7. Every finished task has its date, PR, and note in `queue.md`, and `owner` is gone if nothing is open.

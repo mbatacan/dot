@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- One `/huddle` per repo: a second session offers to queue your task with the first, or takes over if it has ended. `/huddle status all` shows every repo's tasks in one table, with finish date, PR, ticket, and a note.
 - Claude starts `/dot-mode` on its own for multi-step work and says so; questions and small edits skip it. It suggests `/huddle` for several tasks but never starts it.
 - The global instructions are shorter. The web, TypeScript, and design rules were loading in every session by mistake; they now load only with matching files. The work profile moved to `claude/work.md`, so it no longer loads on a personal setup.
 - `/dot-mode` and `/huddle` note lessons as they work (a correction, a repeated failure, a wrong step in a skill), one line each in `~/.dream/inbox.md`. `/dream` checks the notes and proposes edits; nothing changes without your yes.
