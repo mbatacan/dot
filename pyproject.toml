@@ -45,6 +45,7 @@ extra-paths = [
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
     "skills/dream/scripts",
+    "hooks",
 ]
 
 [tool.pytest.ini_options]
@@ -57,4 +58,5 @@ pythonpath = [
     "skills/stat-test/scripts",
     "skills/huddle/scripts",
     "skills/dream/scripts",
+    "hooks",
 ]
