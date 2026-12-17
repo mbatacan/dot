@@ -76,7 +76,7 @@ Go to level 4 or 5 only when a step is `BLOCKED` or `FAILED`, a probe or check d
 - Send any command with long output to a file in the plan folder and read its last 20 lines.
 - A broad question about the repo goes to a `haiku` reader that answers in at most 10 lines.
 
-Run this session on `opus`: it writes the goals and judges the reports. If it is on another model (`opusplan` runs Sonnet outside plan mode), say so and suggest `/model opus` before starting.
+Run this session on `sonnet` or `opusplan` (Opus in plan mode, Sonnet otherwise): it keeps the queue and reads reports, and it stays open the longest, so Opus here costs the most. For a hard plan or a doubtful report, ask the complex-work role (table below) for a second opinion instead of switching this session to Opus. In Codex the same seat is `gpt-6.2-sol` at low effort.
 
 ## Workers table
 
@@ -124,9 +124,12 @@ Models: a worker or helper that writes code runs on `sonnet`, one that only read
 
 | Role | Claude | Codex: `-m` | Codex effort |
 |---|---|---|---|
-| Complex work: planning, review, second opinion | `opus` | `gpt-6.3-astra` | `medium` |
-| Builder: writes code | `sonnet` | `gpt-6.2-sol` | `medium` |
+| Complex work: planning, review, second opinion | `opus` | `gpt-6.2-sol` | `medium` |
+| Builder: writes code | `sonnet` | `gpt-6.2-sol` | `low` |
 | Reader: reads and searches | `haiku` | `gpt-6-luna` | `medium` |
+| Staff-level: hard modeling, or a step `gpt-6.2-sol` got stuck on | `opus` | `gpt-6.3-astra` | `medium` |
+
+`gpt-6.3-astra` burns usage fast. Use it only for a step the plan marks staff-level, and say so in the plan for the OK. Everything else, review included, runs on `gpt-6.2-sol`.
 
 Name both on every `codex exec`, or it takes whatever the user's config says. If Codex refuses a model or hits its usage limit, say so; do not switch models on your own.
 
@@ -136,7 +139,7 @@ No dollar caps: on a subscription the limit is the usage window, not money. Each
 |---|---|
 | Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Start its wait command (below) right after. The repo must have been trusted once. |
 | Claude, repo not trusted yet | Make the worktree yourself in `<repo>/.worktrees/<name>`, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
-| Codex builder | Make the worktree yourself (`git worktree add -b <branch> <repo>/.worktrees/<name>`), then `codex exec -C <path> -m <builder model> -c model_reasoning_effort=medium -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
+| Codex builder | Make the worktree yourself (`git worktree add -b <branch> <repo>/.worktrees/<name>`), then `codex exec -C <path> -m <builder model> -c model_reasoning_effort=<builder effort> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
 | Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
 | Codex reviewer | `codex exec -C <worktree> -m <complex-work model> -c model_reasoning_effort=medium -s read-only -o <report> "<brief>"` |
 | A few tool calls | A subagent, per `skills/dot-mode/references/playbooks/delegation.md`. |
