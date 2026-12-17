@@ -22,6 +22,15 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-write-guard.js\""
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --python 3.11 python \"${CLAUDE_PLUGIN_ROOT}/hooks/pre_tool_worktree_path.py\""
+          }
+        ]
       }
     ],
     "PostToolUse": [

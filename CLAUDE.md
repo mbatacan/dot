@@ -37,6 +37,7 @@ A rule that nothing enforces is a wish. When a mistake repeats, add an enforcer 
 | Codex/OpenCode exports are generated from `agents/` and skills, never hand-edited | `tests/scripts/test_harness_exports.py`, `scripts/check_harnesses.py` |
 | Install links into the repo, backs up what it replaces, and the test never touches the repo's `build/` | `tests/scripts/test_install.py` |
 | A rule loads everywhere only if `claude/CLAUDE.md` imports it; any other has a `paths:` block | `tests/test_rules_loading.py` |
+| Worktrees are made in `<repo>/.worktrees/` or `<repo>/.claude/worktrees/`, never beside the repo | `hooks/pre_tool_worktree_path.py`, `tests/test_worktree_path_hook.py` |
 | No secrets in the repo | `gitleaks` in `scripts/git-hooks/pre-commit` |
 | Formatting, lint, types, tests pass | `scripts/git-hooks/pre-commit` on every commit (no CI gate yet) |
 | No raw hashes or run IDs in text people read | `/clean prose` (rule P23) |

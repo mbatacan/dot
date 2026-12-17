@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- Worktrees now stay inside the project: `.worktrees/` for the ones you or `/huddle` make (any tool, Codex included), and Claude Code's own `.claude/worktrees/`. One set of folder permissions covers both, and a hook blocks `git worktree add` anywhere else.
 - `/huddle` gives long jobs such as training their own limit, apart from the worker's 45 minutes, and stopping a step now also stops what it started. Before, a stopped worker could leave training running unwatched.
 - `/huddle` now picks the Codex model by role instead of using your Codex default: `gpt-6.3-astra` for review and complex work, `gpt-6.2-sol` for building, `gpt-6-luna` for reading, all at medium effort.
 - `/huddle` now hears back from background workers: it is told when one finishes, waits on an approval, or reaches its time limit, and stops it at the limit. When a step ends, it shows you the report and the results you asked for.
