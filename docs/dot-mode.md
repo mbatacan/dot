@@ -90,4 +90,4 @@ When a task teaches something (a correction, a repeated failure, a wrong step in
 
 ## What does not go through dot-mode
 
-Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`, `/dream`) are never run for you; dot-mode suggests them when their trigger fires.
+Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`) are never run for you; dot-mode suggests them when their trigger fires.

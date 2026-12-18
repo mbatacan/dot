@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- Claude can now start `/dream` itself, so a scheduled nightly run works. It still writes proposals only, and applies none without your yes.
 - Worktrees now stay inside the project: `.worktrees/` for the ones you or `/huddle` make (any tool, Codex included), and Claude Code's own `.claude/worktrees/`. One set of folder permissions covers both, and a hook blocks `git worktree add` anywhere else.
 - `/huddle` gives long jobs such as training their own limit, apart from the worker's 45 minutes, and stopping a step now also stops what it started. Before, a stopped worker could leave training running unwatched.
 - `/huddle` now picks the Codex model by role instead of using your Codex default: `gpt-6.2-sol` for review, complex work, and building (low effort for building), `gpt-6-luna` for reading. `gpt-6.3-astra` is kept for staff-level steps such as hard modeling, because it uses up your Codex limit fast, and the plan flags those for your OK. The `/huddle` session itself now runs on Sonnet (or `opusplan`) instead of Opus, with the Opus advisor and complex-work worker for hard calls.
