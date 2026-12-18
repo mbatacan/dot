@@ -4,7 +4,6 @@ description: >-
   Look back over recent Claude Code and Codex sessions and propose updates to skills, rules, memory, and
   docs: lessons to add, notes that went stale, duplicates to merge. Writes proposals only; applies nothing
   without approval. Usage: /dream [project] | /dream session | /dream review
-disable-model-invocation: true
 ---
 
 Dream: $ARGUMENTS
