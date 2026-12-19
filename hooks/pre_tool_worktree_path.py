@@ -15,8 +15,8 @@ from pathlib import Path
 OPTIONS_WITH_VALUE = {"-b", "-B", "--reason"}
 
 
-def worktree_paths(command: str) -> list[str]:
-    """The path argument of each `git worktree add` in a shell command."""
+def worktree_paths(command: str) -> list[tuple[str, str]]:
+    """The `git -C` folder ("." without one) and path of each `git worktree add`."""
     lexer = shlex.shlex(command.replace("\n", ";"), posix=True, punctuation_chars=True)
     lexer.whitespace_split = True
     segments: list[list[str]] = [[]]
@@ -29,12 +29,13 @@ def worktree_paths(command: str) -> list[str]:
     for words in segments:
         if "worktree" not in words or "add" not in words:
             continue
+        repo = words[words.index("-C") + 1] if "-C" in words[: words.index("add")] else "."
         rest = iter(words[words.index("add") + 1 :])
         for word in rest:
             if word in OPTIONS_WITH_VALUE:
                 next(rest, None)
             elif not word.startswith("-"):
-                paths.append(word)
+                paths.append((repo, word))
                 break
     return paths
 
@@ -60,9 +61,10 @@ def check(event: dict) -> str:
     if not paths:
         return ""
     cwd = Path(event.get("cwd") or ".")
-    folders = [folder.resolve() for folder in worktree_folders(cwd)]
-    for path in paths:
-        target = (cwd / Path(path).expanduser()).resolve()
+    for repo, path in paths:
+        base = cwd / Path(repo).expanduser()
+        folders = [folder.resolve() for folder in worktree_folders(base)]
+        target = (base / Path(path).expanduser()).resolve()
         if not any(target.is_relative_to(folder) for folder in folders):
             return f"put worktrees in {folders[0]}/<name>, not {target}"
     return ""

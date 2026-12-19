@@ -16,9 +16,18 @@ def event(repo: Path, command: str) -> dict:
 
 
 def test_finds_the_path_after_options() -> None:
-    assert worktree_paths("git worktree add -b feat ../x main") == ["../x"]
-    assert worktree_paths("cd a && git -C a worktree add --detach b") == ["b"]
+    assert worktree_paths("git worktree add -b feat ../x main") == [(".", "../x")]
+    assert worktree_paths("cd a && git -C a worktree add --detach b") == [("a", "b")]
     assert worktree_paths("git status") == []
+
+
+def test_git_c_is_judged_against_that_repo(repo: Path) -> None:
+    here, other = repo / "here", repo / "other"
+    for folder in (here, other):
+        subprocess.run(["git", "init", "-q", str(folder)], check=True)
+    assert check(event(here, f"git -C {other} worktree add {other}/.worktrees/x")) == ""
+    assert check(event(here, f"git -C {other} worktree add .worktrees/x")) == ""
+    assert str(other.resolve()) in check(event(here, f"git -C {other} worktree add ../x"))
 
 
 def test_blocks_a_sibling_folder(repo: Path) -> None:
