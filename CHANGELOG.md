@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
+- Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
 - Claude can now start `/dream` itself, so a scheduled nightly run works. It still writes proposals only, and applies none without your yes.
 - Worktrees now stay inside the project: `.worktrees/` for the ones you or `/huddle` make (any tool, Codex included), and Claude Code's own `.claude/worktrees/`. One set of folder permissions covers both, and a hook blocks `git worktree add` anywhere else.
 - `/huddle` gives long jobs such as training their own limit, apart from the worker's 45 minutes, and stopping a step now also stops what it started. Before, a stopped worker could leave training running unwatched.
