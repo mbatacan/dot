@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
 - Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
 - Claude can now start `/dream` itself, so a scheduled nightly run works. It still writes proposals only, and applies none without your yes.
