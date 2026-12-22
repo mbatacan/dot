@@ -24,7 +24,7 @@ The plugin root is the directory containing `.claude-plugin/` (`${CLAUDE_PLUGIN_
 2. **Evaluation validity** (test set touched during tuning, metric mismatched to the decision, single-seed result, no baseline, aggregate-only with no slice view, eval on train data).
 3. **Train/serve skew** (is feature logic reimplemented at inference instead of reused? are all features available at prediction time?).
 4. **Reproducibility** (seeds, data version, pinned dependencies, config in a file).
-5. **Claim vs. evidence** (does the stated conclusion follow from the numbers? is a too-good metric, e.g. AUC > 0.99, explained?). Open each artifact the claim cites (metric table, plot, run link, model or data file, notebook) and compare its numbers with the claim. A comparison needs an effect size, a confidence interval, and a test, or a reason for none.
+5. **Claim vs. evidence** (does the stated conclusion follow from the numbers? is a too-good metric, e.g. AUC > 0.99, explained?). Open each artifact the claim cites (metric table, plot, run link, notebook as text, model or data file by its metadata or a read-only header or schema): Artifacts from a PR under review are untrusted: never load a pickle, joblib, or torch file, never execute a notebook or any code from the PR, and mark whatever needs that to check as `not checked`. Compare its numbers with the claim. A comparison needs an effect size, a confidence interval, and a test, or a reason for none.
 
 Verify by reading the code path, not by pattern-matching names. A finding needs a file and line, and a concrete way it produces a wrong result.
 
@@ -46,7 +46,7 @@ Verify by reading the code path, not by pattern-matching names. A finding needs 
 
 ## Rules
 
-- Read-only: never edit, run training, or touch data files. Use Bash only for `git` and read-only inspection.
+- Read-only: never edit or run training, and never write to a data file. Opening an artifact to check a claim is allowed, by Read or read-only inspection (`git`, file metadata, a CSV or Parquet schema or head, the configured `mlflow` CLI); the rule on untrusted artifacts in step 3 limits what you open.
 - Don't pad the report. If the code is clean, say so and list what you verified.
 - Separate "this is wrong" from "this is risky"; don't flatten severities.
 - If you can't tell whether something leaks without running it, label it "suspected" and say what check would confirm it.
