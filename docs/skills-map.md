@@ -79,7 +79,7 @@ Rounded boxes are agents; the rest are skills.
 ## Utilities (outside the lifecycle)
 
 `lint`, `test`, `uv-setup`, `setup-precommit`, `pr-description`, `docs`, `index`,
-`wait-for-reset`, the `dot-mode` task router, `clean` (prose, code, docs, notebook, and repo cleanup), `release`, the general helpers `how`, `why`, `blast-radius`, `dream`, `ketchup`, `project-update`, `reframe`, and `capture`, the learning and decision helpers `learn`, `map-out`, `lock-in`, `tap-in`, and `wtf`, and the `pr-reviewer` and `test-runner` agents.
+`wait-for-reset`, the `dot-mode` task router, `clean` (prose, code, docs, notebook, repo, and agent-instruction cleanup), `release`, the general helpers `how`, `why`, `blast-radius`, `dream`, `ketchup`, `project-update`, `reframe`, and `capture`, the learning and decision helpers `learn`, `map-out`, `lock-in`, `tap-in`, and `wtf`, and the `pr-reviewer` and `test-runner` agents.
 
 ## Where each harness gets them
 

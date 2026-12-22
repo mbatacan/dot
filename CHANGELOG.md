@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- `/clean agents` finds instructions written for older models in `CLAUDE.md`, rules, and skills: cut what the repo already shows, turn what a check could catch into a check, and keep judgment lines only if they change behaviour, after one run with and without.
+- A speedup now has to name what limits it, count errors, confirm the work happened, and be run 5 times on each side, alternating; a gap inside the spread is no difference.
+- A test's mock may return or raise only what the real dependency would.
+- `/review` and the PR reviewer start with a Request section: what the request asked for that is missing, and what was added that nobody asked for.
+- `/dream` also looks for missing information and tool calls that cost far more context than they were worth.
 - For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
 - Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
