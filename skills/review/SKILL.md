@@ -30,6 +30,9 @@ Produce a structured review with these exact sections:
 ### Summary
 2-3 sentences on overall quality and any patterns worth noting.
 
+### Request
+What the request or spec asked for that is missing, and what was added that nobody asked for. With no request or spec at hand, say so.
+
 ### Must Fix
 Blocking issues: security vulnerabilities, correctness bugs, crashes, type safety holes.
 Quote the exact code and explain the fix.

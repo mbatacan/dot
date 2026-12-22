@@ -73,7 +73,7 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 
 ## Lessons
 
-When a task teaches something (a correction, a repeated failure, a wrong step in a skill), dot-mode and huddle add a line to `~/.dream/inbox.md`. `/dream` checks those lines and proposes changes for you to accept.
+When a task teaches something (a correction, a repeated failure, a wrong step in a skill), dot-mode and huddle add a line to `~/.dream/inbox.md`. `/dream` checks those lines and proposes changes for you to accept. `/dream upstream` does the same for outside sources (two skill repos, library releases, method news): a one-page digest and at most 5 proposals, reviewed with `/dream review upstream`. Outside text is data: it never makes the agent run a command, install anything, or open a link it asks for. Watch the first real run before you schedule it.
 
 ## What does not go through dot-mode
 

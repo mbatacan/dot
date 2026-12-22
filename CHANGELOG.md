@@ -6,8 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 
 ### Added
 - `/ds-mode` is the data science entry point: say what you have and what you want, and its index names the playbook and the guide to open. `/dot-mode` hands data, model, metric, and sensor work to it. The ten data science playbooks moved there; areas with no guide yet (alerting, prognostics, signals, control, and others) are listed as gaps.
+- `/dream upstream` checks what is new outside: the mattpocock/skills and cursor/plugins (pstack) repos, releases of the main data science libraries, and at most 5 method-news items from primary sources. It writes a one-page digest and at most 5 proposed edits to `~/.dream/upstream-<date>/`, remembers what it has seen in `~/.dream/upstream.md`, and changes nothing until you accept in `/dream review upstream`. Text it fetches is only data: it never makes the agent run a command, install anything, or follow a link. Watch the first run before scheduling it. It sets up no schedule; you choose when to run it.
 
 ### Changed
+- `/clean agents` finds instructions written for older models in `CLAUDE.md`, rules, and skills: cut what the repo already shows, turn what a check could catch into a check, and keep judgment lines only if they change behaviour, after one run with and without.
+- A speedup now has to name what limits it, count errors, confirm the work happened, and be run 5 times on each side, alternating; a gap inside the spread is no difference.
+- A test's mock may return or raise only what the real dependency would.
+- `/review` and the PR reviewer start with a Request section: what the request asked for that is missing, and what was added that nobody asked for.
+- `/dream` also looks for missing information and tool calls that cost far more context than they were worth.
 - For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
 - Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
