@@ -35,17 +35,17 @@ For a PR that changes data, features, a model, a metric, or an analysis, Results
 ## Results
 | Artifact | What it shows | How it was checked | Verdict |
 |---|---|---|---|
-| [Churn baseline run](https://mlflow.example.com/#/experiments/12/runs/abc) | Baseline vs. XGBoost, 5-fold CV | Opened the run; metrics match the table below | matches |
-| `reports/auc_by_fold.png` | AUC per fold, both models | Opened the image; gap is visible in every fold | matches |
-| `reports/slice_metrics.csv` | AUC by region | Read the file; the claimed worst slice is the lowest | matches |
+| [Churn baseline run](https://mlflow.example.com/#/experiments/12/runs/abc) | Baseline vs. XGBoost, 5 time-ordered folds | Opened the run; metrics match the table below | matches |
+| [AUC by fold plot](https://mlflow.example.com/#/experiments/12/runs/abc/artifacts) | AUC per fold, both models | Opened the image; XGBoost is higher in every fold | matches |
+| [Slice metrics table](https://mlflow.example.com/#/experiments/12/runs/abc/artifacts) | AUC by region | Opened the file; the claimed worst slice is the lowest | matches |
 | [Cohort notebook](https://github.com/org/repo/blob/ml-pr/notebooks/cohort.ipynb) | Cohort sizes | Link needs login | not checked |
 
 | Model | AUC (mean of 5 folds) | Gap vs. baseline | 95% CI | Test |
 |---|---|---|---|---|
 | Baseline (logistic) | 0.71 | | | |
-| XGBoost | 0.76 | +0.05 | 0.03 to 0.07 | Wilcoxon signed-rank on paired folds, p = 0.06 (5 folds: the smallest possible p is 0.06) |
+| XGBoost | 0.76 | +0.05 (folds: +0.03, +0.04, +0.05, +0.06, +0.07) | 0.03 to 0.07 (t-interval on the paired fold gaps) | Wilcoxon signed-rank, p = 0.06 |
 
-Effect size: Cohen's d_z = 1.9 on the paired fold differences. Split: time-based, train to 2025-06, test after. Seed 42.
+Effect size: Cohen's d_z = 3.2 on the paired fold gaps. With 5 folds the smallest possible p is 0.06, so the test cannot reach 0.05; the call rests on the effect size and interval, and on repeating with more folds. Split: time-based, train to 2025-06, test after. Seed 42.
 
 | Check | Command | Outcome |
 |---|---|---|
@@ -54,7 +54,7 @@ Effect size: Cohen's d_z = 1.9 on the paired fold differences. Split: time-based
 **Not verified:** the cohort notebook (link needs login); online performance.
 ````
 
-Every comparison gives the effect size, a confidence interval, and a significance test suited to the data (`/stat-test`), or says why not (for example, too few folds or failures to test). Cite a number only if it matches the opened artifact. Link runs and files behind readable labels; no raw hashes or run IDs in the text. Never commit data or artifacts: link them, or attach them by hand.
+Every comparison gives the effect size, a confidence interval, and a significance test suited to the data (`/stat-test`), or says why not (for example, too few folds or failures to test). Cite a number only if it matches the opened artifact. Link runs and files behind readable labels; no raw hashes or run IDs in the text. Never commit data or artifacts: link them (run, CI artifact), or attach them by hand.
 
 ## Evidence guidance by change type
 

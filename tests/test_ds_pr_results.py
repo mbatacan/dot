@@ -18,4 +18,4 @@ def test_reviewers_open_artifacts() -> None:
     for name in ("pr-reviewer", "ml-reviewer"):
         text = (ROOT / f"agents/{name}.md").read_text()
         assert "Open " in text and "artifact" in text, name
-        assert "compare" in text, name
+        assert "compare" in text.lower(), name

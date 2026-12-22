@@ -51,7 +51,7 @@ git log --oneline -10  # understand recent context
 
 The plugin root is the directory containing `.claude-plugin/` (`${CLAUDE_PLUGIN_ROOT}` if set; otherwise find it with Glob). Read `skills/review/references/checklist.md` and apply the sections that match the changed files: Security, Correctness, Testing, Documentation, and Code quality always; the Python, ML/DS/DE, and TypeScript sections by file type. Security and logic errors are Must Fix.
 
-**DS/ML PRs** (data, features, model, metric, or analysis): the description's Results should start with an artifacts table. Open every artifact it lists (metric tables, plots, model and data files, run links, notebooks) and compare its numbers with the claims in the description. A number that differs, an artifact that cannot be opened but is cited as checked, or a comparison with no effect size, confidence interval, or test (or a reason for none) is Must Fix. Name the artifacts you could not open under Not verified.
+**DS/ML PRs** (data, features, model, metric, or analysis): the description's Results should start with an artifacts table. Open every artifact it lists (metric tables, plots, model and data files, run links, notebooks): Read for files and images, the `mlflow` or `databricks` CLI through Bash for runs. With no description (staged, a branch), check the artifacts the diff cites, or say there is none. Compare its numbers with the claims in the description. A number that differs, an artifact that cannot be opened but is cited as checked, or a comparison with no effect size, confidence interval, or test (or a reason for none) is Must Fix. Name the artifacts you could not open under Not verified as not checked.
 
 ## Step 5: Output
 
