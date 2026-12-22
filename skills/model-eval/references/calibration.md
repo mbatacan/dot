@@ -33,7 +33,7 @@ calibrated = CalibratedClassifierCV(estimator, method="sigmoid", cv=5).fit(X_tra
 calibrated = CalibratedClassifierCV(FrozenEstimator(fitted), method="isotonic").fit(X_cal, y_cal)
 ```
 
-`cv="prefit"` is removed in current scikit-learn; use `FrozenEstimator`.
+`cv="prefit"` is removed in current scikit-learn; use `FrozenEstimator`. Since scikit-learn 1.10, `method="sigmoid"` calibrates the logits of `predict_proba`, so refit calibrators and re-check them after upgrading.
 
 ## Leakage hygiene
 

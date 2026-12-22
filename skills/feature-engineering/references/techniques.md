@@ -48,7 +48,7 @@ Use only for a reason: very many features, strong collinearity, a latency or mem
 ## 9. Feature selection
 - **Filter:** drop near-zero-variance and duplicate columns; for highly correlated pairs keep the one that's cheaper to serve; `mutual_info_classif` / `mutual_info_regression` to rank.
 - **Wrapper:** `RFECV` for a small candidate set.
-- **Embedded:** L1 (`LogisticRegression(penalty="l1")`, `Lasso`) or tree importance via `SelectFromModel`.
+- **Embedded:** L1 (`LogisticRegression(l1_ratio=1, solver="saga")`, `Lasso`) or tree importance via `SelectFromModel`.
 - Trap: selecting features on the full dataset before CV is leakage. Put the selector in the Pipeline so each fold selects independently.
 
 ## 10. Importance and ablation
