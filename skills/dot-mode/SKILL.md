@@ -16,7 +16,7 @@ Examples:
 - `/dot-mode fix the flaky drift test`
 - `/dot-mode does target encoding beat one-hot on the churn model`
 
-This routes one task, including a question like "where is this ML project and what is next": `/ds-mode` calls `/ds-flow` for you. Several tasks at once go to `/huddle`; the docs are `docs/dot-mode.md`.
+This routes one task, including a question like "where is this ML project and what is next": `/ds-mode`'s ds-project and forecast playbooks call `/ds-flow` for you. Several tasks at once go to `/huddle`; the docs are `docs/dot-mode.md`.
 
 ## 1. Pick the playbook
 

@@ -9,15 +9,15 @@ Data science and data engineering work starts at `/ds-mode`. Say what you have a
 
 ## What is in it
 
-`skills/ds-mode/SKILL.md` holds the index. Its files are in `skills/ds-mode/references/`:
+`skills/ds-mode/SKILL.md` holds the index. Its files go in `skills/ds-mode/references/`. Only `playbooks/` and the guide template exist today; the other folders are planned and are created with their first guide:
 
-| Folder | Holds | State |
+| Folder | Will hold | State |
 |---|---|---|
-| `playbooks/` | How to run a task: the ten data science playbooks below | Written |
-| `problems/` | Alerting, prognostics, reinforcement learning, recommenders, deep learning | No guide yet |
-| `data/` | Text, images, audio, graphs, location | No guide yet |
-| `stats/` | Distributions and intervals, process statistics, extreme values, experiment design and Bayesian optimization | No guide yet |
-| `engineering/` | Signal processing, state estimation, control, physics-informed models, simulation, streaming and edge | No guide yet |
+| `playbooks/` | How to run a task: the ten data science playbooks below | Exists |
+| `problems/` (planned) | Alerting, prognostics, reinforcement learning, recommenders, deep learning | No guide yet |
+| `data/` (planned) | Text, images, audio, graphs, location | No guide yet |
+| `stats/` (planned) | Distributions and intervals, process statistics, extreme values, experiment design and Bayesian optimization | No guide yet |
+| `engineering/` (planned) | Signal processing, state estimation, control, physics-informed models, simulation, streaming and edge | No guide yet |
 
 The seven project stages stay in `skills/ds-flow/references/stages.md`. Math sits inside the guide that uses it.
 

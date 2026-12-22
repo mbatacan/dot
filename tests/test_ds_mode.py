@@ -161,3 +161,14 @@ def test_every_guide_has_the_template_headings() -> None:
             text = guide.read_text()
             lacking = [h for h in headings if not re.search(f"^{re.escape(h)}$", text, re.M)]
             assert not lacking, f"{guide.relative_to(ROOT)} lacks {lacking}"
+
+
+def test_paths_named_in_ds_playbooks_exist() -> None:
+    """A playbook moved from dot-mode must not keep paths that only resolved there."""
+    playbooks = MODE / "references" / "playbooks"
+    for playbook in sorted(playbooks.glob("*.md")):
+        for token in re.findall(r"`([^`\s]+\.md)`", playbook.read_text()):
+            if token == "docs/ml_spec.md":  # the user's project file, not this repo's
+                continue
+            target = ROOT / token if "/" in token else playbooks / token
+            assert target.is_file(), f"{playbook.name} names a missing file: {token}"

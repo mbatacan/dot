@@ -24,8 +24,6 @@ Stack assumption throughout: pandas, scikit-learn, XGBoost/LightGBM, PyTorch/Lig
 
 ---
 
----
-
 ## Using it
 
 Describe the task to `/dot-mode`: it picks the playbook, brings in the skills that playbook needs, and checks the result before saying done. Every skill can still be run by hand (`/eda data/train.parquet target=churn`). Four entry points cover most work:
