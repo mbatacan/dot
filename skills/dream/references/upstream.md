@@ -16,7 +16,7 @@ Compare with the last version in `~/.dream/upstream.md`; open only skills that c
 ```bash
 gh api "repos/mattpocock/skills/commits?since=<last date>" --jq '.[].sha'
 gh api "repos/cursor/plugins/commits?path=pstack&since=<last date>" --jq '.[].sha'
-gh api "repos/<repo>/compare/<last sha>...HEAD" --jq '.files[].filename'
+gh api "repos/<repo>/compare/<last sha>...HEAD" --jq '.files[].filename'   # cursor/plugins: add | select(startswith("pstack/"))
 ```
 
 First run: read the last 30 days. Compare each changed skill with ours (`skills/`, `rules/`) before proposing.
@@ -29,7 +29,7 @@ First run: read the last 30 days. Compare each changed skill with ours (`skills/
 gh api "repos/<repo>/releases?per_page=15" --jq '.[] | [.tag_name,.prerelease,.draft,.published_at,.html_url] | @tsv'
 ```
 
-Report only published releases (not draft, not prerelease) of the library itself. Skip tags for something else: language bindings, docs, CI images, nightly or release-candidate tags. A repo can use a prefix for its library (polars tags its Python package `py-<version>`, its Rust crate `rs-<version>`), so read the recent tags and write the rule you used into the state file. Initial hints, not yet checked against the live repos: plain `X.Y.Z` or `vX.Y.Z` tags for the others.
+Report only published releases (not draft, not prerelease) of the library itself. Skip tags for something else: language bindings, docs, CI images, nightly or release-candidate tags. A repo may prefix its tags by package (for example one tag series per language binding), so read the recent tags and write the rule you used into the state file. Initial hints, not yet checked against the live repos: plain `X.Y.Z` or `vX.Y.Z` tags for the others.
 
 Open the release notes. Report only what changes how dot's guides or skills should advise: a removed or renamed API, a changed default, a new method we recommend against or without. A routine bugfix is not news.
 
