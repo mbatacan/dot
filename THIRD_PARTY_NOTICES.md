@@ -1,7 +1,9 @@
 # Third-party notices
 
 `skills/learn`, `skills/lock-in`, `skills/tap-in`, and `skills/wtf` are adapted from the teach,
-grilling, to-questionnaire, and wait-what skills in
+grilling, to-questionnaire, and wait-what skills, and the `/clean agents` mode, the mock rule in
+`test-behavior`, the Request section of `skills/review` and `agents/pr-reviewer`, and a line in
+`skills/dream` draw on its writing-for-agents, tdd, code-review, and retro skills, all in
 [mattpocock/skills](https://github.com/mattpocock/skills), used under this license:
 
 ```
@@ -30,7 +32,8 @@ SOFTWARE.
 
 `skills/reframe` is adapted from the reframe skill in pstack, and parts of `skills/dot-mode` (its
 playbooks and principles) and the `how`, `why`, `blast-radius`, and `ketchup` skills draw on pstack's
-skills of the same or similar names, in
+skills of the same or similar names, as do the speedup line in `explain-the-number` and the
+`/clean agents` mode (benchmark-checklist and no-prose), in
 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), used under this license:
 
 ```

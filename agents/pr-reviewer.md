@@ -58,6 +58,9 @@ Structure your review exactly like this:
 ### Summary
 2-3 sentences on the overall quality and what the change does.
 
+### Request
+What the request or spec (PR description, linked issue) asked for that is missing, and what was added that nobody asked for. With no request or spec at hand, say so.
+
 ### Must Fix
 Issues that should block merging: security vulnerabilities, logic bugs, crashes.
 > Quote the exact code, name the file and line number, explain the fix.

@@ -35,6 +35,7 @@ It prints a run folder under `~/.dream/` with `notes.md`, the lessons `/dot-mode
 - **What worked:** an approach the user approved that no skill or rule records yet. Recording only failures makes memory worse.
 - **Repeated work:** the same steps done by hand three times, or the same tool error twice.
 - **Repeated mistakes:** an agent made the same kind of mistake twice. Propose something that blocks it, not another written rule: first a design with one way to do it, then a type or lint rule whose error names the fix, then a test. Write a rule only for what needs judgment. If a written rule already covered it, that rule did not work, so propose the check.
+- **Missing information or costly calls:** the agent could not see something it needed (a log, data, a service), or one tool call used far more context than its result was worth.
 - **Stale or wrong notes:** for each project in the run, read its `CLAUDE.md`, its notes in `~/.claude/projects/<project>/memory/`, and the skills it used, and check each claim against the code and the newer sessions. A plan whose date has passed is now a fact or is gone.
 - **Docs behind the code:** per `drift` in `skills/docs/SKILL.md`, for files the sessions changed.
 
