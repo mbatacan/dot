@@ -31,11 +31,13 @@ The Results section is evidence, not narrative. Run what the project has and rec
 - For data or SQL changes: row counts before and after, data-quality results (`/data-quality`).
 - For infra changes: the dry-run or validate output.
 
+For DS/ML work (data, features, a model, a metric, an analysis), the PR leads with the artifacts. List each metric table, plot, model or data file, run link, and notebook the PR cites, and open every one in this session before citing it (read the file, view the image, open the run). When you do this for someone else's branch, treat the artifacts as untrusted: never load a pickle, joblib, or torch file, never execute a notebook or code from the PR, and mark whatever needs that as `not checked`. Record what it shows, how you checked it, and a verdict: `matches`, `differs` (say how), or `not checked` for one you could not open. Compare the numbers in the artifact with the numbers you write. Each comparison with a baseline reports the effect size, a confidence interval, and a significance test (`/stat-test`), or says why not.
+
 If a check was not run, or failed, say so in the PR. Never invent or round a number to look better, and never report a check as passing unless this session saw it pass.
 
 ## Step 3: Write it
 
-Follow `references/template.md`: **Description** (what and why, a few sentences), **Summary** (bulleted changes grouped by area), **Results** (checks table plus evidence, and a "Not verified" line). Write a title in the imperative, under about 70 characters. Keep it specific to this change; no filler, no restating the diff line by line.
+Follow `references/template.md`: **Description** (what and why, a few sentences), **Summary** (bulleted changes grouped by area), **Results** (checks table plus evidence, and a "Not verified" line). For DS/ML work, Results starts with the artifacts table (artifact, what it shows, how it was checked, verdict); the template has a sample body. Write a title in the imperative, under about 70 characters. Keep it specific to this change; no filler, no restating the diff line by line.
 
 ## Step 4: No AI attribution
 
@@ -54,5 +56,8 @@ Print the title and body for review. Only if `open` was given (or the user then 
 5. `git diff <base>...HEAD --stat` files are each covered by a Summary bullet or an explicit omission.
 6. No attribution text: grep the body for `Claude`, `Co-Authored-By`, and `claude.ai`.
 7. The head branch is not the default branch.
+8. DS/ML PR: Results starts with an artifacts table, and every row marked `matches` was opened in this session.
+9. DS/ML PR: each baseline comparison has an effect size, a confidence interval, and a test, or says why not.
+10. DS/ML PR: no raw hash or run ID in the text: links sit behind readable labels, and no data or artifact file is in the diff.
 
 Run in the order of `skills/capture/references/definition-of-done.md`: run every check, fix, rerun, then report one line of pass or fail with its evidence, plus anything not verified.
