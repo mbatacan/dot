@@ -64,6 +64,9 @@ def test_install_links_backs_up_and_restores(tmp_path: Path) -> None:
     assert (home / ".vimrc").resolve() == ROOT / "vim" / ".vimrc"
     assert (home / "git-hooks" / "post-merge").resolve().name == "refresh-install"
     assert (home / "git-hooks" / "pre-commit").resolve() == ROOT / "scripts/git-hooks/pre-commit"
+    ds_mode = home / ".agents" / "skills" / "ds-mode"  # Codex and OpenCode read skills from here
+    assert (ds_mode / "references" / "playbooks" / "ds-project.md").is_file()
+    assert (ds_mode / "references" / "guide-template.md").is_file()
     assert not list((home / ".codex").glob("*.bak*"))
     backups = list((home / ".dot-backups").glob("*" + str(agents)))
     assert backups and backups[0].read_text() == "work instructions"

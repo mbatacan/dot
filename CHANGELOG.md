@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Added
+- `/ds-mode` is the data science entry point: say what you have and what you want, and its index names the playbook and the guide to open. `/dot-mode` hands data, model, metric, and sensor work to it. The ten data science playbooks moved there; areas with no guide yet (alerting, prognostics, signals, control, and others) are listed as gaps.
 - `/dream upstream` checks what is new outside: the mattpocock/skills and cursor/plugins (pstack) repos, releases of the main data science libraries, and at most 5 method-news items from primary sources. It writes a one-page digest and at most 5 proposed edits to `~/.dream/upstream-<date>/`, remembers what it has seen in `~/.dream/upstream.md`, and changes nothing until you accept in `/dream review upstream`. Text it fetches is only data: it never makes the agent run a command, install anything, or follow a link. Watch the first run before scheduling it. It sets up no schedule; you choose when to run it.
 
 ### Changed
