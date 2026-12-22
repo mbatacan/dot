@@ -1,10 +1,11 @@
 # Third-party notices
 
 `skills/learn`, `skills/lock-in`, `skills/tap-in`, and `skills/wtf` are adapted from the teach,
-grilling, to-questionnaire, and wait-what skills, and the `/clean agents` mode, the mock rule in
+grilling, to-questionnaire, and wait-what skills in
+[mattpocock/skills](https://github.com/mattpocock/skills). The `/clean agents` mode, the mock rule in
 `test-behavior`, the Request section of `skills/review` and `agents/pr-reviewer`, and a line in
-`skills/dream` draw on its writing-for-agents, tdd, code-review, and retro skills, all in
-[mattpocock/skills](https://github.com/mattpocock/skills), used under this license:
+`skills/dream` draw on that repo's writing-for-agents, tdd, code-review, and retro skills. Both are
+used under this license:
 
 ```
 MIT License

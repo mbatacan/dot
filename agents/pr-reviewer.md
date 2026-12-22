@@ -13,7 +13,7 @@ Determine what to review from the user's request:
 
 - `staged` or no argument → `git diff --cached`
 - `last-commit` or `HEAD` → `git diff HEAD~1 HEAD`
-- A PR number (e.g., `42`) → `gh pr diff 42` (GitHub) or `glab mr diff 42` (GitLab; check `git remote get-url origin`)
+- A PR number (e.g., `42`) → `gh pr diff 42` and `gh pr view 42` (GitHub), or `glab mr diff 42` and `glab mr view 42` (GitLab; check `git remote get-url origin`). The view gives the description and linked issue for the Request section
 - A file path → read the file and run `git log --oneline -5 -- <file>`
 - Branch name → `git diff main...<branch>`
 
