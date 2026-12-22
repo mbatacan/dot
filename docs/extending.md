@@ -51,6 +51,8 @@ Add `rules/<name>.md` and import it in `claude/CLAUDE.md` with `@~/.claude/rules
 
 Add `skills/dot-mode/references/playbooks/<name>.md` or `skills/dot-mode/references/principles/<name>.md`, then a row in `skills/dot-mode/SKILL.md`. A playbook is 5 to 8 numbered steps and a `Check:` line. A principle is 5 to 12 lines and points at the rule behind it. `tests/test_dot_mode.py` fails if a file is not in the table or a table entry has no file.
 
+Data science playbooks and method guides go under `skills/ds-mode/references/` instead (`playbooks/`, `problems/`, `data/`, `stats/`, `engineering/`), with a row in the `skills/ds-mode/SKILL.md` index. Guides copy the headings in `references/guide-template.md`; `tests/test_ds_mode.py` checks the index and the headings.
+
 ## A plugin
 
 Create `plugins/<name>/` with `.claude-plugin/plugin.json`, `skills/`, and `agents/`, and list it in `.claude-plugin/marketplace.json`. Enable it per project with `claude plugin install <name>@dot --scope project`. Codex and OpenCode get it only when named: `DOT_PLUGINS="<name>" ./install.sh`.
