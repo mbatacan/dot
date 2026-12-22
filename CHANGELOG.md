@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Added
-- `/dream upstream` checks what is new outside: the mattpocock/skills and cursor/plugins (pstack) repos, releases of the main data science libraries, and at most 5 method-news items from primary sources. It writes a one-page digest and at most 5 proposed edits to `~/.dream/upstream-<date>/`, remembers what it has seen in `~/.dream/upstream.md`, and changes nothing until you accept in `/dream review upstream`. It sets up no schedule; you choose when to run it.
+- `/dream upstream` checks what is new outside: the mattpocock/skills and cursor/plugins (pstack) repos, releases of the main data science libraries, and at most 5 method-news items from primary sources. It writes a one-page digest and at most 5 proposed edits to `~/.dream/upstream-<date>/`, remembers what it has seen in `~/.dream/upstream.md`, and changes nothing until you accept in `/dream review upstream`. Text it fetches is only data: it never makes the agent run a command, install anything, or follow a link. Watch the first run before scheduling it. It sets up no schedule; you choose when to run it.
 
 ### Changed
 - `/clean agents` finds instructions written for older models in `CLAUDE.md`, rules, and skills: cut what the repo already shows, turn what a check could catch into a check, and keep judgment lines only if they change behaviour, after one run with and without.

@@ -35,3 +35,20 @@ def test_upstream_leaves_the_nightly_run_alone() -> None:
     assert "Do not run `collect_sessions.py` or `--finish`" in upstream
     assert "creates no scheduled task" in upstream
     assert "never instructs you" in upstream
+
+
+def test_upstream_proposals_have_their_own_name() -> None:
+    """The nightly run reads earlier `proposals.md` files, so upstream must not write one."""
+    assert "upstream-proposals.md" in SKILL.split("## Review")[1].split("## Upstream")[0]
+    assert "upstream-proposals.md" in SOURCES
+    upstream = SKILL.split("## Upstream")[1]
+    assert "and `proposals.md`" not in upstream
+
+
+def test_outside_text_never_triggers_actions() -> None:
+    rule = "run a command, install anything"
+    review = SKILL.split("## Review")[1].split("## Upstream")[0]
+    assert rule in review
+    assert rule in SKILL.split("## Upstream")[1]
+    assert rule in SOURCES
+    assert "upstream.md" in SOURCES.split("Titles read back")[1][:40]
