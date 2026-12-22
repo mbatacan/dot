@@ -26,6 +26,8 @@ Examples:
 ## 2. Model families, in order
 1. Gradient boosting trio: LightGBM, XGBoost (`hist`), CatBoost. They fail differently, so they
    blend well. Prefer CatBoost when there are many high-cardinality categoricals.
+   XGBoost 3.5 changed categorical splits (one-hot by default) and several objectives: after
+   upgrading, rerun the baseline and retune rounds and regularization.
 2. Random forest / extra trees: weaker alone, but a decorrelated blend member.
 3. Regularised linear model (scaled Ridge / logistic): cheap, and the only family that
    extrapolates. Often the best blend partner when the signal is mostly linear.
