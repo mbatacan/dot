@@ -16,28 +16,17 @@ Examples:
 - `/dot-mode fix the flaky drift test`
 - `/dot-mode does target encoding beat one-hot on the churn model`
 
-This routes one task, including a question like "where is this ML project and what is next": `ds-project.md` calls `/ds-flow` for you. Several tasks at once go to `/huddle`; the docs are `docs/dot-mode.md`.
+This routes one task, including a question like "where is this ML project and what is next": `/ds-mode` calls `/ds-flow` for you. Several tasks at once go to `/huddle`; the docs are `docs/dot-mode.md`.
 
 ## 1. Pick the playbook
 
 A task can match several rows. Read every matching file in `references/playbooks/`, and follow them with the primary one setting the order of work. If none fits, say so and proceed with the global rules.
 
-First ask: is this a question that only wants to know how something is computed or shaped, with nothing to change or decide? That is `investigation.md`, even about data or a model. Otherwise, does the task work on data, features, a model, a metric, or an analysis? If it does, the primary playbook comes from the data science table. General playbooks (`spike.md`, `investigation.md`, `bug-fix.md`, `multi-phase-plan.md` and the rest) are then used alongside it, as many as fit, never as the replacement.
+First ask: is this a question that only wants to know how something is computed or shaped, with nothing to change or decide? That is `investigation.md`, even about data or a model. Otherwise, does the task work on data, features, a model, a metric, or an analysis (including sensor, alerting, and failure-prediction work)? If it does, hand off to data science mode below. General playbooks (`spike.md`, `investigation.md`, `bug-fix.md`, `multi-phase-plan.md` and the rest) are then used alongside it, as many as fit, never as the replacement.
 
 ### Data science
 
-| The task is... | Playbook |
-|---|---|
-| An idea to test or a goal that spans stages (data, features, model), or a project end to end | `ds-project.md` |
-| Preparing data: quality, split, EDA, cleaning | `data-prep.md` |
-| Building features | `features.md` |
-| Shipping a model | `deploy.md` |
-| Watching a deployed model or data for drift, or a score that changed after new data | `monitor-drift.md` |
-| Turning data into a finding for readers | `analysis-readout.md` |
-| Predicting a value over time, or sensor data with gaps | `forecast.md` |
-| Finding out whether a change causes a result: an A/B test, or a change already made | `experiment.md` |
-| Improving a model metric | `model-hillclimb.md` |
-| Building the harness that scores a model | `eval.md` |
+Read `skills/ds-mode/SKILL.md`. Its "I have X and want Y" index names the primary playbook (in `skills/ds-mode/references/playbooks/`) and any problem, data, stats, or engineering guide that fits. Sections 2 to 7 below (triggers, principles, rules, autonomy, lessons, reply) still apply; `ds-mode` does not repeat them. The `Playbooks:` line lists the ds-mode ones too.
 
 ### Any task
 
@@ -70,7 +59,7 @@ First ask: is this a question that only wants to know how something is computed 
 | Questions only an owner or expert can answer | `/tap-in` |
 | Removing or rewriting something with unclear purpose | `/why` |
 | About to ship a change to shared code | `/blast-radius` |
-| Any DS/ML project work (data, features, model, deploy) | `/ds-flow status`, then `references/playbooks/ds-project.md` |
+| Any DS/ML project work (data, features, model, deploy) | `/ds-flow status`, then `skills/ds-mode/references/playbooks/ds-project.md` |
 | Checking drift or choosing a drift detector | `skills/drift-check/references/detector-selection.md` |
 | Reporting a model or metric number | `skills/model-eval/references/metric-checklist.md` |
 | Choosing a validation split, or a live score below the offline one | `skills/ds-ml-planning/references/validation.md` |

@@ -98,7 +98,7 @@ Before planning, settle what the user wants to get back, following `skills/lock-
 
 ## 2. Break it down
 
-For each task, name the likely playbook from the file names in `skills/dot-mode/references/playbooks/` (the worker's own `dot-mode` makes the final pick), then write steps that each end in a check.
+For each task, name the likely playbook from the file names in `skills/dot-mode/references/playbooks/` and `skills/ds-mode/references/playbooks/` (the worker's own `dot-mode` makes the final pick), then write steps that each end in a check.
 
 - Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`claude/work.md`).
 - Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.

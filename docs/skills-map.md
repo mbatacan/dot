@@ -69,6 +69,7 @@ Rounded boxes are agents; the rest are skills.
 | Skill | Where it shows up |
 |---|---|
 | `ds-flow` | Tracks the stage and next step in `docs/ml_spec.md` |
+| `ds-mode` | Index from "I have X, I want Y" to the data science playbook and guide; `dot-mode` hands DS work to it |
 | `stat-test` | Features (correlate), Model (models), Evaluate (groups, models), EDA readouts |
 | `forecast` | Data (gaps and filling), Features, Model, Evaluate for anything over time |
 | `experiment` | Frame (plan a test), and analysis work where the claim is about cause |

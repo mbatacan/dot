@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 
 ## Unreleased
 
+### Added
+- `/ds-mode` is the data science entry point: say what you have and what you want, and its index names the playbook and the guide to open. `/dot-mode` hands data, model, metric, and sensor work to it. The ten data science playbooks moved there; areas with no guide yet (alerting, prognostics, signals, control, and others) are listed as gaps.
+
 ### Changed
 - For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.

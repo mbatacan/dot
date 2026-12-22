@@ -1,6 +1,6 @@
 # Experiment
 
-Finding out whether a change causes a result. Comparing two models offline is `spike.md`, not this.
+Finding out whether a change causes a result. Comparing two models offline is `skills/dot-mode/references/playbooks/spike.md`, not this.
 
 1. `/experiment <change>`: the decision, the one main measure, and whether it can be randomized.
 2. Not randomized: follow `skills/experiment/references/without-randomizing.md`, then go to step 5.

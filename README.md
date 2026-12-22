@@ -1,8 +1,28 @@
 # dot
 
+## What problem do you have?
+
+Run `/ds-mode <problem>`, or just describe it to `/dot-mode`. The index in `skills/ds-mode/SKILL.md` goes from "I have X and want Y" to the playbook and guide to open. Where there is no guide yet, it says so.
+
+| Area | State |
+|---|---|
+| A/B tests, comparing models, forecasting and sensor gaps, calibration, missing values, validation splits | Playbook or guide exists (linked from the index) |
+| Drift, features, deploy, data prep, model improvement, readouts | Playbook exists |
+| Signal processing, process statistics, extreme values | No guide yet |
+| Alerting, prognostics (remaining useful life) | No guide yet |
+| State estimation, control and physics, simulation | No guide yet |
+| Reinforcement learning | No guide yet |
+| Streaming and edge, designed experiments, recommenders, text and LLM, deep learning, images, audio, graphs, location | No guide yet |
+
+Details: [docs/ds-mode.md](docs/ds-mode.md).
+
+---
+
 Personal dotfiles. The main thing here is the `ds-lifecycle` Claude Code plugin — skills, agents, and hooks covering the full data science lifecycle: data engineering, EDA, feature engineering, cleaning, model development/testing/evaluation, deployment, ML architecture, and DS-specific code and technical review. Other tool configs (currently just vim) live alongside it in their own top-level folder — see "Other dotfiles" below.
 
 Stack assumption throughout: pandas, scikit-learn, XGBoost/LightGBM, PyTorch/Lightning, MLflow, Databricks (PySpark/Delta). Tooling: `uv`, `ruff`, `ty`.
+
+---
 
 ---
 
