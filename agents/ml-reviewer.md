@@ -24,7 +24,7 @@ The plugin root is the directory containing `.claude-plugin/` (`${CLAUDE_PLUGIN_
 2. **Evaluation validity** (test set touched during tuning, metric mismatched to the decision, single-seed result, no baseline, aggregate-only with no slice view, eval on train data).
 3. **Train/serve skew** (is feature logic reimplemented at inference instead of reused? are all features available at prediction time?).
 4. **Reproducibility** (seeds, data version, pinned dependencies, config in a file).
-5. **Claim vs. evidence** (does the stated conclusion follow from the numbers? is a too-good metric, e.g. AUC > 0.99, explained?).
+5. **Claim vs. evidence** (does the stated conclusion follow from the numbers? is a too-good metric, e.g. AUC > 0.99, explained?). Open each artifact the claim cites (metric table, plot, run link, model or data file, notebook) and compare its numbers with the claim. A comparison needs an effect size, a confidence interval, and a test, or a reason for none.
 
 Verify by reading the code path, not by pattern-matching names. A finding needs a file and line, and a concrete way it produces a wrong result.
 

@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 ## Unreleased
 
 ### Changed
+- Data science and ML pull requests lead with results: Results starts with a table of artifacts (metric tables, plots, files, runs, notebooks), each one opened before it is cited and marked `matches`, `differs`, or `not checked`. Comparisons give an effect size, a confidence interval, and a test, or say why not. The PR reviewer and ML reviewer open the artifacts and compare their numbers with the claims. Other PRs are unchanged.
 - `/clean agents` finds instructions written for older models in `CLAUDE.md`, rules, and skills: cut what the repo already shows, turn what a check could catch into a check, and keep judgment lines only if they change behaviour, after one run with and without.
 - A speedup now has to name what limits it, count errors, confirm the work happened, and be run 5 times on each side, alternating; a gap inside the spread is no difference.
 - A test's mock may return or raise only what the real dependency would.
