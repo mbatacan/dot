@@ -17,6 +17,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 - `/review` and the PR reviewer start with a Request section: what the request asked for that is missing, and what was added that nobody asked for.
 - `/dream` also looks for missing information and tool calls that cost far more context than they were worth.
 - For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
+- `/huddle` plans a done check a worker cannot run (a blocked host, the installed checkout) as the orchestrator's own.
+- A mock shown before building uses the app's real art, fonts and colours.
+- `/dream upstream` searches arXiv over `https`.
+- A huddle worker's `git push` or other blocked command after a `#` comment line is now refused, and an apostrophe inside a heredoc no longer blocks an ordinary edit. The guard no longer reads heredoc text, so a command fed to a shell that way is not caught.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
 - Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
 - Claude can now start `/dream` itself, so a scheduled nightly run works. It still writes proposals only, and applies none without your yes.

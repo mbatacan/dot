@@ -103,6 +103,8 @@ For each task, name the likely playbook from the file names in `skills/dot-mode/
 - Data, features, or a model: the steps are the stages in `skills/ds-flow/references/stages.md`, and each stage's exit checkpoint is that step's done check. Run stages in order: the split is locked in the data stage before any feature or model work, and the test set is the user's call. Parallel workers only inside one stage, on the frozen split (`claude/work.md`).
 - Anything else: split each feature into phases per `skills/dot-mode/references/playbooks/multi-phase-plan.md`, each ending in a check you can run. Features run in parallel only when their files do not overlap.
 
+A worker cannot reach hosts you did not allow, and its worktree is not the installed checkout. When a done check needs either, plan it as yours: before merge, or right after it. Do not put it in the worker's `DONE WHEN`.
+
 ## 3. Get one OK
 
 Show each step's goal contract (`references/report.md`), and a table: step, playbook, worker (which tool and model), files, done check, worker limit, job limit if it has a long job (or `after the estimate`), what it waits for. List the network hosts workers will be allowed to reach, and say that workers commit on their own branches. Wait for the user's OK, then save it as `~/.huddle/<repo>/<goal>/plan.md`: outside every repo, so all workers can reach it and git never sees it.

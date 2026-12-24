@@ -24,6 +24,11 @@ from worker_settings import main
         "git commit -anm x",
         "git -C ../wt commit -n -m x",
         "git -c core.hooksPath=/dev/null commit -m x",
+        "ls # list files\ngit push",
+        "echo a#b; git push",
+        "cat > n.md <<'E'\nit's\nE\ngit push",
+        'echo "a <<E"\ngit push\nE',
+        "ls # <<E\ngit push\nE",
     ],
 )
 def test_blocks(command: str) -> None:
@@ -41,6 +46,7 @@ def test_blocks(command: str) -> None:
         "cat .env.example.md",
         "grep -rn claude docs",
         "kubectl get pods",
+        "cat > n.md <<'E'\nit's done\nE",
     ],
 )
 def test_allows(command: str) -> None:

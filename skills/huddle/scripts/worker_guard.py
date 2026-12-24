@@ -22,13 +22,21 @@ BLOCKED_COMMANDS = [
     ("codex", ()),
 ]
 GIT_OPTIONS_WITH_VALUE = {"-C", "-c"}
+# Quoted text (kept), a comment (dropped), or a heredoc (only its opening line kept).
+NOT_COMMANDS = re.compile(
+    r"""('[^']*'|"(?:\\.|[^"\\])*"|\\.)|(?<!\S)#[^\n]*"""
+    r"""|((?<!<)<<-?[ \t]*(['"]?)(\w+)\3(?=[\s;&|)<>])[^\n]*)\n(?:.*?\n)??[ \t]*\4(?=\n|\Z)""",
+    re.DOTALL,
+)
 SKIPS_HOOKS = re.compile(r"^(--no-verify|-[aqsv]*n[a-zA-Z]*)$")
 
 
 def blocked_command(command: str) -> str:
     """Return why a shell command is not allowed, or "" if it is."""
+    command = NOT_COMMANDS.sub(lambda m: m[1] or m[2] or "", command)
     lexer = shlex.shlex(command.replace("\n", ";"), posix=True, punctuation_chars=True)
     lexer.whitespace_split = True
+    lexer.commenters = ""
     segments: list[list[str]] = [[]]
     for token in lexer:
         if set(token) <= set("();&|"):

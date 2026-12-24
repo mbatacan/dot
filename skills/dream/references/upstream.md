@@ -37,6 +37,8 @@ Open the release notes. Report only what changes how dot's guides or skills shou
 
 At most 5 items in total, across statistics, data science, ML, prognostics, and alerting and control. Search for what is new since the last run, then open the primary source in this run: the paper, the official documentation or release notes, or a standards body. A blog post, newsletter, or aggregator is not a primary source; use it only to find one. An item whose primary source cannot be opened is dropped, not reported. Prefer items that change a guide in `skills/ds-mode` if it exists.
 
+For arXiv, use `https://export.arxiv.org/api/query?search_query=<query>&sortBy=submittedDate&sortOrder=descending&max_results=<n>`. The `http://` address answers with a redirect and an empty body.
+
 ## State: `~/.dream/upstream.md`
 
 A machine record, so raw values are allowed here (the digest links them behind labels).
