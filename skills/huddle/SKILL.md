@@ -165,7 +165,7 @@ echo "worker $id: $state"
 
 A wait ends with your session. After a restart or a takeover, start one again for each `--bg` row still `running`.
 
-If a check cannot run inside the sandbox, run it yourself after reading the diff. Do not widen the sandbox to fit it.
+If a check cannot run inside the sandbox, run it yourself after reading the diff. Do not widen the sandbox to fit it. On macOS, Chromium cannot start in the sandbox, so browser tests and screenshots are yours. Plan visual work in rounds: the worker commits a page, you render it and send the pictures back.
 
 A session started from the app cannot take `--settings`: use it only when the user is watching. A background worker runs under the user's default permission mode. If that is plan mode, expect it to wait for approval before editing: say so, and let the user choose the mode. If a worker cannot start or stalls, say which and why. Do not quietly do its step yourself.
 
@@ -189,7 +189,7 @@ Ask the user at once, without an attempt, when the step would delete data, chang
 
 A data stage is done when each box in its `spec-template.md` checkpoint is checked or marked `N/A` with a reason. List any box still open in the final table and the PR, and ask before a later step builds on it.
 
-A `claude -p` run that hit the usage limit can still exit 0: read `is_error` in its JSON and check that its report file exists before calling it done. A stopped step resumes with `--resume <session id>`.
+A `claude -p` run cut off by the usage limit or a dropped connection can still say `success`, and a resumed step still has its old report: read `is_error` in its JSON and check that the report is newer than the launch before calling it done. A stopped step resumes with `--resume <session id>`.
 
 If the report has lessons, or you had to correct a worker, or the user corrected you, add a line for each to `~/.dream/inbox.md` in the format under "Note lessons" in `skills/dot-mode/SKILL.md`. Workers cannot write there. `/dream` turns them into proposals; change no skill or rule yourself.
 

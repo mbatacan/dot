@@ -84,10 +84,20 @@ def read_claude(path: Path) -> Iterator[Entry]:
     background = False
     for number, record in records(path):
         background = background or record.get("sessionKind") == "bg"
-        if record.get("type") not in ("user", "assistant") or record.get("isSidechain"):
+        attached = record.get("attachment") or {}
+        mid_turn = (
+            attached.get("type") == "queued_command"
+            and (attached.get("origin") or {}).get("kind") == "human"
+        )
+        if not (mid_turn or record.get("type") in ("user", "assistant")):
+            continue
+        if record.get("isSidechain"):
             continue
         when = datetime.fromisoformat(record["timestamp"])
         project, source = record["cwd"], f"{path}:{number}"
+        if mid_turn:
+            found.append(Entry(when, project, "user", joined_text(attached["prompt"]), source))
+            continue
         content = record["message"]["content"]
         if record["type"] == "assistant":
             found.append(Entry(when, project, "reply", joined_text(content), source))
@@ -154,8 +164,10 @@ def collect(home: Path, since: datetime) -> list[Entry]:
 
 
 def project_name(cwd: str) -> str:
-    """Folder name of the repo, with a worktree counted under its repo."""
-    return Path(re.split(r"/\.claude/worktrees/", cwd)[0]).name or "root"
+    """Folder name of the repo holding `cwd`, with a worktree counted under its repo."""
+    folder = Path(re.split(r"/(?:\.claude/worktrees|\.worktrees)/", cwd)[0])
+    root = next((p for p in (folder, *folder.parents) if (p / ".git").exists()), folder)
+    return root.name or "root"
 
 
 def render(project: str, entries: list[Entry]) -> str:
