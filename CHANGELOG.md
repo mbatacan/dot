@@ -18,7 +18,11 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 - `/dream` also looks for missing information and tool calls that cost far more context than they were worth.
 - For a change you will see on screen, the feature playbook now has the agent show a mock before building, then open the running page for you, say whether it shows demo or real data, and put images you have to choose between on one numbered page.
 - `/huddle` plans a done check a worker cannot run (a blocked host, the installed checkout) as the orchestrator's own.
-- A mock shown before building uses the app's real art, fonts and colours.
+- For anything that moves, the feature playbook now has the agent record it, look for jumps frame by frame, and give you the video to judge.
+- A mock shown before building uses the app's real art, fonts and colours, and anything new in it is made to the same standard. App screens to review come as a page you can click through.
+- `/dream` now reads messages you send while the agent is working (it used to drop them), and counts subfolders and `.worktrees/` folders under their repo.
+- `/huddle` no longer trusts an old report after a worker is cut off, and plans browser checks on macOS as its own.
+- After a merge, the git rule has the agent remove the worktree and branch and stop what it started. Pull requests are named by what they hold, not by number alone.
 - `/dream upstream` searches arXiv over `https`.
 - A huddle worker's `git push` or other blocked command after a `#` comment line is now refused, and an apostrophe inside a heredoc no longer blocks an ordinary edit. The guard no longer reads heredoc text, so a command fed to a shell that way is not caught.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.

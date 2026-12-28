@@ -131,6 +131,12 @@ def test_digest_pairs_a_correction_with_the_reply_and_groups_errors(tmp_path: Pa
 
 def test_worktrees_count_under_their_repo() -> None:
     assert project_name("/home/me/git/shop/.claude/worktrees/fix") == "shop"
+    assert project_name("/home/me/git/shop/.worktrees/fix") == "shop"
+
+
+def test_a_subfolder_counts_under_its_repo(tmp_path: Path) -> None:
+    (tmp_path / "shop/.git").mkdir(parents=True)
+    assert project_name(str(tmp_path / "shop/src/app")) == "shop"
 
 
 def test_notes_are_read_once_and_later_ones_wait_for_the_next_run(tmp_path: Path) -> None:
@@ -145,3 +151,13 @@ def test_notes_are_read_once_and_later_ones_wait_for_the_next_run(tmp_path: Path
         file.write("written during the run\n")
     drop_notes(tmp_path, run_dir)
     assert inbox.read_text() == "written during the run\n"
+
+
+def test_keeps_a_message_sent_while_the_agent_was_working(tmp_path: Path) -> None:
+    queued = {"type": "queued_command", "prompt": "also add a test", **HUMAN}
+    rows = [
+        _claude("user", "fix the bug", 0, **HUMAN),
+        _claude("attachment", "", 1, attachment=queued),
+    ]
+    _write(tmp_path / ".claude/projects/shop/a.jsonl", rows)
+    assert [e.text for e in collect(tmp_path, SINCE)] == ["fix the bug", "also add a test"]
