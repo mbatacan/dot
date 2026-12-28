@@ -1,3 +1,9 @@
+---
+paths:
+  - "**/*.sql"
+  - "**/{dbt,sql,queries,migrations,alembic}/**"
+---
+
 # SQL Standards
 
 PostgreSQL first; Databricks SQL (Spark SQL on Delta, Unity Catalog) for Databricks work.

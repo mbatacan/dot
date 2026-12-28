@@ -40,8 +40,7 @@ Read `skills/ds-mode/SKILL.md`. Its "I have X and want Y" index names the primar
 | An empirical question (which encoder, does it help) | `spike.md` |
 | Unattended work | `long-run.md` |
 | Handing work to a subagent or a background run | `delegation.md` |
-| Work that needs phases, each with a check | `multi-phase-plan.md` |
-| A task with no clear shape, or one a smaller model will carry out | `fable-playbook.md` (plan, split, self-check), then the playbook that fits |
+| Work that needs phases, each with a check, or a task with no clear shape | `multi-phase-plan.md` |
 | A design fork a sketch can settle | `prototype.md` |
 | Something is slow | `perf-issue.md` |
 | Getting a change ready to open as a PR or MR | `opening-a-pr.md` |
@@ -56,7 +55,7 @@ Read `skills/ds-mode/SKILL.md`. Its "I have X and want Y" index names the primar
 | Several features, or steps that need their own sessions | `/huddle` (suggest it; the user runs it) |
 | Changing code you do not know | `/how` |
 | A plan or design with open decisions | `/lock-in` |
-| Questions only an owner or expert can answer | `/tap-in` |
+| Questions only an owner or expert can answer | `/tap-in` (suggest it; the user runs it) |
 | Removing or rewriting something with unclear purpose | `/why` |
 | About to ship a change to shared code | `/blast-radius` |
 | Any DS/ML project work (data, features, model, deploy) | `/ds-flow status`, then `skills/ds-mode/references/playbooks/ds-project.md` |
@@ -75,11 +74,11 @@ Read `skills/ds-mode/SKILL.md`. Its "I have X and want Y" index names the primar
 | Diff feels heavy, dead or bad code, or before a PR | `/clean code` |
 | Prose for other people (docs, PR text, notebook write-up) | `/clean prose` |
 | A doc describes code that changed | `/docs drift` |
-| Cutting a version | `/release` |
+| Cutting a version | `/release` (suggest it; the user runs it) |
 | An older repo that needs to meet these rules | `/clean repo` |
 | Writing the PR | `/pr-description` |
 | A weekly update, or a project update for a manager or stakeholder | `/project-update` |
-| The same job done a third time | `/capture` |
+| The same job done a third time | `/capture` (suggest it; the user runs it) |
 | A session with corrections worth keeping | `/dream session` |
 
 ## 3. Principles
@@ -110,7 +109,7 @@ A principle never replaces a playbook. Read the file in `references/principles/`
 
 ## 4. Rules
 
-The standards are in `rules/*.md` and the global `CLAUDE.md`; they are not repeated here. When a rule changed a decision, name it in the reply.
+The standards are in `rules/*.md` and the global `CLAUDE.md`; they are not repeated here. The SQL, ML, notebook, and Databricks rules load only with matching files: read the one that fits before planning that work. When a rule changed a decision, name it in the reply.
 
 ## 5. Autonomy
 

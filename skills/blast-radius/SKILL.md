@@ -1,10 +1,8 @@
 ---
 name: blast-radius
 description: >-
-  Work out what a change could break outside its diff: callers, downstream tables and jobs, shared
-  feature definitions, the serving path, and exported Codex/OpenCode copies. Read-only; prove the
-  key safety fact by running code. Use before shipping a change to shared code. Usage:
-  /blast-radius [diff, branch, or file]
+  Work out what a change to shared code could break outside its diff: callers, downstream tables, jobs, serving. Use
+  before shipping it. Read-only. Usage: /blast-radius [diff, branch, or file]
 ---
 
 Assess the blast radius of: $ARGUMENTS

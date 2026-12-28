@@ -59,7 +59,7 @@ dot/
 | `k8s-deploy` | — | ✓ | k3s manifests for model serving: probes, resources, Traefik ingress, secrets, HPA, rollback |
 | `ketchup` | — | — | Catch the user up: what changed, then open items with context to decide (user-triggered) |
 | `learn` | — | ✓ | Learn an unfamiliar system over sessions: goal, sources, glossary, cited lessons, quizzes graded against code or manual (user-triggered) |
-| `lock-in` | — | — | Interview in rounds, each question with a recommended answer, until a plan has no open decisions (user-triggered) |
+| `lock-in` | — | — | Interview in rounds, each question with a recommended answer, until a plan has no open decisions |
 | `lint` | — | — | ruff format → ruff check --fix → ty check |
 | `map-out` | ✓ | ✓ | Map a new repo as one Markdown doc: the problem, UML diagrams in Mermaid (component, sequence, class, activity or state), a reading order, and open questions (user-triggered) |
 | `ml-architect` | — | ✓ | ML system design written into `docs/ml_spec.md`: data flow, feature store vs inline, retraining cadence, cost/latency; principles from Huyen's *Designing ML Systems* in `references/` |

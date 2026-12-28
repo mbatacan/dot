@@ -33,7 +33,7 @@ General playbooks are in `skills/dot-mode/references/playbooks/`. Each is a shor
 | `bug-fix`, `feature`, `refactor`, `perf-issue` | Broken, new, restructured, or slow code |
 | `spike`, `prototype` | A throwaway experiment, or a sketch that settles a design fork |
 | `multi-phase-plan`, `long-run` | Work in phases, or unattended work |
-| `delegation`, `fable-playbook` | Handing work to a subagent, or structuring a task a smaller model will carry out |
+| `delegation` | Handing work to a subagent |
 | `opening-a-pr`, `shipping` | Getting a change ready, and landing it |
 | `session-pickup`, `pause-safely` | Returning to work, and stopping mid-task |
 
@@ -77,4 +77,4 @@ When a task teaches something (a correction, a repeated failure, a wrong step in
 
 ## What does not go through dot-mode
 
-Skills that only you can start (`/huddle`, `/lock-in`, `/release`, `/capture`) are never run for you; dot-mode suggests them when their trigger fires.
+Skills that only you can start (`/huddle`, `/tap-in`, `/release`, `/capture`) are never run for you; dot-mode suggests them when their trigger fires.

@@ -1,10 +1,8 @@
 ---
 name: clean
 description: >-
-  Find what should not be there and cut or fix it: stock phrases and filler in prose, dead code, bad code,
-  comments and docstrings that can go, docs that no longer match the code, notebook mess, and a whole repo
-  that is off the dot rules, and instructions written for older models. Proposes first, applies on approval
-  with tests gating. Usage: /clean [prose | code | docs | notebook | repo | agents] [path | diff]
+  Find and cut what should not be there: filler in prose, dead or bad code, stale docs and comments, notebook mess,
+  outdated agent instructions. Proposes first. Usage: /clean [prose | code | docs | notebook | repo | agents] [path | diff]
 ---
 
 Clean: $ARGUMENTS

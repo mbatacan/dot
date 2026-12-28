@@ -1,10 +1,8 @@
 ---
 name: model-toolbelt
 description: >-
-  Common-practice playbook for tabular model development — which model families to try first,
-  target transforms, regularization for small data, metric-fitted ensembling, threshold tuning,
-  and leakage/noise checks. Use when choosing or improving a model, or when building candidates
-  for a blend. Usage: /model-toolbelt [task description]
+  Choose or improve a tabular model: which families to try first, target transforms, regularization, ensembling,
+  thresholds, leakage checks. Usage: /model-toolbelt [task description]
 ---
 
 A short, ordered list of levers for tabular supervised problems. Try them roughly in this order;

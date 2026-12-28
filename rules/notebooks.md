@@ -1,3 +1,8 @@
+---
+paths:
+  - "**/*.ipynb"
+---
+
 # Notebook Standards
 
 - Notebooks are for exploration and communication. Logic worth reusing moves into a module with tests.

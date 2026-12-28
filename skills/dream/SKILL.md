@@ -1,9 +1,8 @@
 ---
 name: dream
 description: >-
-  Look back over recent Claude Code and Codex sessions and propose updates to skills, rules, memory, and
-  docs: lessons to add, notes that went stale, duplicates to merge. Writes proposals only; applies nothing
-  without approval. Usage: /dream [project] | /dream session | /dream review | /dream upstream | /dream review upstream
+  Look back over recent sessions and propose updates to skills, rules, memory, and docs. Applies nothing without
+  approval. Usage: /dream [project] | /dream session | /dream review | /dream upstream | /dream review upstream
 ---
 
 Dream: $ARGUMENTS

@@ -1,3 +1,10 @@
+---
+paths:
+  - "**/databricks.yml"
+  - "**/{jobs,pipelines,resources}/**/*.{py,sql,yml}"
+  - "**/*{spark,delta,databricks}*.{py,sql}"
+---
+
 # Databricks Standards
 
 - Unity Catalog three-level names (`catalog.schema.table`) everywhere. Dev and prod use separate catalogs or schemas.
