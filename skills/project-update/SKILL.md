@@ -1,9 +1,8 @@
 ---
 name: project-update
 description: >-
-  Write a weekly update across projects, or one project's update for a manager or stakeholder, from huddle
-  task lists, project specs, and merged work. Grouped by project, in plain words, as text the user pastes
-  or types in themselves; posts nothing. Usage: /project-update [week] [since=<date>] | /project-update <project>
+  Write a weekly update across projects, or one project's update for a manager or stakeholder, as text to paste. Posts
+  nothing. Usage: /project-update [week] [since=<date>] | /project-update <project>
 ---
 
 Write an update: $ARGUMENTS

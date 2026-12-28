@@ -97,7 +97,9 @@ def to_opencode_md(agent: Agent, dot_dir: str) -> str:
 
 
 def flatten_instructions(claude_md: str, rules_dir: Path, dot_dir: str, profile: str = "") -> str:
-    """Inline `@.../rules/<file>.md` imports and append where the skills live.
+    """Inline the rules CLAUDE.md imports or lists, and append where the skills live.
+
+    Codex and OpenCode cannot load a rule by file type, so the listed ones go in whole.
 
     profile "work" also appends claude/work.md; any other non-empty profile raises.
     """
@@ -105,9 +107,10 @@ def flatten_instructions(claude_md: str, rules_dir: Path, dot_dir: str, profile:
         raise ValueError(f"Unknown profile '{profile}': expected 'work' or empty")
     out = []
     for line in claude_md.splitlines():
-        match = re.fullmatch(r"@(\S+)", line.strip())
+        match = re.fullmatch(r"@(\S+)|- `~/\.claude/rules/(\S+)`", line.strip())
         if match:
-            out.append((rules_dir / Path(match.group(1)).name).read_text().rstrip())
+            rule = (rules_dir / Path(match.group(1) or match.group(2)).name).read_text()
+            out.append(re.sub(r"\A---\n.*?\n---\n+", "", rule, flags=re.DOTALL).rstrip())
         else:
             out.append(line)
     text = "\n".join(out).replace("# CLAUDE.md", "# AGENTS.md", 1)

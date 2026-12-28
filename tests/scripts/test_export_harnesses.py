@@ -85,6 +85,13 @@ def test_flatten_inlines_rules_and_drops_import_lines(tmp_path):
     assert "${CLAUDE_PLUGIN_ROOT}" in out
 
 
+def test_flatten_inlines_listed_rules_without_their_paths_block(tmp_path):
+    (tmp_path / "sql.md").write_text('---\npaths:\n  - "**/*.sql"\n---\n\n# SQL Standards\n')
+    out = flatten_instructions("# CLAUDE.md\n\n- `~/.claude/rules/sql.md`\n", tmp_path, "/repo/dot")
+    assert "# SQL Standards" in out
+    assert "paths:" not in out
+
+
 def test_flatten_work_profile_appends_work_rules_only_when_asked(tmp_path):
     (tmp_path / "claude").mkdir()
     (tmp_path / "claude/work.md").write_text("# Work Profile\n- fan out\n")

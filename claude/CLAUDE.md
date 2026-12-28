@@ -56,10 +56,13 @@ Do it directly if it takes a few tool calls. Use a subagent only for broad searc
 Domain standards (the `rules/` folder of the `dot` repo):
 
 @~/.claude/rules/python.md
-@~/.claude/rules/sql.md
-@~/.claude/rules/ml.md
-@~/.claude/rules/notebooks.md
 @~/.claude/rules/git.md
 @~/.claude/rules/stack.md
-@~/.claude/rules/databricks.md
 @~/.claude/rules/concise.md
+
+Claude Code loads these with matching files. When planning such work with no file open, read the one that fits first:
+
+- `~/.claude/rules/sql.md`
+- `~/.claude/rules/ml.md`
+- `~/.claude/rules/notebooks.md`
+- `~/.claude/rules/databricks.md`

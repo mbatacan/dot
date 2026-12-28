@@ -1,10 +1,8 @@
 ---
 name: ds-tech-review
 description: >-
-  Review an analysis's scientific/analytical validity — is the question well-posed, is the metric
-  the right proxy, statistical validity, confounds, and whether the conclusion actually follows
-  from the evidence. Complements /review and /ml-review, which cover code, not conclusions. Usage:
-  /ds-tech-review <notebook-or-report-path>
+  Check whether an analysis supports its conclusion: the question, the metric, statistics, and confounds. For code, use
+  /review or /ml-review. Usage: /ds-tech-review <notebook-or-report-path>
 ---
 
 Review the analytical validity of: $ARGUMENTS

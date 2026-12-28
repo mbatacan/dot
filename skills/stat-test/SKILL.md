@@ -1,11 +1,8 @@
 ---
 name: stat-test
 description: >-
-  Statistical significance testing, nonparametric by default — distribution and normality checks,
-  group comparisons (Mann-Whitney, Kruskal-Wallis, Wilcoxon, Friedman, chi-square), ANOVA with
-  residual diagnostics, correlation and association tests, and model-vs-model comparison. Reports
-  effect sizes and CIs, corrects for multiple tests, and writes Q-Q and diagnostic plots. Usage:
-  /stat-test <distribution|groups|anova|correlate|models> <path> [options]
+  Test whether a difference, correlation, or model gap is real: nonparametric by default, with effect sizes, CIs,
+  and correction for multiple tests. Usage: /stat-test <distribution|groups|anova|correlate|models> <path> [options]
 ---
 
 Run a significance test for: $ARGUMENTS

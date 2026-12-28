@@ -1,3 +1,11 @@
+---
+paths:
+  - "**/*.ipynb"
+  - "**/ml_spec.md"
+  - "**/{models,features,training,evaluation,ml}/**/*.py"
+  - "**/*{train,model,feature,eval,predict,score}*.py"
+---
+
 # ML Standards
 
 - Split first, before scaling, imputing, or any EDA that informs a decision. Fit imputers, scalers, and encoders on train only, inside a `Pipeline`, and apply those train statistics unchanged to val, test, and serving. Exploring the full data lets test rows shape your choices.

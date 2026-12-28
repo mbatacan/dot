@@ -1,9 +1,8 @@
 ---
 name: ds-mode
 description: >-
-  Data science and data engineering entry point: an "I have X and want Y" index that names the playbook and
-  the guide for the problem (forecasting, experiments, drift, features, deploy, alerting, prognostics, signals).
-  /dot-mode hands data, model, metric, and sensor work here. Usage: /ds-mode <problem>
+  Data science and data engineering entry point: names the playbook and guide for "I have X and want Y" (forecasts,
+  experiments, drift, features, deploy, alerting, signals). Usage: /ds-mode <problem>
 ---
 
 Work on this data science problem: $ARGUMENTS

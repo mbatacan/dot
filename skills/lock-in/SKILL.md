@@ -1,10 +1,9 @@
 ---
 name: lock-in
 description: >-
-  Interview the user in rounds until a plan, design, or decision has no open branches: every question
-  you can ask now, each with your recommended answer. Look facts up yourself; put only decisions to
-  the user. Adapted from Matt Pocock's grilling skill (MIT). Usage: /lock-in <plan, design, or idea>
-disable-model-invocation: true
+  Settle a plan or design that has open decisions by asking the user in rounds, each question with a recommended
+  answer. Use before building when several choices are theirs to make. Adapted from Matt Pocock's grilling skill (MIT).
+  Usage: /lock-in <plan, design, or idea>
 ---
 
 Interview the user until you both share one understanding of the plan. Arguments name the plan, design, or idea.
