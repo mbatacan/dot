@@ -2,7 +2,7 @@
   "permissions": {
     "defaultMode": "plan"
   },
-  "model": "opusplan",
+  "model": "opus",
   "worktree": {
     "baseRef": "head"
   },
@@ -11,7 +11,7 @@
     "ds-lifecycle@dot": true,
     "security-guidance@claude-plugins-official": true
   },
-  "effortLevel": "medium",
+  "effortLevel": "low",
   "skillListingBudgetFraction": 0.02,
   "askUserQuestionTimeout": "never",
   "pluginConfigs": {
