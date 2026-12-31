@@ -146,6 +146,8 @@ No dollar caps: on a subscription the limit is the usage window, not money. Each
 | Codex reviewer | `codex exec -C <worktree> -m <complex-work model> -c model_reasoning_effort=medium -s read-only -o <report> "<brief>"` |
 | A few tool calls | A subagent, per `skills/dot-mode/references/playbooks/delegation.md`. |
 
+If this session is itself in an isolated worktree, Claude Code refuses any command that runs git in another folder, including `git -C <path>` and a `cd` before it. Run `git worktree add` from where you are, read a worker's branch by name (`git diff origin/main...<branch>`), keep non-git work in the other worktree in its own command, and leave commits there to the worker.
+
 `claude --bg` returns at once and sends no notice when the worker ends. Right after each launch, run this with the shell tool's background option, one per worker: its "completed" notice is the worker ending. Keep the option's timeout above the limit.
 
 ```bash

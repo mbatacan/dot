@@ -27,6 +27,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 - `/huddle` no longer trusts an old report after a worker is cut off, and plans browser checks on macOS as its own.
 - After a merge, the git rule has the agent remove the worktree and branch and stop what it started. Pull requests are named by what they hold, not by number alone.
 - `/dream upstream` searches arXiv over `https`.
+- The settings template now defaults to Opus at low effort, instead of `opusplan` at medium. An existing `~/.claude/settings.json` is not changed.
+- `/huddle` says how to work when its own session is locked to a worktree, where git commands in another folder are refused.
 - A huddle worker's `git push` or other blocked command after a `#` comment line is now refused, and an apostrophe inside a heredoc no longer blocks an ordinary edit. The guard no longer reads heredoc text, so a command fed to a shell that way is not caught.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.
 - Before removing a worktree, the git rule now has the agent look for ignored files, which removal deletes without warning, and save the ones worth keeping.
