@@ -5,7 +5,7 @@ Every skill can be run by hand, but you rarely need to pick one. Describe the ta
 | You have | Run | What happens |
 |---|---|---|
 | One task | `/dot-mode <task>` | Reads the matching playbooks, does the work in a worktree, replies `Playbooks: <list>`, outcome, evidence, what was not verified |
-| Several tasks, or one big one | `/huddle <tasks>` | Settles what you want back, splits each task into steps, hands steps to sandboxed workers, checks their reports, drafts the PRs |
+| Two or more tasks that do not depend on each other | `/huddle <tasks>` | Settles what you want back, splits each task into steps, hands steps to sandboxed workers, checks their reports, drafts the PRs |
 | A skill you know you want | `/<skill>` | Runs that skill alone |
 
 ## How dot-mode routes
@@ -39,13 +39,13 @@ General playbooks are in `skills/dot-mode/references/playbooks/`. Each is a shor
 
 ## How huddle works
 
-You talk to one orchestrator session, which runs on Opus. It plans, hands out work, and checks results. It never edits the repo itself.
+You talk to one orchestrator session, which runs on Sonnet and asks you to switch if it is on Opus. It plans, hands out work, and checks results. It never edits the repo itself. For one feature, or steps that each need the last, it suggests one `/dot-mode` session and a reviewer instead, because a huddle would cost more than it saves.
 
 1. **Lock in.** It asks what each task must produce, how to judge it, what the results should look like, and what is off limits, with a recommended answer for each.
 2. **Break down.** Each task gets steps. Data science tasks follow the stages in `skills/ds-flow/references/stages.md`, and every other task gets phases that each end in a check.
 3. **One OK.** You see every step's goal, files, done check, worker, model, and time limit in one table. Nothing starts before your yes.
-4. **Hand out.** Each step goes to a worker in its own worktree and branch, and the worker starts by running `/dot-mode`, so it picks its own playbooks. At most two workers run at once, each with up to two helpers. Code is written on Sonnet and read-only work runs on Haiku. Every worker can ask the Opus advisor.
-5. **Check.** A worker's status is a claim. A reviewer that did not write the change reads the full report and diff and answers in at most 10 lines, then the orchestrator reruns the done check. A stuck step gets a clearer goal, a second opinion, or a stronger model, and then comes to you.
+4. **Hand out.** Each step goes to a worker in its own worktree and branch, and the worker starts by running `/dot-mode`, so it picks its own playbooks. At most two workers run at once, each with up to two helpers. Code is written on Sonnet and read-only work runs on Haiku. Workers load only the dot plugin unless a step needs another.
+5. **Check.** A worker's status is a claim. A reviewer that did not write the change reads the full report and diff and answers in at most 10 lines, then the orchestrator reruns the done check. A stuck step gets a clearer goal, one short Opus or Codex second opinion, or a stronger model, and then comes to you.
 6. **Hand over.** One branch and PR per task. It pushes and opens nothing without your yes.
 
 Workers run in a sandbox with a guard against pushes, deploys, secret files, and skipped hooks: see [sandbox.md](sandbox.md).
@@ -66,7 +66,7 @@ Give the orchestrator a list, or add to it as you go. It keeps `~/.huddle/<repo>
 - The orchestrator is told when a worker ends, is waiting on you, or hits its time limit. To watch a background worker yourself: `claude agents`, `claude logs <id>`, or `claude attach <id>`.
 - Training and other long jobs have a separate limit. The worker estimates the run time, you approve a job limit, and the job runs on its own while no model is working, so waiting costs no usage. A run past its limit that is still writing is brought to you, not killed.
 - When a step ends, you get its result, the reviewer's verdict, the report, and the figures or tables you asked for.
-- The queue file is the memory: after a long session is compacted, the orchestrator rereads it.
+- The queue file is the memory. After each finished task, the orchestrator asks you to carry on with `/huddle` in a new session, so the conversation stays short. After a compaction it rereads the file.
 - One huddle per repo. A second session sees that the first is open and offers to queue your task there; if the first has ended, it takes over from the files.
 - `/huddle status all` shows every repo's tasks in one table.
 - `/project-update` turns those files, project specs, and merged work into a weekly update or one project's update, as text you paste in yourself.

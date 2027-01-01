@@ -13,7 +13,6 @@ No argument: use the goals in the conversation. If there are none, ask for them.
 
 Examples:
 - `/huddle`
-- `/huddle test whether usage trend features improve the churn model`
 - `/huddle add a Kiro export, and run tests on pull requests`
 - `/huddle fix the flaky drift test; add a Kiro export`
 - `/huddle add run tests on pull requests`
@@ -23,6 +22,12 @@ Examples:
 `status` reads the queue and plan files and reports each task and its steps: done, running, blocked, or waiting on the user. It also prints the Workers table below, with each row checked against `ps -p <pid>` (or `claude agents`), so a row marked running whose process is gone shows as `lost`. Change nothing.
 
 `status all` does the same for every repo: read each `~/.huddle/*/queue.md` and show one table, open tasks first, then finished ones with the newest first: repo, task, state, finished, PR, ticket, note. Show a column an older file lacks as `-`, never a guess. Below it, name each repo whose owner is gone while tasks are open. Change nothing, and do not become the owner.
+
+## Is this a huddle?
+
+A huddle pays off only with two or more pieces of work that do not depend on each other. For one feature, or a chain where each step needs the one before, the planning, handoffs, and reviews cost more than they save. Say so before claiming the repo, and offer to do it in this session with `/dot-mode <task>` and one read-only reviewer at the end. Go on with a huddle only if the user still wants one. Skip this for `add`, `first`, `drop`, and a huddle that already has open tasks.
+
+Then check which model you run on. If it is Opus and not `opusplan`, ask the user to switch this session to Sonnet, and wait: this session stays open the longest, and Opus costs twice as much per token.
 
 ## One huddle per repo
 
@@ -39,6 +44,8 @@ No file yet: the repo is yours. If the command fails because the file exists, re
 - **Someone else's and gone:** say so, write your own line over it, and take over as below.
 
 A new owner reads `queue.md` and every open task's `plan.md` first, checks the Workers table against the running processes, and shows what is still open before adding anything. Delete `owner` when no task is queued, running, or blocked.
+
+Start fresh after each finished task, because every request resends the whole conversation. When a task is done and no worker, reviewer, or wait is running, bring `queue.md` and each open `plan.md` up to date, delete `owner` so the next session can claim the repo, and ask the user to run `/huddle` in a new session for what is left. Start no more steps here unless the user says to stay.
 
 ## Tasks
 
@@ -76,7 +83,7 @@ Go to level 4 or 5 only when a step is `BLOCKED` or `FAILED`, a probe or check d
 - Send any command with long output to a file in the plan folder and read its last 20 lines.
 - A broad question about the repo goes to a `haiku` reader that answers in at most 10 lines.
 
-Run this session on `sonnet` or `opusplan` (Opus in plan mode, Sonnet otherwise): it keeps the queue and reads reports, and it stays open the longest, so Opus here costs the most. For a hard plan or a doubtful report, ask the complex-work role (table below) for a second opinion instead of switching this session to Opus. In Codex the same seat is `gpt-6.2-sol` at low effort.
+For a hard plan or a doubtful report, ask the complex-work role (table below) for a second opinion instead of switching this session to Opus. In Codex the same seat is `gpt-6.2-sol` at low effort.
 
 ## Workers table
 
@@ -93,7 +100,7 @@ Before planning, settle what the user wants to get back, following `skills/lock-
 
 - what each goal must produce: code, a finding, a model, a report, a PR
 - how to judge it: the check or metric, the baseline, and what result changes the decision
-- what the results should look like: tables, figures, diagrams, and where they go
+- what the results should look like: tables, figures, diagrams, and where they go. For a page or anything else on screen, make the mock yourself, as step 3 of `skills/dot-mode/references/playbooks/feature.md` describes, and wait for the user's pick before a worker builds it. Do the same when they reject a look.
 - what is off limits
 
 ## 2. Break it down
@@ -120,9 +127,9 @@ uv run --project "${CLAUDE_PLUGIN_ROOT}" python "${CLAUDE_PLUGIN_ROOT}/skills/hu
   --repo . --state-dir ~/.huddle/<repo>/<goal> --allow-domain <host> --deny-read <test data>
 ```
 
-It turns on a sandbox that must start, and a guard that blocks pushes, deploys, secret files, skipped commit hooks, new sessions, and a third helper. Never start a Claude worker without it, and never loosen it to get a step through.
+It loads only the `ds-lifecycle` plugin in workers, which makes each start and resume cheaper. Add `--plugin <name@marketplace>` for a step that needs another one, such as `databricks@claude-plugins-official`. It turns on a sandbox that must start, and a guard that blocks pushes, deploys, secret files, skipped commit hooks, new sessions, and a third helper. Never start a Claude worker without it, and never loosen it to get a step through.
 
-Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Every worker has the `opus` advisor (set in the worker settings) and asks it before settling on an approach and before reporting done. Pass `--model sonnet` or `--model haiku` on every Claude launch.
+Models: a worker or helper that writes code runs on `sonnet`, one that only reads runs on `haiku`. Pass `--model sonnet` or `--model haiku` on every Claude launch.
 
 | Role | Claude | Codex: `-m` | Codex effort |
 |---|---|---|---|
@@ -183,7 +190,7 @@ A status is a claim. Reject a report whose sandbox probe did not fail or whose g
 - `BLOCKED` for a job limit: give the user the estimate and ask for the limit, then resume the worker with it. It is not a failed try.
 - `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
   - make the goal or the missing fact clearer
-  - get a second opinion from the Codex reviewer
+  - get one second opinion, from a fresh `opus` subagent or the Codex reviewer. Give it the goal, the blocker, what was tried, and the lines to read, never the whole conversation, and ask for at most 10 lines
   - move a `haiku` reader to `sonnet`
 - Still stuck: stop that step, keep the others running, and ask the user with the goal, what was tried, the blocker, and the option you recommend.
 
