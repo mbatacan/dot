@@ -32,6 +32,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Newest first. Written fo
 - `/huddle` shows you a mock of anything on screen and waits for your pick before a worker builds it, and again when you reject a look.
 - `/huddle` uses less. For one feature, or steps that each need the last, it suggests a single `/dot-mode` session with one reviewer. It asks you to switch to Sonnet when it is on Opus, and to carry on in a new session after each finished task.
 - `/huddle` workers no longer use the advisor, which Claude Code turns off on January 5, 2027. A stuck step gets one short second opinion instead. The settings template no longer sets an advisor.
+- `/huddle` gives each fix round to a fresh worker instead of resuming the old one, and reviews a step in full once, then only what changed.
 - `/huddle` workers load only the dot plugin. Pass `--plugin` to `worker_settings.py` for a step that needs another, such as Databricks.
 - A huddle worker's `git push` or other blocked command after a `#` comment line is now refused, and an apostrophe inside a heredoc no longer blocks an ordinary edit. The guard no longer reads heredoc text, so a command fed to a shell that way is not caught.
 - The worktree check no longer blocks `git -C <other repo> worktree add` when the worktree is placed correctly in that repo.

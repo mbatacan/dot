@@ -142,12 +142,12 @@ Models: a worker or helper that writes code runs on `sonnet`, one that only read
 
 Name both on every `codex exec`, or it takes whatever the user's config says. If Codex refuses a model or hits its usage limit, say so; do not switch models on your own.
 
-No dollar caps: on a subscription the limit is the usage window, not money. Each step has a worker time limit in minutes (default 45), shown in the plan for approval. Training and other long jobs have their own job limit and run apart from the worker: follow `references/jobs.md` for any step that may run a command over 10 minutes, and whenever you stop a step. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then resume it once with a clearer goal or ask the user.
+No dollar caps: on a subscription the limit is the usage window, not money. Each step has a worker time limit in minutes (default 45), shown in the plan for approval. Training and other long jobs have their own job limit and run apart from the worker: follow `references/jobs.md` for any step that may run a command over 10 minutes, and whenever you stop a step. A `claude -p` worker runs under `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p ...`, which ends it at the limit; a `--bg` worker's wait command below does the same. A step stopped by time is a `BLOCKED` step: read what it committed, then give it one more round with a clearer goal (section 5) or ask the user.
 
 | Worker | How |
 |---|---|
 | Claude session | `claude --worktree <name> --model <model> --settings <worker-settings.json> --bg "<brief>"`: it works on branch `worktree-<name>`, commits, and writes the report itself. Start its wait command (below) right after. The repo must have been trusted once. |
-| Claude, repo not trusted yet | Make the worktree yourself in `<repo>/.worktrees/<name>`, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry and send follow-ups with `--resume <session id>` and the same `--settings`. |
+| Claude, repo not trusted yet | Make the worktree yourself in `<repo>/.worktrees/<name>`, then in it `perl -e 'alarm shift; exec @ARGV' <seconds> claude -p --model <model> --permission-mode <the user's mode> --settings <worker-settings.json> --output-format json "<brief>"`, run in the background. The output is a list; take `session_id` from its `result` entry, in case the step must be resumed (section 5) with `--resume <session id>` and the same `--settings`. |
 | Codex builder | Make the worktree yourself (`git worktree add -b <branch> <repo>/.worktrees/<name>`), then `codex exec -C <path> -m <builder model> -c model_reasoning_effort=<builder effort> -s workspace-write -o <report> "<brief>"`. Its sandbox cannot commit: read the diff first, because committing runs the repo's hooks and Codex's code outside any sandbox. The guard does not apply to Codex. |
 | Claude reviewer | A read-only reviewer subagent (`ml-reviewer`, `sql-reviewer`, or `pr-reviewer`), when the user has not approved sending code to Codex. |
 | Codex reviewer | `codex exec -C <worktree> -m <complex-work model> -c model_reasoning_effort=medium -s read-only -o <report> "<brief>"` |
@@ -185,20 +185,22 @@ A status is a claim. Reject a report whose sandbox probe did not fail or whose g
 - `DONE`, in this order:
   1. Read the report's first 5 lines, its two probe lines, and `git diff --stat`.
   2. Give a read-only reviewer that did not write the change the report path, the goal contract, and the branch. It reads all of both and answers in at most 10 lines: `ACCEPT` or `REJECT`; does the diff do what the report says; was a check weakened (a deleted or skipped test, a changed threshold or split); were files outside `SCOPE` touched; is the code safe to run outside the sandbox; and the lines to look at, as `file:line`.
+     One full review per step. After a fix round, give a new reviewer only the lines it sent back and the diff since the last reviewed commit, with the same questions; note that commit in `plan.md`. Repeat the full review only for new behaviour, a redesign, or a diff larger than the first. When your own look at the diff shows only wording in docs or comments changed, skip the review.
   3. Only when it says the code is safe to run, run the `DONE WHEN` check yourself, with output to a file and any tracking pointed at a throwaway store.
 - `WAITING`: a long job is running; wait for it as in `references/jobs.md`.
 - `BLOCKED` for a job limit: give the user the estimate and ask for the limit, then resume the worker with it. It is not a failed try.
-- `BLOCKED` or `FAILED`: try one of these, at most twice per step, in the same worker session so it keeps its context:
+- `BLOCKED` or `FAILED`: try one of these, at most twice per step, each in a new round (below):
   - make the goal or the missing fact clearer
   - get one second opinion, from a fresh `opus` subagent or the Codex reviewer. Give it the goal, the blocker, what was tried, and the lines to read, never the whole conversation, and ask for at most 10 lines
   - move a `haiku` reader to `sonnet`
+- A new round (a fix, a retry, a follow-up, or review comments) goes to a fresh worker, because a resumed one resends its whole history on every request. Start it with `claude -p` in the same worktree and branch, with the original brief, every decision since, the last report's path, and what to fix. Resume the old session only when the step needs something that lives in it: uncommitted work, a job it started, or one short question about its report.
 - Still stuck: stop that step, keep the others running, and ask the user with the goal, what was tried, the blocker, and the option you recommend.
 
 Ask the user at once, without an attempt, when the step would delete data, change the goal or its `DONE WHEN`, touch files outside its scope, read the test set, or concerns security.
 
 A data stage is done when each box in its `spec-template.md` checkpoint is checked or marked `N/A` with a reason. List any box still open in the final table and the PR, and ask before a later step builds on it.
 
-A `claude -p` run cut off by the usage limit or a dropped connection can still say `success`, and a resumed step still has its old report: read `is_error` in its JSON and check that the report is newer than the launch before calling it done. A stopped step resumes with `--resume <session id>`.
+A `claude -p` run cut off by the usage limit or a dropped connection can still say `success`, and a resumed step still has its old report: read `is_error` in its JSON and check that the report is newer than the launch before calling it done. Continue a stopped step in a new round, or with `--resume <session id>` if it left uncommitted work.
 
 If the report has lessons, or you had to correct a worker, or the user corrected you, add a line for each to `~/.dream/inbox.md` in the format under "Note lessons" in `skills/dot-mode/SKILL.md`. Workers cannot write there. `/dream` turns them into proposals; change no skill or rule yourself.
 
@@ -208,7 +210,7 @@ When a step ends, done or stuck, show the user its report without being asked: a
 
 ## 6. Hand to the user
 
-One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Have the last step's worker draft the PR: resume it in that worktree with the reviewer's verdict and your own check results, and ask it to follow `/pr-description`, add the review aids in `references/report.md` under Results, and write the draft to the plan folder. Read the draft once against `plan.md` before showing it. Push, open, and merge only on the user's yes. Send their review comments to the worker that wrote the code.
+One branch and PR per feature, unless the user asks for one. A branch that grew from earlier steps already holds them; merge parallel ones into a new worktree and rerun the checks. Have a fresh worker in that worktree draft the PR: give it the step reports, the reviewer's verdict, and your own check results, and ask it to follow `/pr-description`, add the review aids in `references/report.md` under Results, and write the draft to the plan folder. Read the draft once against `plan.md` before showing it. Push, open, and merge only on the user's yes. Their review comments go to a new round (section 5).
 
 When the user asks for a status or weekly update for other people, or the last open task of a project finishes, use or suggest `/project-update`.
 

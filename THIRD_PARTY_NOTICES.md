@@ -34,7 +34,8 @@ SOFTWARE.
 `skills/reframe` is adapted from the reframe skill in pstack, and parts of `skills/dot-mode` (its
 playbooks and principles) and the `how`, `why`, `blast-radius`, and `ketchup` skills draw on pstack's
 skills of the same or similar names, as do the speedup line in `explain-the-number` and the
-`/clean agents` mode (benchmark-checklist and no-prose), in
+`/clean agents` mode (benchmark-checklist and no-prose) and the fresh-worker and single-full-review
+rules in `skills/huddle` (poteto-mode and autopilot-full), in
 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), used under this license:
 
 ```
