@@ -6,6 +6,16 @@ from worker_guard import blocked_command, check
 from worker_settings import main
 
 
+@pytest.fixture(autouse=True)
+def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A home folder whose settings turn on two plugins besides ds-lifecycle."""
+    plugins = {"ds-lifecycle@dot": True, "databricks@x": True, "playwright@x": True}
+    (tmp_path / "home" / ".claude").mkdir(parents=True)
+    settings = tmp_path / "home" / ".claude" / "settings.json"
+    settings.write_text(json.dumps({"enabledPlugins": plugins}))
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+
+
 @pytest.mark.parametrize(
     "command",
     [
@@ -75,8 +85,7 @@ def test_settings_force_the_sandbox_and_protect_git_hooks(tmp_path: Path) -> Non
     main(["--repo", str(repo), "--state-dir", str(state), "--allow-domain", "pypi.org"])
     settings = json.loads((state / "guard" / "worker-settings.json").read_text())
     sandbox = settings["sandbox"]
-    assert settings["advisorModel"] == "opus"
-    assert "DO_NOT_TRACK" not in settings["env"]
+    assert "advisorModel" not in settings
     assert settings["attribution"]["commit"] == "" and settings["worktree"]["baseRef"] == "head"
     assert sandbox["enabled"] and sandbox["failIfUnavailable"]
     assert not sandbox["allowUnsandboxedCommands"]
@@ -85,6 +94,18 @@ def test_settings_force_the_sandbox_and_protect_git_hooks(tmp_path: Path) -> Non
     assert str(state.resolve() / "guard") in sandbox["filesystem"]["denyWrite"]
     with pytest.raises(SystemExit):
         main(["--repo", str(tmp_path), "--state-dir", str(state)])
+
+
+def test_workers_load_only_the_plugins_they_need(tmp_path: Path) -> None:
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    (repo / ".git").mkdir(parents=True)
+    main(["--repo", str(repo), "--state-dir", str(state), "--plugin", "databricks@x"])
+    settings = json.loads((state / "guard" / "worker-settings.json").read_text())
+    assert settings["enabledPlugins"] == {
+        "ds-lifecycle@dot": True,
+        "databricks@x": True,
+        "playwright@x": False,
+    }
 
 
 def test_workers_cannot_edit_the_guard(tmp_path: Path) -> None:

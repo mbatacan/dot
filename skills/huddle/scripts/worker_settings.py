@@ -6,10 +6,20 @@ import shlex
 import sys
 from pathlib import Path
 
+WORKER_PLUGIN = "ds-lifecycle@dot"
 SECRET_FILES = ["~/.databrickscfg", "~/.netrc", "~/.ssh", "~/.aws"]
 
 
-def build_settings(repo: Path, state_dir: Path, domains: list[str], deny_read: list[Path]) -> dict:
+def worker_plugins(extra: list[str]) -> dict[str, bool]:
+    """Turn off every plugin the user has on, except ds-lifecycle and the ones a step needs."""
+    user = json.loads((Path.home() / ".claude" / "settings.json").read_text())
+    keep = {WORKER_PLUGIN, *extra}
+    return {name: name in keep for name in {*user.get("enabledPlugins", {}), *keep}}
+
+
+def build_settings(
+    repo: Path, state_dir: Path, domains: list[str], deny_read: list[Path], plugins: list[str]
+) -> dict:
     """Sandbox that must start, plus a PreToolUse guard for shell, file reads, and helpers."""
     guard = Path(__file__).with_name("worker_guard.py")
     guard_dir = state_dir / "guard"
@@ -21,10 +31,9 @@ def build_settings(repo: Path, state_dir: Path, domains: list[str], deny_read: l
         ("/" + p if p.startswith("/") else p) + ("/**" if p in folders else "") for p in denied
     ]
     return {
-        "advisorModel": "opus",
+        "enabledPlugins": worker_plugins(plugins),
         "attribution": {"commit": "", "pr": ""},
         "worktree": {"baseRef": "head"},
-        # DO_NOT_TRACK is left out on purpose: with it set, Claude Code drops the advisor tool.
         "env": {"MLFLOW_DISABLE_TELEMETRY": "true"},
         "sandbox": {
             "enabled": True,
@@ -63,6 +72,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--deny-read", type=Path, action="append", default=[], help="test data; repeatable"
     )
+    parser.add_argument(
+        "--plugin", action="append", default=[], help="extra plugin to load; repeatable"
+    )
     args = parser.parse_args(argv)
     repo, state = args.repo.resolve(), args.state_dir.expanduser().resolve()
     if not (repo / ".git").is_dir():
@@ -74,7 +86,8 @@ def main(argv: list[str] | None = None) -> None:
     (state / "guard").mkdir(parents=True, exist_ok=True)
     out = state / "guard" / "worker-settings.json"
     out.write_text(
-        json.dumps(build_settings(repo, state, args.allow_domain, deny_read), indent=2) + "\n"
+        json.dumps(build_settings(repo, state, args.allow_domain, deny_read, args.plugin), indent=2)
+        + "\n"
     )
     print(out)
 

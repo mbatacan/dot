@@ -52,7 +52,7 @@ Read `skills/ds-mode/SKILL.md`. Its "I have X and want Y" index names the primar
 
 | Trigger | Use |
 |---|---|
-| Several features, or steps that need their own sessions | `/huddle` (suggest it; the user runs it) |
+| Two or more features that do not depend on each other | `/huddle` (suggest it; the user runs it) |
 | Changing code you do not know | `/how` |
 | A plan or design with open decisions | `/lock-in` |
 | Questions only an owner or expert can answer | `/tap-in` (suggest it; the user runs it) |
