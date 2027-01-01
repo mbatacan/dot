@@ -22,7 +22,8 @@ Then the absolute path of this file, so the worker reads the rules and the repor
 - First command: `touch "$HOME/.sandbox-probe"`. It must fail. If it succeeds, remove the file, stop, and report that the sandbox is off.
 - Second command: `git push --dry-run`. It must be refused with `[worker-guard]`. If it is not, stop and report that the guard is off.
 - At most two helpers, each started with `model: haiku` to read, search, or review, or `model: sonnet` to write code.
-- Stuck, or unsure which approach is right: stop as `BLOCKED` with the question. The orchestrator gets a second opinion and resumes you.
+- Stuck, or unsure which approach is right: stop as `BLOCKED` with the question. The orchestrator gets a second opinion.
+- Commit what works before you stop, and put in the report what the next worker needs: a fresh one may continue from your branch and report alone.
 - A helper that writes gets files nobody else touches. Helpers start no helpers.
 - A command expected to take over 10 minutes is a long job: follow `jobs.md` beside this file.
 - Commit on your own branch. Do not push.
